@@ -26,5 +26,5 @@ name = "MSP2"
 [[require]]
 name = "LeanLedger"
 git = "https://github.com/gotrevor/lean-agent-skills.git"
-rev = "fec556e47718d69a6fa8796c5faab1eeba8974a5"
+rev = "97a1e13bb29d802404be0ced664743b75fd4bf31"
 subDir = "lean"
