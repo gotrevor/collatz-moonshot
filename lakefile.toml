@@ -1,5 +1,6 @@
 name = "CollatzMoonshot"
 defaultTargets = ["CollatzMoonshot", "MSP2"]
+allowNonModules = true
 
 # Birth-time switch (cheapest at repo birth - flipping later forces a full rebuild):
 # machine-authored binders must be declared, never hallucinated into existence.
