@@ -237,7 +237,7 @@ theorem pingPong_seed_inEngine {σ : ℤ → ℤ} (h : RunsPingPong σ) {x : ℤ
       simpa using hwcount
     have hreturnmod : σ^[2 * A + 2] x ≡ 45 * 8 ^ A [ZMOD 19] := by
       rw [hreturn]
-      convert hwmod.mul_left 3 using 1 <;> ring
+      convert hwmod.mul_left 3 using 1; ring
     have hfinal_numeric : (45 : ℤ) * 8 ^ (3 * A + 1) ≡ 1 [ZMOD 19] := by
       obtain ⟨q, hq⟩ := hAodd
       rw [hq, show 3 * (2 * q + 1) + 1 = 6 * q + 4 by omega, pow_add]
@@ -430,7 +430,7 @@ theorem amusical_not_eventually_linear {x : ℤ} (hx : x ≠ 0) (N : ℕ) :
       simpa [amusical] using hzero
     have heq : 2 * amusical y = 3 * y := by
       rw [amusical]
-      simp only [heven, if_pos]
+      simp only [heven, ite_eq_left]
       have hdiv : y / 2 * 2 = y := Int.ediv_mul_cancel (Int.dvd_iff_emod_eq_zero.mpr heven)
       linear_combination 3 * hdiv
     have htwo : (2 : ℤ) ≠ 0 := by norm_num

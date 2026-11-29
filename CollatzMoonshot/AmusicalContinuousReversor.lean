@@ -118,7 +118,7 @@ theorem reversor_const_of_twoAdicContinuous {ι : ℤ → ℤ} (h : IsAmusicalRe
     have hzy : amusical^[t] z ≡ amusical^[t] y [ZMOD 2 ^ c] := by
       dsimp only [z]
       rw [amusical_iterate_add_forwardPeriod_mul]
-      convert hq.add_left (amusical^[t] n) using 1 <;> ring
+      convert hq.add_left (amusical^[t] n) using 1; ring
     have hizn : ι n ≡ ι z [ZMOD 2 ^ B] := ht n z hnz
     have hizy : ι z ≡ ι y [ZMOD 2 ^ B] := by
       have hi := hc' _ _ hzy
@@ -174,7 +174,7 @@ theorem reversor_const_of_threeAdicContinuous {ι : ℤ → ℤ} (h : IsAmusical
       dsimp only [z]
       rw [amusicalInv_iterate_add_pow_three_mul_exact t t le_rfl]
       simp only [Nat.sub_self, pow_zero, one_mul]
-      convert hq.add_left (amusicalInv^[t] n) using 1 <;> ring
+      convert hq.add_left (amusicalInv^[t] n) using 1; ring
     have hizn : ι n ≡ ι z [ZMOD 3 ^ B] := ht n z hnz
     have hizy : ι z ≡ ι y [ZMOD 3 ^ B] := by
       have hi := hc' _ _ hzy

@@ -75,7 +75,7 @@ theorem rcChange_spec (B : ℕ → ℕ) (q : ℕ) (h : GluePt σ S (sparseCutSou
         (sparseCutSide q = 0 → (sparseCutAfter q : ℤ) ≤ k) ∧
         (sparseCutSide q ≠ 0 → k ≤ -(sparseCutAfter q : ℤ)) := by
   unfold rcChange
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   split_ifs with hs
   · have hc := Classical.choose_spec (h.exists_fwd2 (B q) (sparseCutAfter q))
     exact ⟨hc.2.2.2, hc.2.1, hc.2.2.1, _, rfl, fun _ => hc.1, fun h' => (h' hs).elim⟩
@@ -141,7 +141,7 @@ theorem spinePick_spec (hsp : {y | GluePt σ S y ∧ y ∈ S ∧ σ.symm y ∈ S
     simp only [Set.mem_ofPred_eq, not_or, not_lt] at hy'
     exact ⟨y, hy, hy'⟩
   unfold spinePick
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   exact Classical.choose_spec hex
 
 variable (σ S) in

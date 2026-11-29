@@ -103,11 +103,11 @@ lemma step (y : (ZMod 2)[X]) (hy : y ∉ exc) :
   · have hk : k ≠ 0 := by rintro rfl; exact hy (by simp [exc])
     right; left
     have hd : (1 + X ^ 2 * k).natDegree = k.natDegree + 2 := by
-      rw [natDegree_add_eq_right_of_natDegree_lt] <;> rw [natDegree_X_pow_mul hk] <;> simp
+      rw [natDegree_add_eq_right_of_natDegree_lt] <;> rw [natDegree_X_pow_mul hk]; simp
     refine ⟨?_, ?_⟩
     · rw [twinU_A]; unfold twinQ
       linear_combination (norm := (ring_nf; reduce_mod_char))
-    · rw [twinU_A, hd, natDegree_add_eq_left_of_natDegree_lt] <;> rw [natDegree_Q_mul hk] <;>
+    · rw [twinU_A, hd, natDegree_add_eq_left_of_natDegree_lt] <;> rw [natDegree_Q_mul hk];
         simp
   · have hk : k ≠ 0 := by
       rintro rfl
@@ -121,7 +121,7 @@ lemma step (y : (ZMod 2)[X]) (hy : y ∉ exc) :
     refine ⟨?_, ?_⟩
     · rw [twinU_B]; unfold twinQ
       linear_combination (norm := (ring_nf; reduce_mod_char))
-    · rw [twinU_B, hd, natDegree_add_eq_left_of_natDegree_lt] <;> rw [natDegree_Q_mul hk] <;>
+    · rw [twinU_B, hd, natDegree_add_eq_left_of_natDegree_lt] <;> rw [natDegree_Q_mul hk];
         simp
   · have hk : k ≠ 0 := by
       rintro rfl

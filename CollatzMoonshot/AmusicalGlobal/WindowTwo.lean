@@ -330,10 +330,10 @@ theorem windowTwo_table_classify
       _ = windowTwoSourceOutput c a b := by
         unfold windowTwoSourceFirst windowTwoSourceSecond windowTwoSourceOutput
         by_cases hpos : windowTwoUsePositive a b = true
-        · simp only [hpos, if_true]
+        · simp only [hpos, ite_true]
           simpa only [applyWindowTable, cycle44Window, hjpc] using
             (hp (windowTwoInputIndex a b)).symm
-        · simp only [hpos, Bool.false_eq_true, if_false]
+        · simp only [hpos, Bool.false_eq_true, ite_false]
           simpa only [applyWindowTable, cycleNeg44Window, hjnc] using
             (hn (windowTwoInputIndex a b)).symm
       _ = windowTwoCandidate c a b := windowTwoSourceOutput_spec c a b

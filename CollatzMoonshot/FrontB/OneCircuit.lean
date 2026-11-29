@@ -581,7 +581,7 @@ theorem rotate_canonical_of_head_false {u : List Bool}
   · rw [List.head?_rotate hilt]; exact huiq
   · rw [List.rotate_eq_drop_append_take (le_of_lt hilt),
       List.getLast?_append_of_ne_nil, List.getLast?_take]
-    · simp only [show i ≠ 0 from by omega, if_false]; rw [hui1]; rfl
+    · simp only [show i ≠ 0 from by omega, ite_false]; rw [hui1]; rfl
     · intro hcon
       have : (List.take i u).length = 0 := by rw [hcon]; rfl
       rw [List.length_take] at this; omega

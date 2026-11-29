@@ -29,7 +29,7 @@ theorem msp2_odd_run {M r u : ℕ} (hr : 1 ≤ r) (hu : u % 2 = 1) (hM : M + 1 =
       ∀ i < r, msp2Step^[i] M % 2 = 1 := by
   -- the invariant: after `i` odd steps the successor is `3^i · 2^(r−i) · u`
   have hodd_step : ∀ v, v % 2 = 1 → msp2Step v = (3 * v + 1) / 2 := by
-    intro v h; unfold msp2Step; rw [if_neg (by omega)]
+    intro v h; unfold msp2Step; rw [ite_eq_right (by omega)]
   have haux : ∀ i ≤ r, msp2Step^[i] M + 1 = 3 ^ i * 2 ^ (r - i) * u := by
     intro i
     induction i with
@@ -151,11 +151,11 @@ theorem step_three_fam_zero (j u : ℕ) : step^[3] (fam j 0 u) = 3 * famA j / 4 
   have key : ∀ m : ℕ, step^[3] (288 * m + 1) = 216 * m + 1 := by
     intro m
     have s0 : step (288 * m + 1) = 864 * m + 4 := by
-      simp only [step, if_neg (by omega : ¬ (288 * m + 1) % 2 = 0)]; ring
+      simp only [step, ite_eq_right (by omega : ¬ (288 * m + 1) % 2 = 0)]; ring
     have s1 : step (864 * m + 4) = 432 * m + 2 := by
-      simp only [step, if_pos (by omega : (864 * m + 4) % 2 = 0)]; omega
+      simp only [step, ite_eq_left (by omega : (864 * m + 4) % 2 = 0)]; omega
     have s2 : step (432 * m + 2) = 216 * m + 1 := by
-      simp only [step, if_pos (by omega : (432 * m + 2) % 2 = 0)]; omega
+      simp only [step, ite_eq_left (by omega : (432 * m + 2) % 2 = 0)]; omega
     show step (step (step _)) = _
     rw [s0, s1, s2]
   have hdiv : 3 * famA j / 4 = 216 * 3 ^ j := by
@@ -218,11 +218,11 @@ theorem reachesOne_of_covered_upto {K : ℕ} (h : ∀ N, 2 ≤ N → N ≤ K →
 un-accelerated `step` coincide (the skipped value `3M+1` is never the first dip). -/
 theorem covered_iff_msp2 {N : ℕ} (hN : 2 ≤ N) : Covered N ↔ ∃ j, msp2Step^[j] N < N := by
   have hs_even : ∀ v, v % 2 = 0 → step v = msp2Step v := by
-    intro v h; unfold step msp2Step; rw [if_pos h, if_pos h]
+    intro v h; unfold step msp2Step; rw [ite_eq_left h, ite_eq_left h]
   have hs_odd : ∀ v, v % 2 = 1 → step v = 3 * v + 1 := by
-    intro v h; unfold step; rw [if_neg (by omega)]
+    intro v h; unfold step; rw [ite_eq_right (by omega)]
   have hs_odd2 : ∀ v, v % 2 = 1 → step (3 * v + 1) = msp2Step v := by
-    intro v h; unfold step msp2Step; rw [if_pos (by omega), if_neg (by omega)]
+    intro v h; unfold step msp2Step; rw [ite_eq_left (by omega), ite_eq_right (by omega)]
   -- every MSP² iterate is a Collatz iterate
   have hsub : ∀ j, ∃ i, msp2Step^[j] N = step^[i] N := by
     intro j
@@ -400,7 +400,7 @@ theorem tA_distance_opt2 (m : ℕ) :
         show 2 * (t + 1) = 2 * t + 1 + 1 from by ring] at h
     exact h
   by_cases hm : m % 2 = 0
-  · rw [if_pos hm]
+  · rw [ite_eq_left hm]
     have hcn := hcl_even hm
     have hcz : 2 * (cLeft (m + 1) : ℤ) + 1 = 5 * 3 ^ (m + 2) := by exact_mod_cast hcn
     refine tA_iterate_eq hA ?_ ?_ _ ?_
@@ -410,7 +410,7 @@ theorem tA_distance_opt2 (m : ℕ) :
     push_cast
     exact ⟨2 - 2 ^ (2 * 3 ^ (m + 1)) + w, by
       linear_combination hw - (2 : ℤ) ^ (2 * 3 ^ (m + 1)) * hbz + hcz⟩
-  · rw [if_neg hm]
+  · rw [ite_eq_right hm]
     have hcn := hcl_odd (by omega)
     have hcz : 2 * (cLeft (m + 1) : ℤ) + 1 = 3 ^ (m + 2) := by exact_mod_cast hcn
     refine tA_iterate_eq hA ?_ ?_ _ ?_
@@ -481,12 +481,12 @@ theorem bConst_succ_via_delta (n : ℕ) :
   have h32 : (3 : ℤ) ^ (n + 2) = 3 * 3 ^ (n + 1) := by ring
   have h33 : (3 : ℤ) ^ (n + 1 + 2) = 9 * 3 ^ (n + 1) := by ring
   rcases Nat.even_or_odd n with he | ho
-  · rw [if_pos (Nat.even_iff.mp he)]
+  · rw [ite_eq_left (Nat.even_iff.mp he)]
     have hneg : ((-3 : ℤ)) ^ (n + 1) = -(3 : ℤ) ^ (n + 1) :=
       Odd.neg_pow (Even.add_one he) 3
     rw [hneg] at hd
     linarith
-  · rw [if_neg (by have := Nat.odd_iff.mp ho; omega)]
+  · rw [ite_eq_right (by have := Nat.odd_iff.mp ho; omega)]
     have hneg : ((-3 : ℤ)) ^ (n + 1) = (3 : ℤ) ^ (n + 1) :=
       Even.neg_pow (Odd.add_one ho) 3
     rw [hneg] at hd

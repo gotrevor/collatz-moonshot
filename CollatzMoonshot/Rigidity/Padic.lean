@@ -31,7 +31,7 @@ theorem two_ne_zero_z2 : (2 : ℤ_[2]) ≠ 0 := by
   exact_mod_cast h
 
 theorem two_mul_half {x : ℤ_[2]} (h : (2 : ℤ_[2]) ∣ x) : 2 * half x = x := by
-  rw [half, dif_pos h]
+  rw [half, dite_eq_left h]
   exact h.choose_spec.symm
 
 theorem half_eq {x y : ℤ_[2]} (h : x = 2 * y) : half x = y := by
@@ -49,7 +49,7 @@ theorem two_dvd_natCast_iff (n : ℕ) : (2 : ℤ_[2]) ∣ (n : ℤ_[2]) ↔ 2 �
     rw [hk] at h
     push_cast at h
     have h1 : (2 : ℤ_[2]) ∣ 1 := (dvd_add_right ⟨(k : ℤ_[2]), rfl⟩).mp h
-    exact (PadicInt.prime_p (p := 2)).not_unit (isUnit_of_dvd_one h1)
+    exact (PadicInt.prime_p (p := 2)).not_isUnit (isUnit_of_dvd_one h1)
   · rintro ⟨k, hk⟩
     exact ⟨(k : ℤ_[2]), by rw [hk]; push_cast; ring⟩
 
@@ -73,10 +73,10 @@ upstairs. -/
 theorem T2_natCast (n : ℕ) : T2 (n : ℤ_[2]) = ((step n : ℕ) : ℤ_[2]) := by
   unfold T2 step
   by_cases h : 2 ∣ n
-  · rw [if_pos ((two_dvd_natCast_iff n).mpr h), if_pos (by omega : n % 2 = 0),
+  · rw [ite_eq_left ((two_dvd_natCast_iff n).mpr h), ite_eq_left (by omega : n % 2 = 0),
       half_natCast h]
-  · rw [if_neg (fun hc => h ((two_dvd_natCast_iff n).mp hc)),
-      if_neg (by omega : ¬n % 2 = 0)]
+  · rw [ite_eq_right (fun hc => h ((two_dvd_natCast_iff n).mp hc)),
+      ite_eq_right (by omega : ¬n % 2 = 0)]
     push_cast
     ring
 
@@ -105,7 +105,7 @@ theorem norm_two_z2 : ‖(2 : ℤ_[2])‖ = 2⁻¹ := by
 metric condition upstairs.  That is why it is clopen. -/
 theorem evenSet_eq_ball : {x : ℤ_[2] | (2 : ℤ_[2]) ∣ x} = Metric.ball 0 1 := by
   ext x
-  simp only [Set.mem_setOf_eq, Metric.mem_ball, dist_zero_right]
+  simp only [Set.mem_ofPred_eq, Metric.mem_ball, dist_zero_right]
   exact_mod_cast (PadicInt.norm_lt_one_iff_dvd x).symm
 
 /-- The even set is clopen, so `frontier {x | 2 ∣ x} = ∅` and the two branches of
@@ -159,17 +159,17 @@ lane keystone says, the arithmetic conditioning has to be load-bearing.
 theorem not_two_dvd_neg_one : ¬ (2 : ℤ_[2]) ∣ (-1) := by
   intro h
   have h1 : (2 : ℤ_[2]) ∣ 1 := dvd_neg.mp h
-  exact (PadicInt.prime_p (p := 2)).not_unit (isUnit_of_dvd_one h1)
+  exact (PadicInt.prime_p (p := 2)).not_isUnit (isUnit_of_dvd_one h1)
 
 theorem T2_neg_one : T2 (-1) = -2 := by
   unfold T2
-  rw [if_neg not_two_dvd_neg_one]
+  rw [ite_eq_right not_two_dvd_neg_one]
   ring
 
 theorem T2_neg_two : T2 (-2) = -1 := by
   have hdvd : (2 : ℤ_[2]) ∣ (-2) := ⟨-1, by ring⟩
   unfold T2
-  rw [if_pos hdvd]
+  rw [ite_eq_left hdvd]
   exact half_eq (by ring)
 
 /-- The negative 2-cycle, closed. -/

@@ -47,7 +47,7 @@ noncomputable def orbitSucc : Equiv.Perm ScaleCutIndex where
       | backward =>
         by_cases h : rep < level
         · simp only [h, ↓reduceDIte, mkAt]
-          congr 1 <;> omega
+          congr 1; omega
         · have heq : rep = level := le_antisymm rep_le (not_lt.mp h)
           subst level
           simp [mkAt]
@@ -66,7 +66,7 @@ noncomputable def orbitSucc : Equiv.Perm ScaleCutIndex where
       | forward =>
         by_cases h : rep < level
         · simp only [h, ↓reduceDIte, mkAt]
-          congr 1 <;> omega
+          congr 1; omega
         · have heq : rep = level := le_antisymm rep_le (not_lt.mp h)
           subst level
           simp [mkAt]

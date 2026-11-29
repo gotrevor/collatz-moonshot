@@ -78,7 +78,7 @@ theorem key_mem_lifts (ℓ : ℕ) (x : ℤ) : key ℓ x ∈ lifts (pat ℓ x) :=
       exact mem_image_of_mem _ (ih _)
     · rw [decide_eq_false he, lifts, mem_union]
       unfold bcls
-      rw [if_neg he]
+      rw [ite_eq_right he]
       split_ifs
       · exact Or.inl (mem_image_of_mem _ (ih _))
       · exact Or.inr (mem_image_of_mem _ (ih _))
@@ -132,7 +132,7 @@ theorem sum_lifts_le (s : List Bool) :
     cases b with
     | true =>
       rw [lifts, sum_image (fun _ _ _ _ h => List.cons_injective h)]
-      simp only [wt, if_true, pow_succ, List.length_cons]
+      simp only [wt, ite_true, pow_succ, List.length_cons]
       rw [← sum_mul]
       exact mul_le_mul_of_nonneg_right ih (by norm_num)
     | false =>
@@ -143,7 +143,7 @@ theorem sum_lifts_le (s : List Bool) :
           ((1 : ℝ) / 2) ^ wt k := sum_nonneg fun _ _ => by positivity
       rw [sum_image (fun _ _ _ _ h => List.cons_injective h),
         sum_image (fun _ _ _ _ h => List.cons_injective h)] at hU
-      simp only [wt, show (1 : ℕ) ≠ 0 by norm_num, show (3 : ℕ) ≠ 0 by norm_num, if_false,
+      simp only [wt, show (1 : ℕ) ≠ 0 by norm_num, show (3 : ℕ) ≠ 0 by norm_num, ite_false,
         pow_add, ← sum_mul] at hU
       simp only [List.length_cons, pow_succ]
       nlinarith
@@ -171,13 +171,13 @@ theorem key_dvd (ℓ : ℕ) (x y : ℤ) (h : key ℓ x = key ℓ y) :
     apply two_pow_dvd_of_three_mul
     by_cases hx : Even x
     · have hy : Even y := bcls_eq_zero.mp (hb ▸ bcls_eq_zero.mpr hx)
-      rw [if_pos (bcls_eq_zero.mpr hx)]
+      rw [ite_eq_left (bcls_eq_zero.mpr hx)]
       have h1 := NearCycleRuns.two_mul_amusical_of_even hx
       have h2 := NearCycleRuns.two_mul_amusical_of_even hy
       exact ⟨c, by rw [pow_succ]; linear_combination 2 * hc - h1 + h2⟩
     · have hy : ¬ Even y := fun hy => hx (bcls_eq_zero.mp (hb ▸ bcls_eq_zero.mpr hy))
       have hx0 : bcls x ≠ 0 := fun h => hx (bcls_eq_zero.mp h)
-      rw [if_neg hx0]
+      rw [ite_eq_right hx0]
       have h1 := four_mul_amusical_odd hx
       have h2 := four_mul_amusical_odd hy
       rw [← hb] at h2
@@ -261,8 +261,8 @@ theorem runs_pat (ℓ : ℕ) (x : ℤ) :
     by_cases h : Even (amusical^[ℓ + 1] x)
     · rw [decide_eq_true h, runs_append_true, getLast?_pat]
       by_cases h' : Even (amusical^[ℓ] x)
-      · rw [if_pos (by simp [h']), if_neg (fun hh => (Int.not_odd_iff_even.mpr h') hh.2)]
-      · rw [if_neg (by simp [h']), if_pos ⟨h, Int.not_even_iff_odd.mp h'⟩]
-    · rw [decide_eq_false h, runs_append_false, if_neg (fun hh => h hh.1), add_zero]
+      · rw [ite_eq_left (by simp [h']), ite_eq_right (fun hh => (Int.not_odd_iff_even.mpr h') hh.2)]
+      · rw [ite_eq_right (by simp [h']), ite_eq_left ⟨h, Int.not_even_iff_odd.mp h'⟩]
+    · rw [decide_eq_false h, runs_append_false, ite_eq_right (fun hh => h hh.1), add_zero]
 
 end CollatzMoonshot.Amusical.NearCycleEntropy

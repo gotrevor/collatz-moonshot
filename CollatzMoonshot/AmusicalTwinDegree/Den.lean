@@ -47,9 +47,9 @@ lemma den_odd_natDegree (q : ℕ) (hq : Odd q) :
     intro N hN
     rw [coeff_sub, coeff_X_pow]
     rcases (show N = 2 * q ∨ 2 * q < N by omega) with rfl | hN'
-    · rw [if_pos rfl, ← hdeg, hmon.coeff_natDegree, sub_self]
-    · rw [if_neg (by omega), coeff_eq_zero_of_natDegree_lt (by omega), sub_zero]
-  · rw [coeff_sub, coeff_X_pow, if_neg (by omega), hcoef]
+    · rw [ite_eq_left rfl, ← hdeg, hmon.coeff_natDegree, sub_self]
+    · rw [ite_eq_right (by omega), coeff_eq_zero_of_natDegree_lt (by omega), sub_zero]
+  · rw [coeff_sub, coeff_X_pow, ite_eq_right (by omega), hcoef]
     decide
 
 /-- **D1.**  `deg (t^{2p} − Q^p) = 2p − 2^{v₂(p)}`. -/

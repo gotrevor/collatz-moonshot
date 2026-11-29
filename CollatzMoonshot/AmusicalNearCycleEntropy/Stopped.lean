@@ -49,8 +49,8 @@ theorem exists_stopped {D p g τ : ℕ} (h : NearCycleAt D p g) (hτ1 : 1 ≤ τ
   change numE p (t + 1) = numE p t + _ at hsucc
   have hEt : Even (amusical^[t] (p : ℤ)) := by
     by_contra hc
-    rw [if_neg hc] at hsucc; omega
-  rw [if_pos hEt] at hsucc
+    rw [ite_eq_right hc] at hsucc; omega
+  rw [ite_eq_left hEt] at hsucc
   have hcT : (pat (t + 1) (p : ℤ)).count true = τ := by
     rw [count_true_pat]; change numE p (t + 1) = τ; omega
   refine ⟨t, htg, ?_, ?_, hcT, ?_, ?_⟩

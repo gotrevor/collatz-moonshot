@@ -46,8 +46,8 @@ theorem cntR_one (x : ℕ → ℤ) : cntR x 1 = if Even (x 0) then 1 else 0 := b
   unfold cntR
   rw [range_one]
   by_cases h : Even (x 0)
-  · rw [filter_singleton, if_pos ⟨h, Or.inl rfl⟩, if_pos h]; rfl
-  · rw [filter_singleton, if_neg (fun h' => h h'.1), if_neg h]; rfl
+  · rw [filter_singleton, ite_eq_left ⟨h, Or.inl rfl⟩, ite_eq_left h]; rfl
+  · rw [filter_singleton, ite_eq_right (fun h' => h h'.1), ite_eq_right h]; rfl
 
 theorem cntR_succ (x : ℕ → ℤ) (k : ℕ) :
     cntR x (k + 2) = cntR x (k + 1) + if Even (x (k + 1)) ∧ Odd (x k) then 1 else 0 := by
@@ -56,8 +56,8 @@ theorem cntR_succ (x : ℕ → ℤ) (k : ℕ) :
   have hiff : (Even (x (k + 1)) ∧ (k + 1 = 0 ∨ Odd (x (k + 1 - 1)))) ↔
       (Even (x (k + 1)) ∧ Odd (x k)) := by simp
   by_cases h : Even (x (k + 1)) ∧ Odd (x k)
-  · rw [if_pos (hiff.mpr h), if_pos h, card_insert_of_notMem (by simp)]
-  · rw [if_neg (fun h' => h (hiff.mp h')), if_neg h]; rfl
+  · rw [ite_eq_left (hiff.mpr h), ite_eq_left h, card_insert_of_notMem (by simp)]
+  · rw [ite_eq_right (fun h' => h (hiff.mp h')), ite_eq_right h]; rfl
 
 theorem cntR_le_succ (x : ℕ → ℤ) (k : ℕ) : cntR x k ≤ cntR x (k + 1) := by
   unfold cntR
@@ -121,7 +121,7 @@ theorem carry_potential (x : ℕ → ℤ) (hE : ∀ k, Even (x k) → 2 * x (k +
   | zero =>
     intro _
     refine ⟨0, by simp [cntE], ?_⟩
-    rw [cntR_one, if_pos h0, if_neg (Int.not_odd_iff_even.mpr h0)]
+    rw [cntR_one, ite_eq_left h0, ite_eq_right (Int.not_odd_iff_even.mpr h0)]
     simp
   | succ k ih =>
     intro hk
@@ -145,14 +145,14 @@ theorem carry_potential (x : ℕ → ℤ) (hE : ∀ k, Even (x k) → 2 * x (k +
         rw [hstep, Real.log_div (by positivity) (by norm_num),
           Real.log_mul (by norm_num) (by positivity)]
       refine ⟨s, ?_, ?_⟩
-      · rw [hlog, cntE_succ, if_pos he]
+      · rw [hlog, cntE_succ, ite_eq_left he]
         convert hs using 2
         push_cast; ring
       · have h1 : (0 : ℝ) ≤ (if Odd (x (k + 1)) then (x 0 : ℝ) / (x (k + 1) - 1) else 0) := by
           split_ifs
           · exact div_nonneg (by linarith) (by linarith)
           · exact le_rfl
-        rw [if_neg (Int.not_odd_iff_even.mpr he)] at hpot
+        rw [ite_eq_right (Int.not_odd_iff_even.mpr he)] at hpot
         have hR : (cntR x (k + 1) : ℝ) ≤ cntR x (k + 1 + 1) := by
           exact_mod_cast cntR_le_succ x (k + 1)
         linarith
@@ -168,7 +168,7 @@ theorem carry_potential (x : ℕ → ℤ) (hE : ∀ k, Even (x k) → 2 * x (k +
       have hc := odd_step_log (by linarith) hstep
       set τ := 1 / ((x (k + 1) : ℝ) - 1) - 1 / ((x k : ℝ) - 1) with hτ
       refine ⟨s + τ, ?_, ?_⟩
-      · rw [cntE_succ, if_neg (Int.not_even_iff_odd.mpr ho)]
+      · rw [cntE_succ, ite_eq_right (Int.not_even_iff_odd.mpr ho)]
         have := abs_add_le (Real.log (x k) - Real.log (x 0) -
           (k * Real.log 3 - (2 * k - cntE x k) * Real.log 2))
           (Real.log (x (k + 1)) - Real.log (x k) - (Real.log 3 - 2 * Real.log 2))
@@ -178,17 +178,17 @@ theorem carry_potential (x : ℕ → ℤ) (hE : ∀ k, Even (x k) → 2 * x (k +
               (Real.log (x (k + 1)) - Real.log (x k) - (Real.log 3 - 2 * Real.log 2))| := by
                 congr 1; ring
           _ ≤ s + τ := by linarith
-      · rw [if_pos ho] at hpot
+      · rw [ite_eq_left ho] at hpot
         rw [cntR_succ]
         have hdiv : (x 0 : ℝ) / (x (k + 1) - 1) ≤ 1 := by
           rw [div_le_one (by linarith)]; linarith
         have hpt : (x 0 : ℝ) * τ = x 0 / (x (k + 1) - 1) - x 0 / (x k - 1) := by
           rw [hτ]; ring
         by_cases hodd : Odd (x (k + 1))
-        · rw [if_pos hodd, if_neg (fun h => (Int.not_even_iff_odd.mpr hodd) h.1)]
+        · rw [ite_eq_left hodd, ite_eq_right (fun h => (Int.not_even_iff_odd.mpr hodd) h.1)]
           push_cast
           nlinarith
-        · rw [if_neg hodd, if_pos ⟨Int.not_odd_iff_even.mp hodd, ho⟩]
+        · rw [ite_eq_right hodd, ite_eq_left ⟨Int.not_odd_iff_even.mp hodd, ho⟩]
           push_cast
           nlinarith
 
@@ -208,12 +208,12 @@ theorem carry_bound (x : ℕ → ℤ) (hE : ∀ k, Even (x k) → 2 * x (k + 1) 
   have hX : (x 0 : ℝ) + 1 ≤ x (g' + 1) := by exact_mod_cast hbig (g' + 1) hg le_rfl
   have hp' : (1 : ℝ) ≤ x 0 := by exact_mod_cast hp
   by_cases hodd : Odd (x (g' + 1))
-  · rw [if_pos hodd, if_neg (fun h => (Int.not_even_iff_odd.mpr hodd) h.1)] at hpot
+  · rw [ite_eq_left hodd, ite_eq_right (fun h => (Int.not_even_iff_odd.mpr hodd) h.1)] at hpot
     have hdiv : (x 0 : ℝ) / (x (g' + 1) - 1) ≤ 1 := by
       rw [div_le_one (by linarith)]; linarith
     push_cast at hpot
     linarith
-  · rw [if_neg hodd] at hpot
+  · rw [ite_eq_right hodd] at hpot
     have : ((if Even (x (g' + 1)) ∧ Odd (x g') then 1 else 0 : ℕ) : ℝ) ≤ 1 := by
       split_ifs <;> norm_num
     push_cast at hpot this ⊢

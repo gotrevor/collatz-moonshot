@@ -325,7 +325,7 @@ theorem exists_linearlyRecurrent_of_finitelyManyOrbits (h : ¬ AmusicalInfinitel
     have hg : ∀ n ∈ S, (amusicalPerm ^ g n) x = n := by
       intro n hn
       have hn' : (n : ℤ) ∈ amusicalOrbit x := (Finset.mem_filter.1 hn).2
-      simp only [g, dif_pos hn']
+      simp only [g, dite_eq_left hn']
       exact Classical.choose_spec hn'
     have hginj : Set.InjOn g S := by
       intro a ha b hb hab

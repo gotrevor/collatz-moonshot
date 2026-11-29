@@ -255,7 +255,7 @@ theorem exists_fourFifthsChildFinset {d x : ℕ} (i : Fin 5) (hd : 2 ≤ d)
                 (574349 / 1000000 : ℝ) *
                   (fourFifthsPotential (shrinkThreeQuartersState i) z : ℝ)) := by
           have := (Rat.cast_lt (K := ℝ)).mpr hrat
-          simp only [hs, if_true] at this
+          simp only [hs, ite_true] at this
           push_cast at this
           convert this using 2
         rw [mul_add, Finset.mul_sum] at hcast
@@ -309,7 +309,7 @@ theorem exists_fourFifthsChildFinset {d x : ℕ} (i : Fin 5) (hd : 2 ≤ d)
                 (fourFifthsPotential
                   (nextThreeQuartersState i (sevenCostsAt x k)) (ys k) : ℝ)) := by
         have := (Rat.cast_lt (K := ℝ)).mpr hrat
-        simp only [hsf, Bool.false_eq_true, if_false, add_zero] at this
+        simp only [hsf, Bool.false_eq_true, ite_false, add_zero] at this
         push_cast at this
         convert this using 2
       rw [Finset.mul_sum] at hcast

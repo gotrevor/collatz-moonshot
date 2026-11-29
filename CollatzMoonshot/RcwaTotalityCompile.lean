@@ -668,14 +668,14 @@ theorem glueNum_plug (hole back : QB) {L : ℕ} (g : GState (Option Unit) N) :
   rcases h : g.base with _ | ⟨⟨⟩⟩
   · have hn : ¬ (Fintype.card (GState Unit N) + (tagNum N g.tag).val <
         Fintype.card (GState Unit N)) := by omega
-    simp only [plugMap, Option.elim, lnum, h, plugReloc, chainFirst, hn, if_false,
+    simp only [plugMap, Option.elim, lnum, h, plugReloc, chainFirst, hn, ite_false,
       Nat.add_sub_cancel_left]
     split_ifs with h1
     · simp
     · simp only [Sum.elim_inl]
       rw [fixTab_lt N back hT]
       simp
-  · simp only [plugMap, Option.elim, lnum, h, plugReloc, hT, if_true, Sum.elim_inl]
+  · simp only [plugMap, Option.elim, lnum, h, plugReloc, hT, ite_true, Sum.elim_inl]
     rw [fixTab_lt N hole hT]
     simp
 
@@ -687,14 +687,14 @@ theorem glueNum_link (back : QB) {L : ℕ} (k : Fin L) (g : GState (Option Unit)
   rcases h : g.base with _ | ⟨⟨⟩⟩
   · have hn : ¬ (Fintype.card (GState Unit N) + (tagNum N g.tag).val <
         Fintype.card (GState Unit N)) := by omega
-    simp only [linkMap, Option.elim, lnum, h, reloc, chainNext, hn, if_false,
+    simp only [linkMap, Option.elim, lnum, h, reloc, chainNext, hn, ite_false,
       Nat.add_sub_cancel_left]
     split_ifs with h1
     · simp
     · simp only [Sum.elim_inl]
       rw [fixTab_lt N back hT]
       simp
-  · simp only [linkMap, Option.elim, lnum, h, reloc, hT, if_true, Sum.elim_inr]
+  · simp only [linkMap, Option.elim, lnum, h, reloc, hT, ite_true, Sum.elim_inr]
 
 /-- **Numbering the typed list gives the explicit list.** -/
 theorem rsGlue_num (B₀ : CM QB ι) (hole back : QB) (i : ι) (p : ι → ℕ) (L : ℕ) :

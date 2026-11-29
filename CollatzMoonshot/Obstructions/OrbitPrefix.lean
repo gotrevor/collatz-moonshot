@@ -53,23 +53,23 @@ lemma transfer_pointCoeff (u v : ℕ) (hv : 0 < v) :
     transfer (pointCoeff u) v = pointCoeff (tstep u) v := by
   unfold transfer pointCoeff
   by_cases h3 : v % 3 = 2
-  · rw [if_pos h3]
+  · rw [ite_eq_left h3]
     have hc : 3 * ((2 * v - 1) / 3) = 2 * v - 1 := by omega
     by_cases h1 : 2 * v = u
     · have hne : (2 * v - 1) / 3 ≠ u := by omega
-      have ht : tstep u = v := by rw [tstep_eq, if_pos (by omega)]; omega
-      rw [if_pos h1, if_neg hne, ht, if_pos rfl]; ring
+      have ht : tstep u = v := by rw [tstep_eq, ite_eq_left (by omega)]; omega
+      rw [ite_eq_left h1, ite_eq_right hne, ht, ite_eq_left rfl]; ring
     · by_cases h2 : (2 * v - 1) / 3 = u
-      · have ht : tstep u = v := by rw [tstep_eq, if_neg (by omega)]; omega
-        rw [if_neg h1, if_pos h2, ht, if_pos rfl]; ring
+      · have ht : tstep u = v := by rw [tstep_eq, ite_eq_right (by omega)]; omega
+        rw [ite_eq_right h1, ite_eq_left h2, ht, ite_eq_left rfl]; ring
       · have hne : ¬ (v = tstep u) := by rw [tstep_eq]; split <;> omega
-        rw [if_neg h1, if_neg h2, if_neg hne]; ring
-  · rw [if_neg h3]
+        rw [ite_eq_right h1, ite_eq_right h2, ite_eq_right hne]; ring
+  · rw [ite_eq_right h3]
     by_cases h1 : 2 * v = u
-    · have ht : tstep u = v := by rw [tstep_eq, if_pos (by omega)]; omega
-      rw [if_pos h1, ht, if_pos rfl]; ring
+    · have ht : tstep u = v := by rw [tstep_eq, ite_eq_left (by omega)]; omega
+      rw [ite_eq_left h1, ht, ite_eq_left rfl]; ring
     · have hne : ¬ (v = tstep u) := by rw [tstep_eq]; split <;> omega
-      rw [if_neg h1, if_neg hne]; ring
+      rw [ite_eq_right h1, ite_eq_right hne]; ring
 
 /-! ## The two transfer preimages of a dyadic ray -/
 
@@ -78,7 +78,7 @@ lemma rayCoeff_two_mul (n v : ℕ) (hn : 0 < n) :
     rayCoeff n (2 * v) = rayCoeff n v + pointCoeff n (2 * v) := by
   unfold pointCoeff
   by_cases hb : 2 * v = n
-  · rw [if_pos hb, rayCoeff_eq_one hn ⟨0, by simp [hb]⟩]
+  · rw [ite_eq_left hb, rayCoeff_eq_one hn ⟨0, by simp [hb]⟩]
     rw [rayCoeff_eq_zero (by
       rintro ⟨j, hj⟩
       have hle : n ≤ 2 ^ j * n := Nat.le_mul_of_pos_left n (by positivity)
@@ -94,7 +94,7 @@ lemma rayCoeff_two_mul (n v : ℕ) (hn : 0 < n) :
             have : 2 * v = 2 * (2 ^ k * n) := by rw [hj, pow_succ]; ring
             omega
       · rintro ⟨j, hj⟩; exact ⟨j + 1, by rw [pow_succ, hj]; ring⟩
-    rw [if_neg hb]
+    rw [ite_eq_right hb]
     by_cases hr : ∃ j, v = 2 ^ j * n
     · rw [rayCoeff_eq_one hn (key.2 hr), rayCoeff_eq_one hn hr]; ring
     · rw [rayCoeff_eq_zero (fun h => hr (key.1 h)), rayCoeff_eq_zero hr]; ring
@@ -105,8 +105,8 @@ lemma rayCoeff_odd_pre (n v : ℕ) (hn : 0 < n) (h3 : v % 3 = 2) :
   have hodd : ((2 * v - 1) / 3) % 2 = 1 := by omega
   unfold pointCoeff
   by_cases he : (2 * v - 1) / 3 = n
-  · rw [if_pos he, rayCoeff_eq_one hn ⟨0, by simp [he]⟩]
-  · rw [if_neg he]
+  · rw [ite_eq_left he, rayCoeff_eq_one hn ⟨0, by simp [he]⟩]
+  · rw [ite_eq_right he]
     refine rayCoeff_eq_zero ?_
     rintro ⟨j, hj⟩
     cases j with
@@ -124,8 +124,8 @@ lemma transfer_rayCoeff_eq (n v : ℕ) (hn : 0 < n) (hv : 0 < v) :
     unfold transfer
     rw [rayCoeff_two_mul n v hn]
     by_cases h3 : v % 3 = 2
-    · rw [if_pos h3, if_pos h3, rayCoeff_odd_pre n v hn h3]; ring
-    · rw [if_neg h3, if_neg h3]; ring
+    · rw [ite_eq_left h3, ite_eq_left h3, rayCoeff_odd_pre n v hn h3]; ring
+    · rw [ite_eq_right h3, ite_eq_right h3]; ring
   rw [e1, transfer_pointCoeff n v hv]
 
 /-! ## The finite prefix -/
@@ -137,8 +137,8 @@ lemma transfer_orbitPrefixCoeff (n L v : ℕ) :
         + ∑ j ∈ Finset.Ico 1 L, transfer (pointCoeff ((tstep^[j]) n)) v := by
   unfold transfer orbitPrefixCoeff
   by_cases h3 : v % 3 = 2
-  · simp only [if_pos h3, Finset.sum_add_distrib]; ring
-  · simp only [if_neg h3, add_zero]
+  · simp only [ite_eq_left h3, Finset.sum_add_distrib]; ring
+  · simp only [ite_eq_right h3, add_zero]
 
 lemma telescope_sub (g : ℕ → ℚ) (L : ℕ) (hL : 1 ≤ L) :
     ∑ j ∈ Finset.Ico 1 L, (g (j + 1) - g j) = g L - g 1 := by

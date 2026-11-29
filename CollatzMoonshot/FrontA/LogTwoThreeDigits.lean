@@ -29,7 +29,7 @@ set_option maxRecDepth 100000
 theorem log_two_bounds :
     (69314718055994530941723212145817656807550013 : ℝ) / 10 ^ 44 < Real.log 2 ∧
       Real.log 2 < (69314718055994530941723212145817656807550015 : ℝ) / 10 ^ 44 := by
-  have habs : |(1:ℝ)/2| = 1/2 := by rw [abs_of_pos] <;> norm_num
+  have habs : |(1:ℝ)/2| = 1/2 := by rw [abs_of_pos]; norm_num
   have h := Real.abs_log_sub_add_sum_range_le (x := (1:ℝ)/2) (by rw [habs]; norm_num) 150
   rw [habs, show (1:ℝ) - 1/2 = 1/2 by norm_num,
     show Real.log ((1:ℝ)/2) = -Real.log 2 by rw [one_div, Real.log_inv], abs_le] at h
@@ -50,11 +50,11 @@ and the frozen upper digit `…057` has only `2.2·10^-45` of slack. -/
 theorem log_three_bounds :
     (109861228866810969139524523692252570464749055 : ℝ) / 10 ^ 44 < Real.log 3 ∧
       Real.log 3 < (109861228866810969139524523692252570464749057 : ℝ) / 10 ^ 44 := by
-  have habs2 : |(1:ℝ)/2| = 1/2 := by rw [abs_of_pos] <;> norm_num
+  have habs2 : |(1:ℝ)/2| = 1/2 := by rw [abs_of_pos]; norm_num
   have h2 := Real.abs_log_sub_add_sum_range_le (x := (1:ℝ)/2) (by rw [habs2]; norm_num) 150
   rw [habs2, show (1:ℝ) - 1/2 = 1/2 by norm_num,
     show Real.log ((1:ℝ)/2) = -Real.log 2 by rw [one_div, Real.log_inv], abs_le] at h2
-  have habs3 : |(1:ℝ)/3| = 1/3 := by rw [abs_of_pos] <;> norm_num
+  have habs3 : |(1:ℝ)/3| = 1/3 := by rw [abs_of_pos]; norm_num
   have h3 := Real.abs_log_sub_add_sum_range_le (x := (1:ℝ)/3) (by rw [habs3]; norm_num) 96
   rw [habs3, show (1:ℝ) - 1/3 = 2/3 by norm_num,
     show Real.log ((2:ℝ)/3) = Real.log 2 - Real.log 3 by

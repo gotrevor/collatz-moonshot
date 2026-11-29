@@ -70,7 +70,7 @@ theorem blockMultiplier_gap (q e : ℕ) (hq : 0 < q) :
     rw [pow_succ, mul_comm]
     exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by norm_num) (by norm_num) k)
       (by norm_num)
-  have htwo : (2 : ℚ)^k ≤ 4^k := by gcongr <;> norm_num
+  have htwo : (2 : ℚ)^k ≤ 4^k := by gcongr; norm_num
   have hp : (3 : ℚ)^(k+1) + 2^k ≤ 2^(k+1) * 2^(k+1) := by
     have he : (4 : ℚ)^k = 2^k * 2^k := by rw [← mul_pow]; norm_num
     simp only [pow_succ] at hpow ⊢

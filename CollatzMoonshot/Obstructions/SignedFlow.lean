@@ -87,17 +87,17 @@ private lemma basinIndicator_invariant (u : ℕ) :
   classical
   simp only [basinIndicator]
   by_cases h : reachesOne u
-  · rw [if_pos ((reachesOne_step_iff u).mp h), if_pos h]
-  · rw [if_neg (fun hc => h ((reachesOne_step_iff u).mpr hc)), if_neg h]
+  · rw [ite_eq_left ((reachesOne_step_iff u).mp h), ite_eq_left h]
+  · rw [ite_eq_right (fun hc => h ((reachesOne_step_iff u).mpr hc)), ite_eq_right h]
 
 private lemma basinIndicator_one : basinIndicator 1 = 1 := by
   classical
-  rw [basinIndicator, if_pos ⟨0, rfl⟩]
+  rw [basinIndicator, ite_eq_left ⟨0, rfl⟩]
 
 private lemma basinIndicator_of_not {u : ℕ} (h : ¬ reachesOne u) :
     basinIndicator u = 0 := by
   classical
-  rw [basinIndicator, if_neg h]
+  rw [basinIndicator, ite_eq_right h]
 
 /-- Every function constant along `tstep` edges annihilates every finite
 signed boundary.  This is the component-charge invariant; no positivity is

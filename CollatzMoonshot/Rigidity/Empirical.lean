@@ -281,7 +281,7 @@ theorem T2_iterate_natCast_mem_oddSetZ2 (n k : ℕ) :
     T2^[k] (n : ℤ_[2]) ∈ oddSetZ2 ↔ step^[k] n % 2 = 1 := by
   rw [T2_iterate_natCast]
   unfold oddSetZ2
-  rw [Set.mem_compl_iff, Set.mem_setOf_eq, two_dvd_natCast_iff]
+  rw [Set.mem_compl_iff, Set.mem_ofPred_eq, two_dvd_natCast_iff]
   omega
 
 /-- **The frequency link.**  The empirical odd-mass is exactly the odd-step count over `N`
@@ -299,9 +299,9 @@ theorem empiricalMeasure_oddSetZ2 (n : ℕ) (N : ℕ) :
     rw [Measure.dirac_apply' _ hmeas]
     by_cases h : step^[k] n % 2 = 1
     · rw [Set.indicator_of_mem ((T2_iterate_natCast_mem_oddSetZ2 n k).mpr h), Pi.one_apply,
-        if_pos h]
+        ite_eq_left h]
     · rw [Set.indicator_of_notMem (fun hc => h ((T2_iterate_natCast_mem_oddSetZ2 n k).mp hc)),
-        if_neg h]
+        ite_eq_right h]
   simp_rw [hterm]
   induction N with
   | zero => simp

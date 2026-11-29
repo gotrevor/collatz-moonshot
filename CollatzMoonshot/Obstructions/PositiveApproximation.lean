@@ -182,13 +182,13 @@ lemma ray_any_iff (base n : ℕ) (hb : 0 < base) :
 lemma rayCoeff_eq_one {base n : ℕ} (hb : 0 < base) (h : ∃ j, n = 2 ^ j * base) :
     rayCoeff base n = 1 := by
   unfold rayCoeff
-  rw [if_pos ((ray_any_iff base n hb).2 h)]
+  rw [ite_eq_left ((ray_any_iff base n hb).2 h)]
 
 attribute [local instance 2000] instLawfulBEq in
 lemma rayCoeff_eq_zero {base n : ℕ} (h : ¬ ∃ j, n = 2 ^ j * base) :
     rayCoeff base n = 0 := by
   unfold rayCoeff
-  rw [if_neg]
+  rw [ite_eq_right]
   intro hh
   simp only [List.any_eq_true, List.mem_range, beq_iff_eq] at hh
   obtain ⟨j, -, hj⟩ := hh
@@ -201,10 +201,10 @@ lemma sumFin_eq_one {K n : ℕ} (h : FinAt K n) :
   obtain ⟨j, hj1, hjK, hn⟩ := h
   simp only [napx] at hn
   rw [Finset.sum_eq_single_of_mem j (Finset.mem_Ico.2 ⟨hj1, hjK⟩)]
-  · rw [if_pos hn]
+  · rw [ite_eq_left hn]
   · intro i hi hij
     rw [Finset.mem_Ico] at hi
-    rw [if_neg]
+    rw [ite_eq_right]
     intro hni
     exact hij (napx_inj K i j (le_of_lt hi.2) (le_of_lt hjK) (by
       simp only [napx]; rw [← hni, ← hn]))
@@ -214,7 +214,7 @@ lemma sumFin_eq_zero {K n : ℕ} (h : ¬ FinAt K n) :
   refine Finset.sum_eq_zero ?_
   intro i hi
   rw [Finset.mem_Ico] at hi
-  rw [if_neg]
+  rw [ite_eq_right]
   intro hni
   exact h ⟨i, hi.1, hi.2, hni⟩
 
@@ -386,18 +386,18 @@ theorem positiveApproximationFamily : PositiveApproximationFamily := by
     by_cases hf' : FinAt' K n
     · -- the odd preimage fires
       have h3 : n % 3 = 2 := finAt'_mod_three hf'
-      rw [if_pos h3, approxCoeff_odd_preimage_eq_one hK1 hn hf']
+      rw [ite_eq_left h3, approxCoeff_odd_preimage_eq_one hK1 hn hf']
       rcases (finAt'_iff hK1).1 hf' with hf | htop
       · -- interior chain point: no defect
         have hne : n ≠ 3 ^ K - 1 := by
           rw [← hnapxK]; exact finAt_ne_top hK1 hf
-        rw [if_neg hne, approxCoeff_eq_one_of_fin hK1 hf]
+        rw [ite_eq_right hne, approxCoeff_eq_one_of_fin hK1 hf]
         by_cases hr : RayAt K n
         · exact absurd hf (fun h => ray_finAt_disjoint hK1 hr h)
         · rw [approxCoeff_two_mul_eq_zero hK1 hr]; ring
       · -- the endpoint: defect one
         have heq : n = 3 ^ K - 1 := by rw [htop, hnapxK]
-        rw [if_pos heq]
+        rw [ite_eq_left heq]
         have hfn : ¬ FinAt K n := fun h => finAt_ne_top hK1 h htop
         by_cases hr : RayAt K n
         · rw [approxCoeff_two_mul_eq_one hK1 hr, approxCoeff_eq_one_of_ray hK1 hr]
@@ -410,11 +410,11 @@ theorem positiveApproximationFamily : PositiveApproximationFamily := by
         rw [← hnapxK]
         intro h
         exact hf' ((finAt'_iff hK1).2 (Or.inr h))
-      rw [if_neg hne]
+      rw [ite_eq_right hne]
       have hsecond : (if n % 3 = 2 then approxCoeff K ((2 * n - 1) / 3) else 0) = 0 := by
         by_cases h3 : n % 3 = 2
-        · rw [if_pos h3, approxCoeff_odd_preimage_eq_zero hK1 hn h3 hf']
-        · rw [if_neg h3]
+        · rw [ite_eq_left h3, approxCoeff_odd_preimage_eq_zero hK1 hn h3 hf']
+        · rw [ite_eq_right h3]
       rw [hsecond]
       by_cases hr : RayAt K n
       · rw [approxCoeff_two_mul_eq_one hK1 hr, approxCoeff_eq_one_of_ray hK1 hr]; ring

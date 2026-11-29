@@ -258,7 +258,7 @@ theorem fwdLatticeCount_eq_zero_of_lt {t o : ℕ} (h : t < o) :
   unfold fwdLatticeCount
   apply Finset.sum_eq_zero
   intro w _
-  rw [if_neg]
+  rw [ite_eq_right]
   rintro ⟨_, rfl⟩
   exact (not_le_of_gt h) (latticeMarked_le w)
 
@@ -268,7 +268,7 @@ theorem bwdLatticeCount_eq_zero_of_lt {t o : ℕ} (h : t < o) :
   unfold bwdLatticeCount
   apply Finset.sum_eq_zero
   intro w _
-  rw [if_neg]
+  rw [ite_eq_right]
   rintro ⟨_, rfl⟩
   exact (not_le_of_gt h) (latticeMarked_le w)
 
@@ -339,17 +339,17 @@ theorem fwdLatticeCount_succ (t o : ℕ) :
   unfold fwdLatticeCount
   rw [sum_bool_snoc_nat, Fintype.sum_bool]
   by_cases hg : 2 ^ (t + 1 + o) < 3 ^ (t + 1)
-  · rw [if_pos hg]
+  · rw [ite_eq_left hg]
     by_cases ho : o = 0
     · subst o
-      simp only [if_pos, add_zero]
+      simp only [ite_eq_left, add_zero]
       simp_rw [fwdLatticeGood_marked_snoc_true, fwdLatticeGood_marked_snoc_false]
       simp [hg]
-    · rw [if_neg ho]
+    · rw [ite_eq_right ho]
       simp_rw [fwdLatticeGood_marked_snoc_true, fwdLatticeGood_marked_snoc_false]
       simp [hg, ho]
       omega
-  · rw [if_neg hg]
+  · rw [ite_eq_right hg]
     simp_rw [fwdLatticeGood_marked_snoc_true, fwdLatticeGood_marked_snoc_false]
     simp [hg]
 
@@ -362,17 +362,17 @@ theorem bwdLatticeCount_succ (t o : ℕ) :
   unfold bwdLatticeCount
   rw [sum_bool_snoc_nat, Fintype.sum_bool]
   by_cases hg : 3 ^ (t + 1) < 2 ^ (t + 1 + o)
-  · rw [if_pos hg]
+  · rw [ite_eq_left hg]
     by_cases ho : o = 0
     · subst o
-      simp only [if_pos, mul_zero, add_zero]
+      simp only [ite_eq_left, mul_zero, add_zero]
       simp_rw [bwdLatticeGood_marked_snoc_true, bwdLatticeGood_marked_snoc_false]
       simp_rw [latticeMarked_snoc]
       simp [hg]
-    · rw [if_neg ho]
+    · rw [ite_eq_right ho]
       simp_rw [bwdLatticeGood_marked_snoc_true, bwdLatticeGood_marked_snoc_false]
       simp_rw [latticeMarked_snoc]
-      simp only [hg, and_true, if_true]
+      simp only [hg, and_true, ite_true]
       simp [ho, pow_succ]
       have hfactor :
           (∑ x : Fin t → Bool,
@@ -395,7 +395,7 @@ theorem bwdLatticeCount_succ (t o : ℕ) :
           _ = _ := by omega
       rw [hfactor]
       omega
-  · rw [if_neg hg]
+  · rw [ite_eq_right hg]
     simp_rw [bwdLatticeGood_marked_snoc_true, bwdLatticeGood_marked_snoc_false]
     simp_rw [latticeMarked_snoc]
     simp [hg]
@@ -513,9 +513,9 @@ theorem fwdSurv_mul_two (L : ℕ) :
               i.val < t ∧ w i = true).card)) < 3 ^ t) ↔ FwdLatticeGood w := by
         rfl
       by_cases hw : FwdLatticeGood w
-      · rw [if_pos hw, if_pos (hiff.mpr hw), ← mul_pow]
+      · rw [ite_eq_left hw, ite_eq_left (hiff.mpr hw), ← mul_pow]
         norm_num
-      · rw [if_neg hw, if_neg (fun h => hw (hiff.mp h))]
+      · rw [ite_eq_right hw, ite_eq_right (fun h => hw (hiff.mp h))]
         simp
     _ = (fwdLatticeNum L : ℚ) := by exact_mod_cast hcount.symm
 
@@ -542,9 +542,9 @@ theorem bwdSurv_mul_three (L : ℕ) :
         intro w _
         have hiff : BwdGood L w ↔ BwdLatticeGood w := by rfl
         by_cases hw : BwdLatticeGood w
-        · rw [if_pos hw, if_pos (hiff.mpr hw)]
+        · rw [ite_eq_left hw, ite_eq_left (hiff.mpr hw)]
           rfl
-        · rw [if_neg hw, if_neg (fun h => hw (hiff.mp h))]
+        · rw [ite_eq_right hw, ite_eq_right (fun h => hw (hiff.mp h))]
       _ = bwdLatticeNum L := hcount.symm)
 
 /-- The lattice recurrence reproduces the four small window-density controls. -/

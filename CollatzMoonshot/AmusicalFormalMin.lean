@@ -76,7 +76,7 @@ theorem formalMin_unique {x : ℤ} {j : ℤ} (hx : FormalMin x)
         have hxy := hx n hnpos
         have hyy := hy n hnpos
         have hpow : (amusicalPerm ^ Int.ofNat n) x = amusical^[n] x := by
-          rw [Int.ofNat_eq_coe, amusical_iterate_eq_perm_pow]
+          rw [Int.ofNat_eq_natCast, amusical_iterate_eq_perm_pow]
         rw [hpow, kBwd_forward_iterate] at hyy
         exact absurd (hxy.1.trans hyy.2) (lt_irrefl _)
   | negSucc n =>

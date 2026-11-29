@@ -705,17 +705,20 @@ theorem kappaInv_kappa (x : ℤ) : kappaInv (kappa x) = x := by
 theorem kappa_kappaInv (y : ℤ) : kappa (kappaInv y) = y := by
   have h : y % 4 = 0 ∨ y % 4 = 2 ∨ y % 4 = 3 ∨ y % 12 = 5 ∨ y % 12 = 1 ∨ y % 12 = 9 := by omega
   rcases h with h | h | h | h | h | h
-  · rw [kappaInv, if_pos h]; unfold kappa; split_ifs <;> omega
-  · rw [kappaInv, if_neg (by omega), if_pos h]; unfold kappa; split_ifs <;> omega
-  · rw [kappaInv, if_neg (by omega), if_neg (by omega), if_pos h]; unfold kappa
+  · rw [kappaInv, ite_eq_left h]; unfold kappa; split_ifs <;> omega
+  · rw [kappaInv, ite_eq_right (by omega), ite_eq_left h]; unfold kappa; split_ifs <;> omega
+  · rw [kappaInv, ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_left h]; unfold kappa
     split_ifs <;> omega
-  · rw [kappaInv, if_neg (by omega), if_neg (by omega), if_neg (by omega), if_pos h]
+  · rw [kappaInv, ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega),
+      ite_eq_left h]
     unfold kappa; split_ifs <;> omega
-  · rw [kappaInv, if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega),
-      if_pos h]
+  · rw [kappaInv, ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega),
+      ite_eq_right (by omega),
+      ite_eq_left h]
     unfold kappa; split_ifs <;> omega
-  · rw [kappaInv, if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega),
-      if_neg (by omega)]
+  · rw [kappaInv, ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega),
+      ite_eq_right (by omega),
+      ite_eq_right (by omega)]
     unfold kappa; split_ifs <;> omega
 
 /-- `κ` as a permutation of `ℤ`. -/
@@ -896,7 +899,7 @@ theorem kCover_step {F Z O : ℤ → Prop} {v : ℤ} (h : kCover F Z O v) :
   have hv3 : v % 3 = 0 ∨ v % 3 = 1 ∨ v % 3 = 2 := by omega
   rcases h with hF | ⟨hv, hZ⟩ | ⟨hv, hO⟩
   · rcases hv3 with hv3 | hv3 | hv3
-    · have hT : kappaT v = 2 * (v / 3) + 1 := by unfold kappaT; split_ifs <;> omega
+    · have hT : kappaT v = 2 * (v / 3) + 1 := by unfold kappaT; split_ifs; omega
       rw [hT]
       exact Or.inl (Or.inl ⟨by omega, key (by omega) hF⟩)
     · have hT : kappaT v = 6 * (v / 3) := by unfold kappaT; split_ifs <;> omega

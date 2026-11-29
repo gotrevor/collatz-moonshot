@@ -177,7 +177,7 @@ theorem infinitelyManyOrbits_iff_reversor :
       if hO : O.Nonempty then Classical.choose hO else 0
     have hchoose_mem : ∀ {O : Set ℤ}, O.Nonempty → choosePoint O ∈ O := by
       intro O hO
-      simp only [choosePoint, dif_pos hO]
+      simp only [choosePoint, dite_eq_left hO]
       exact Classical.choose_spec hO
     let base : ℤ → ℤ := fun x => choosePoint (amusicalOrbit x)
     have hbase_mem (x : ℤ) : base x ∈ amusicalOrbit x := by

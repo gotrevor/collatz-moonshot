@@ -40,11 +40,11 @@ private lemma Finsum_iterate_deriv [CommRing R] (k : ℕ) (h : ℕ → ℕ) :
   induction' k + 1 with n hn
   · simp only [Finset.range_zero, Finset.sum_empty, iterate_map_zero]
   · rw [Finset.sum_range, Finset.sum_range, Fin.sum_univ_castSucc, Fin.sum_univ_castSucc] at *
-    simp only [Fin.coe_castSucc, Fin.val_last, iterate_map_add, hn, add_right_inj]
+    simp only [Fin.val_castSucc, Fin.val_last, iterate_map_add, hn, add_right_inj]
     rw [nsmul_eq_mul, mul_assoc, ← nsmul_eq_mul, Polynomial.iterate_derivative_smul, nsmul_eq_mul,
       mul_assoc]
     rcases n.even_or_odd with (hn1 | hn2)
-    · simp_all only [nsmul_eq_mul, Int.even_coe_nat, Even.neg_pow, one_pow, one_mul]
+    · simp_all only [nsmul_eq_mul, Int.even_natCast, Even.neg_pow, one_pow, one_mul]
     · rw [Odd.neg_one_pow]
       simp only [neg_mul, one_mul, iterate_map_neg, mul_neg]
       exact_mod_cast hn2

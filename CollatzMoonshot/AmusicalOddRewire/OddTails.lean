@@ -53,7 +53,7 @@ theorem exists_late_odd {y : ℕ} (hy : y ≠ 0) : ∃ j : ℕ, Odd (amusical^[j
   refine ⟨a, ?_⟩
   push_cast
   rw [amusical_iterate_two_pow_mul]
-  exact (Odd.pow (by decide : Odd (3 : ℤ))).mul (Int.odd_coe_nat b |>.2 hb)
+  exact (Odd.pow (by decide : Odd (3 : ℤ))).mul (Int.odd_natCast b |>.2 hb)
 
 theorem amusicalInv_le_of_even {m : ℤ} (hm : 0 ≤ m) (he : Even (amusicalInv m)) :
     amusicalInv m ≤ m := by
@@ -92,14 +92,14 @@ theorem gluePt_odd_of_infinite {x : ℕ}
     obtain ⟨j, hj⟩ := exists_late_odd (Nat.pos_iff_ne_zero.1 hpos)
     refine ⟨((j + k : ℕ) : ℤ), by omega, ?_⟩
     show Odd _
-    rw [← Int.odd_coe_nat, amusicalNatPerm_pow_nat_cast, Function.iterate_add_apply,
+    rw [← Int.odd_natCast, amusicalNatPerm_pow_nat_cast, Function.iterate_add_apply,
       ← amusicalNatPerm_pow_nat_cast k x]
     exact hj
   · obtain ⟨t, ht⟩ := exists_early_odd (z := (amusicalNatPerm ^ (-((-K).toNat : ℤ))) x)
       (by rwa [perm_zpow_range_apply_zpow])
     refine ⟨-(((t + 1 + (-K).toNat : ℕ)) : ℤ), by omega, ?_⟩
     show Odd _
-    rw [← Int.odd_coe_nat, amusicalNatPerm_pow_neg_nat_cast, Function.iterate_add_apply,
+    rw [← Int.odd_natCast, amusicalNatPerm_pow_neg_nat_cast, Function.iterate_add_apply,
       ← amusicalNatPerm_pow_neg_nat_cast]
     exact ht
 

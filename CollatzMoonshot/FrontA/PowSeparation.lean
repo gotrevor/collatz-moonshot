@@ -554,7 +554,7 @@ theorem grow_two_three (k : ℕ) (hk : 15 ≤ k) : 3 ^ (k + 2) ≤ 2 ^ (2 * k - 
       calc 3 ^ (n + 1 + 2) = 3 ^ (n + 2) * 3 := by
               rw [show n + 1 + 2 = (n + 2) + 1 by ring, pow_succ]
         _ ≤ 2 ^ (2 * n - 3) * 3 := by gcongr
-        _ ≤ 2 ^ (2 * n - 3) * 2 ^ 2 := by gcongr <;> norm_num
+        _ ≤ 2 ^ (2 * n - 3) * 2 ^ 2 := by gcongr; norm_num
         _ = 2 ^ (2 * (n + 1) - 3) := by rw [e2, pow_add]
 
 /-- Finite check (`native_decide`): for `6 ≤ k ≤ 14`, no near-critical configuration survives the

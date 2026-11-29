@@ -839,14 +839,14 @@ theorem residueTransitive_lift_dvd_qR (hcop : Nat.Coprime p q) (hq : 0 < q) (hqp
   · refine residueTransitive_lift_branch s hq hqp hℓ hℓ2
       (Nat.isCoprime_iff_coprime.2 (Nat.Coprime.coprime_dvd_left hℓq hcop.symm)) (ε := 0)
       (Or.inl rfl) (fun n hn => ?_) (fun n hn => ?_) hℓM h e
-    · unfold branchQ; rw [if_pos hn]; exact_mod_cast hℓq
-    · unfold branchQ; rw [if_neg hn, ← hRc]
+    · unfold branchQ; rw [ite_eq_left hn]; exact_mod_cast hℓq
+    · unfold branchQ; rw [ite_eq_right hn, ← hRc]
       exact Nat.isCoprime_iff_coprime.2 (Nat.Coprime.coprime_dvd_left hℓq hqR)
   · refine residueTransitive_lift_branch s hq hqp hℓ hℓ2
       (Nat.isCoprime_iff_coprime.2 (Nat.Coprime.coprime_dvd_left hℓR hpR.symm)) (ε := 1)
       (Or.inr rfl) (fun n hn => ?_) (fun n hn => ?_) hℓM h e
-    · unfold branchQ; rw [if_neg (by omega), ← hRc]; exact_mod_cast hℓR
-    · unfold branchQ; rw [if_pos (by omega)]
+    · unfold branchQ; rw [ite_eq_right (by omega), ← hRc]; exact_mod_cast hℓR
+    · unfold branchQ; rw [ite_eq_left (by omega)]
       exact Nat.isCoprime_iff_coprime.2 (Nat.Coprime.coprime_dvd_left hℓR hqR.symm)
 
 /-- **(ratified).**  **Lemma A₂** (`p` odd, the prime `2`): every piece `a + 2Qℤ ↦ c + pℤ`
@@ -1093,12 +1093,12 @@ theorem residueTransitive_base_two_pow (hp : Even p) (hp4 : 4 ≤ p) (hcop : Nat
   let J : ZMod 2 → Set ℤ := fun β => if β = 0 then {j | evenLo s ≤ j ∧ j < evenLo s + q}
     else {j | oddLo s ≤ j ∧ j < oddLo s + ((p : ℤ) - q)}
   have h10 : (1 : ZMod 2) ≠ 0 := by decide
-  have hH0 : ∀ j x, H 0 j x = (p' * x - j) * ↑uq⁻¹ := fun j x => if_pos rfl
-  have hH1 : ∀ j x, H 1 j x = (p' * (x + 1) - j) * ↑uR⁻¹ := fun j x => if_neg h10
+  have hH0 : ∀ j x, H 0 j x = (p' * x - j) * ↑uq⁻¹ := fun j x => ite_eq_left rfl
+  have hH1 : ∀ j x, H 1 j x = (p' * (x + 1) - j) * ↑uR⁻¹ := fun j x => ite_eq_right h10
   have hJ0 : ∀ j, j ∈ J 0 ↔ evenLo s ≤ j ∧ j < evenLo s + q := fun j => by
-    simp only [J, if_pos rfl]; rfl
+    simp only [J, ite_eq_left rfl]; rfl
   have hJ1 : ∀ j, j ∈ J 1 ↔ oddLo s ≤ j ∧ j < oddLo s + ((p : ℤ) - q) := fun j => by
-    simp only [J, if_neg h10]; rfl
+    simp only [J, ite_eq_right h10]; rfl
   rw [residueTransitive_iff_closed]
   intro C hC
   rw [residueClosed_iff_edge] at hC
@@ -1296,7 +1296,7 @@ theorem two_minus_not_residueTransitive {M : ℕ} (hM4 : 4 ≤ M) (hM : Even M) 
     ¬ ResidueTransitive (wythoff .minus 2 1) M := by
   have h2 : (2 : ℤ) ∣ M := by exact_mod_cast even_iff_two_dvd.1 hM
   have hWe : ∀ n : ℤ, n % 2 = 0 → wythoff .minus 2 1 n = n - 1 := fun n hn => by
-    simp only [wythoff, hn, if_true, Nat.cast_ofNat, Nat.cast_one, Int.ediv_one]; omega
+    simp only [wythoff, hn, ite_true, Nat.cast_ofNat, Nat.cast_one, Int.ediv_one]; omega
   have hWo : ∀ n : ℤ, n % 2 = 1 → wythoff .minus 2 1 n = n + 1 := fun n hn => by
     simp only [wythoff, hn, Nat.cast_ofNat, Nat.cast_one]; norm_num; omega
   have hpar : ∀ (n c : ℤ), (n : ZMod M) = (c : ZMod M) → n % 2 = c % 2 := fun n c h => by

@@ -60,7 +60,7 @@ private theorem stepSym_iterate_add_forwardPeriod (t : ℕ) (n q : ℤ) :
           · have hnform : n = 2 * (n / 2) := by
               have := Int.mul_ediv_add_emod n 2
               omega
-            rw [if_pos hn]
+            rw [ite_eq_left hn]
             conv_lhs => rw [show n + 2 * amusicalForwardPeriod t (amusical n) * q =
               2 * (n / 2 + amusicalForwardPeriod t (amusical n) * q) by
                 linear_combination hnform]
@@ -72,7 +72,7 @@ private theorem stepSym_iterate_add_forwardPeriod (t : ℕ) (n q : ℤ) :
             ring
           · have hnodd : n % 2 = 1 := by omega
             have hmod : n % 4 = 1 ∨ n % 4 = 3 := by omega
-            rw [if_neg hn]
+            rw [ite_eq_right hn]
             rcases hmod with hn1 | hn3
             · have hnform : n = 4 * (n / 4) + 1 := by
                 have := Int.mul_ediv_add_emod n 4
@@ -359,7 +359,7 @@ private theorem orphan_forbids_surjective_reversor
       stepSym (amusical (amusicalInv^[j.val] n)) := by
     by_cases hj0 : j.val = 0
     · simp [s, hj0]
-    · simp only [s, dif_neg hj0]
+    · simp only [s, dite_eq_right hj0]
       have he : j.val = (j.val - 1) + 1 := by omega
       rw [he, Function.iterate_succ_apply']
       simp only [amusical_amusicalInv]
@@ -714,13 +714,13 @@ private theorem exactPeriod_two : HasExactAmusicalPeriod 2 2 := by
   constructor
   · decide
   · intro q hq hlt
-    interval_cases q <;> decide
+    interval_cases q; decide
 
 private theorem exactPeriod_negTwo : HasExactAmusicalPeriod 2 (-2) := by
   constructor
   · decide
   · intro q hq hlt
-    interval_cases q <;> decide
+    interval_cases q; decide
 
 private theorem exactPeriod_four : HasExactAmusicalPeriod 5 4 := by
   constructor

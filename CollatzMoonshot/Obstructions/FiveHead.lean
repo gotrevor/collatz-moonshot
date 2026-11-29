@@ -25,7 +25,7 @@ open CollatzMoonshot.FrontB in
 /-- For an odd `u`, the halving step satisfies `2 * tstep u = 3 * u + 1`. -/
 theorem two_tstep_odd {u : ℕ} (hu : u % 2 = 1) : 2 * tstep u = 3 * u + 1 := by
   have h2 : ¬ u % 2 = 0 := by omega
-  simp only [tstep, h2, if_false]
+  simp only [tstep, h2, ite_false]
   omega
 
 open CollatzMoonshot.FrontB in

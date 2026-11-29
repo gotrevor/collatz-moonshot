@@ -219,13 +219,13 @@ def segMin (n m : ℕ) : ℕ :=
 
 theorem segMin_le {n m i : ℕ} (hi : i ∈ oddSteps n m) : segMin n m ≤ tstep^[i] n := by
   unfold segMin
-  rw [dif_pos ⟨i, hi⟩]
+  rw [dite_eq_left ⟨i, hi⟩]
   exact Finset.inf'_le _ hi
 
 theorem exists_segMin_eq {n m : ℕ} (h : (oddSteps n m).Nonempty) :
     ∃ i ∈ oddSteps n m, segMin n m = tstep^[i] n := by
   unfold segMin
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   exact Finset.exists_mem_eq_inf' h _
 
 theorem one_le_segMin {n m : ℕ} (h : (oddSteps n m).Nonempty) : 1 ≤ segMin n m := by

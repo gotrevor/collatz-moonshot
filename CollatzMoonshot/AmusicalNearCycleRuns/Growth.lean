@@ -81,12 +81,12 @@ theorem numE_potential (x : ℕ → ℤ) (hE : ∀ k, Even (x k) → 2 * x (k + 
     refine ⟨v, o, ho, hx, ?_⟩
     rw [cntR_one]
     by_cases he : Even (x 0)
-    · rw [if_pos he, pow_one]
+    · rw [ite_eq_left he, pow_one]
       simp only [cntE, range_zero, filter_empty, card_empty, CharP.cast_eq_zero, zero_add]
       constructor
       · exact mul_le_mul_of_nonneg_right hv (by linarith)
       · nlinarith
-    · rw [if_neg he, pow_zero]
+    · rw [ite_eq_right he, pow_zero]
       have hv0 : v = 0 := (odd_iff_two_pow_mul ho hx).mp (Int.not_even_iff_odd.mp he)
       subst hv0
       simp [cntE, hc]
@@ -109,8 +109,8 @@ theorem numE_potential (x : ℕ → ℤ) (hE : ∀ k, Even (x k) → 2 * x (k + 
         rw [hstepR, Real.logb_div (by positivity) (by norm_num),
           Real.logb_mul (by positivity) (by norm_num), Real.logb_self_eq_one hb]
       refine ⟨w, 3 * o, Odd.mul (by decide) ho, hx1, ?_⟩
-      rw [cntR_succ, if_neg (fun h => (Int.not_odd_iff_even.mpr he) h.2), add_zero, cntE_succ,
-        if_pos he, hlog]
+      rw [cntR_succ, ite_eq_right (fun h => (Int.not_odd_iff_even.mpr he) h.2), add_zero, cntE_succ,
+        ite_eq_left he, hlog]
       push_cast at hA hB ⊢
       constructor <;> linarith
     · -- an odd step
@@ -125,7 +125,7 @@ theorem numE_potential (x : ℕ → ℤ) (hE : ∀ k, Even (x k) → 2 * x (k + 
         Real.logb_lt_logb hb (by linarith) hlt
       have hlog0 : 0 ≤ Real.logb 2 (x (k + 1)) :=
         Real.logb_nonneg hb (by linarith)
-      rw [cntE_succ, if_neg (Int.not_even_iff_odd.mpr hodd), add_zero]
+      rw [cntE_succ, ite_eq_right (Int.not_even_iff_odd.mpr hodd), add_zero]
       simp only [CharP.cast_eq_zero, add_zero, zero_mul] at hA hB
       obtain ⟨v', o', ho', hx'⟩ := exists_two_pow_mul_odd
         (by exact_mod_cast (by linarith : (0 : ℝ) < x (k + 1)) : 0 < x (k + 1))
@@ -133,7 +133,7 @@ theorem numE_potential (x : ℕ → ℤ) (hE : ∀ k, Even (x k) → 2 * x (k + 
         (by exact_mod_cast (by linarith : (0 : ℝ) < x (k + 1))) hx'
       refine ⟨v', o', ho', hx', ?_⟩
       by_cases he' : Even (x (k + 1))
-      · rw [cntR_succ, if_pos ⟨he', hodd⟩, pow_succ]
+      · rw [cntR_succ, ite_eq_left ⟨he', hodd⟩, pow_succ]
         set T := θ ^ cntR x (k + 1)
         have hcT : Real.logb 2 (x (k + 1)) ≤ c * T := by linarith
         have h1 : (v' : ℝ) * (θ - 1) ≤ c * T * (θ - 1) :=
@@ -144,7 +144,7 @@ theorem numE_potential (x : ℕ → ℤ) (hE : ∀ k, Even (x k) → 2 * x (k + 
       · have hv'0 : v' = 0 :=
           (odd_iff_two_pow_mul ho' hx').mp (Int.not_even_iff_odd.mp he')
         subst hv'0
-        rw [cntR_succ, if_neg (fun h => he' h.1), add_zero]
+        rw [cntR_succ, ite_eq_right (fun h => he' h.1), add_zero]
         simp only [CharP.cast_eq_zero, add_zero, zero_mul]
         exact ⟨hA, by linarith⟩
 

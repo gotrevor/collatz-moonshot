@@ -395,7 +395,7 @@ theorem exists_sameCycle_lineEmb {f : PEquiv α α} (τ : Snk f ≃ Src f) (θ :
         have h0 := hF 0; have h0' := hBk 0
         rw [fwd_zero, Option.some.injEq] at h0 h0'
         rw [Nat.cast_zero, neg_zero, g0, ← h0, ← h0']
-      | succ n => simp only [g]; rw [if_neg (by omega)]; congr
+      | succ n => simp only [g]; rw [ite_eq_right (by omega)]; congr
     refine h1 g fun i => ?_
     obtain ⟨n, rfl | rfl⟩ := Int.eq_nat_or_neg i
     · rw [gnat, show (n : ℤ) + 1 = ((n + 1 : ℕ) : ℤ) by push_cast; rfl, gnat, ← hF (n + 1),

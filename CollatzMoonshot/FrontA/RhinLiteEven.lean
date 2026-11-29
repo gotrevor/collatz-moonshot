@@ -30,7 +30,7 @@ theorem coeff_comp_neg_X (p : ℚ[X]) (k : ℕ) :
         coeff_C_mul, coeff_X_pow, coeff_monomial, Finsupp.single_apply]
       by_cases h : n = k
       · subst h; simp [mul_comm]
-      · rw [if_neg h, if_neg (by simpa [eq_comm] using h)]; ring
+      · rw [ite_eq_right h, ite_eq_right (by simpa [eq_comm] using h)]; ring
 
 /-- The original index on the even Rhin-lite subsequence. -/
 def rhinLiteEvenIndex (t : ℕ) : ℕ := 2 * rhinLiteScale * t

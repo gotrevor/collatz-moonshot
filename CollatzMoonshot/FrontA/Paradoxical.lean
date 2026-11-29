@@ -176,7 +176,7 @@ theorem numer_true_prefix (q : ℕ) (w : List Bool) :
 theorem ones_append (a b : List Bool) : ones (a ++ b) = ones a + ones b := by
   induction a with
   | nil => simp
-  | cons x t ih => cases x <;> simp [ones, ih] <;> ring
+  | cons x t ih => cases x <;> simp [ones, ih]; ring
 
 /-- Numer of `1^q ++ 0^t` is `3^q − 2^q` (over `ℤ`). -/
 theorem numer_true_false (q t : ℕ) :
@@ -294,7 +294,7 @@ theorem headBlock_dvd_succ (n b : ℕ)
     have hdvd : 2 ^ k ∣ (tstep n + 1) := ih (tstep n) htail
     obtain ⟨u, hu⟩ : 2 ∣ (n + 1) := by omega
     have hts : tstep n + 1 = 3 * u := by
-      unfold tstep; rw [if_neg (by omega)]; omega
+      unfold tstep; rw [ite_eq_right (by omega)]; omega
     rw [hts] at hdvd
     have hcop : Nat.Coprime (2 ^ k) 3 := Nat.Coprime.pow_left _ (by decide)
     have hu2 : 2 ^ k ∣ u := hcop.dvd_of_dvd_mul_left hdvd

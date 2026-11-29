@@ -253,7 +253,7 @@ theorem tstep_cycle_of_step_cycle {n : ℕ} (hn : 1 ≤ n) (hc : OnCycle n) :
     have hn3 : n = 3 * w + 1 := by
       have hsw : step w = 3 * w + 1 := by
         simp only [step]
-        rw [if_neg (by omega)]
+        rw [ite_eq_right (by omega)]
       rw [hstepw] at hsw
       exact hsw
     have hwcyc : step^[m] w = w := by
@@ -269,7 +269,7 @@ theorem tstep_cycle_of_step_cycle {n : ℕ} (hn : 1 ≤ n) (hc : OnCycle n) :
         exact h1
       have hsx : step (step^[m - 1] w) = 3 * step^[m - 1] w + 1 := by
         simp only [step]
-        rw [if_neg (by omega)]
+        rw [ite_eq_right (by omega)]
       rw [hpre] at hsx
       omega
 

@@ -640,9 +640,9 @@ private theorem delta_reaches_of_mod_four_one (x : ℤ) (hx : x % 4 = 1) :
   obtain ⟨q, u, hu, hfac⟩ := int_exists_two_factorization c hc
   refine ⟨q + 3, 3 ^ q * u - 2, Or.inl ?_⟩
   rw [hxc, hfac]
-  convert delta_one_class_run u q hu using 1 <;>
-    rw [pow_add] <;>
-    norm_num <;>
+  convert delta_one_class_run u q hu using 1;
+    rw [pow_add];
+    norm_num;
     ring
 
 private theorem delta_reaches_of_mod_four_two (x : ℤ) (hx : x % 4 = 2) :
@@ -650,14 +650,14 @@ private theorem delta_reaches_of_mod_four_two (x : ℤ) (hx : x % 4 = 2) :
   by_cases h0 : x % 6 = 0
   · have hdx : delta x = x + 3 := by
       unfold delta
-      split_ifs <;> omega
+      split_ifs; omega
     have hx1 : delta x % 4 = 1 := by rw [hdx]; omega
     obtain ⟨m, k, h⟩ := delta_reaches_of_mod_four_one (delta x) hx1
     exact ⟨m + 1, k, by simpa only [Function.iterate_succ_apply] using h⟩
   by_cases h2 : x % 6 = 2
   · have hdx : delta x = x - 1 := by
       unfold delta
-      split_ifs <;> omega
+      split_ifs; omega
     have hx1 : delta x % 4 = 1 := by rw [hdx]; omega
     obtain ⟨m, k, h⟩ := delta_reaches_of_mod_four_one (delta x) hx1
     exact ⟨m + 1, k, by simpa only [Function.iterate_succ_apply] using h⟩
@@ -665,7 +665,7 @@ private theorem delta_reaches_of_mod_four_two (x : ℤ) (hx : x % 4 = 2) :
     refine ⟨1, x / 6, Or.inl ?_⟩
     simp only [Function.iterate_one]
     unfold delta
-    split_ifs <;> omega
+    split_ifs; omega
 
 private theorem delta_reaches_of_mod_four_three (x : ℤ) (hx : x % 4 = 3) :
     ∃ m : ℕ, ∃ k : ℤ, delta^[m] x = 4 * k ∨ delta^[m] x = -7 := by

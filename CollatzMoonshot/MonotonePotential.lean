@@ -180,7 +180,7 @@ lemma returnTime_eq {u : ℤ} {n : ℕ} (hn : 0 < n) (hS : (σ ^ n) u ∈ S)
   classical
   have hex : ∃ τ : ℕ, 0 < τ ∧ (σ ^ τ) u ∈ S := ⟨n, hn, hS⟩
   unfold returnTime
-  rw [dif_pos hex, Nat.find_eq_iff]
+  rw [dite_eq_left hex, Nat.find_eq_iff]
   exact ⟨⟨hn, hS⟩, fun j hj ⟨hj0, hjS⟩ => hmin j hj0 hj hjS⟩
 
 /-- **(H1) iterated.**  A run of `d` points off `S` (starting at a positive `z ∉ Φ`) descends

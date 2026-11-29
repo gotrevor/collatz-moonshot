@@ -369,7 +369,7 @@ theorem descends_of_even {n m : ℕ} (hn : 2 ≤ n) (heven : n % 2 = 0) (h : At 
     rw [show traceWord n 1 = [decide (n % 2 = 1)] from rfl] at this
     simp [heven, ones] at this
   subst hm
-  simp only [Function.iterate_one, tstep, if_pos heven]
+  simp only [Function.iterate_one, tstep, ite_eq_left heven]
   omega
 
 -- v4.36.0 port: this non-module file sees `Real` bodies (cookbook D); proof unchanged.

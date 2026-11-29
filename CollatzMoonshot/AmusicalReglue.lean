@@ -161,13 +161,13 @@ theorem bwd_iter_affine_le (m i : ℕ) :
     have h4 : (3 : ℤ) ^ i ≤ 4 ^ i := pow_le_pow_left₀ (by norm_num) (by norm_num) i
     by_cases h : 3 ∣ y
     · refine ⟨2 * E, ?_, ?_⟩
-      · rw [if_pos h, pow_succ, pow_succ]
+      · rw [ite_eq_left h, pow_succ, pow_succ]
         linear_combination 2 * hE + 3 ^ i * h1 h
       · rw [abs_mul, pow_succ, pow_succ]
         norm_num
         linarith
     · refine ⟨4 * E + 3 ^ i * (3 * (amusicalNatPerm.symm y : ℤ) - 4 * y), ?_, ?_⟩
-      · rw [if_neg h, pow_add, pow_succ]
+      · rw [ite_eq_right h, pow_add, pow_succ]
         linear_combination 4 * hE
       · have := h2 h
         calc _ ≤ |4 * E| + |3 ^ i * (3 * (amusicalNatPerm.symm y : ℤ) - 4 * y)| :=

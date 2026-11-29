@@ -88,11 +88,11 @@ section Phases
 variable {α : ℝ} {P : ℤ[X]}
 
 /-- **(proved).** -/
-theorem phaseVec_zero (α : ℝ) (u : ℤ) : phaseVec α u 0 = evenPhase α u / 2 := if_pos rfl
+theorem phaseVec_zero (α : ℝ) (u : ℤ) : phaseVec α u 0 = evenPhase α u / 2 := ite_eq_left rfl
 
 /-- **(proved).** -/
 theorem phaseVec_of_ne_zero (α : ℝ) (u : ℤ) {l : ℕ} (hl : l ≠ 0) :
-    phaseVec α u l = oddPhase α ((wy α)^[l] u) / 2 := if_neg hl
+    phaseVec α u l = oddPhase α ((wy α)^[l] u) / 2 := ite_eq_right hl
 
 /-- **(proved).**  For even `u`, `ε_0 ∈ (0, 1/2]` (`evenPhase_mem`). -/
 theorem phaseVec_zero_mem {u : ℤ} (hu : u % 2 = 0) :
@@ -145,22 +145,24 @@ theorem two_mul_topRow_phaseVec (hα : 1 < α) (hd : 1 ≤ P.natDegree)
   rw [Finset.sum_eq_sum_Ico_succ_bot (show 0 < d + 1 by omega),
     Finset.sum_eq_sum_Ico_succ_bot (show 0 < d by omega)] at h
   have g0 : w (0 + 1) - x * w 0 = evenPhase α u := by
-    simp only [w, if_pos rfl, evenPhase, Function.iterate_one, zero_add, if_neg one_ne_zero]
+    simp only [w, ite_eq_left rfl, evenPhase, Function.iterate_one, zero_add,
+      ite_eq_right one_ne_zero]
     linear_combination (-(u : ℝ)) * hx
   have gk : ∀ k, 1 ≤ k → w (k + 1) - x * w k = oddPhase α ((wy α)^[k] u) := by
     intro k hk
-    simp only [w, if_neg (show k + 1 ≠ 0 by omega), if_neg (show k ≠ 0 by omega), oddPhase,
+    simp only [w, ite_eq_right (show k + 1 ≠ 0 by omega), ite_eq_right (show k ≠ 0 by omega),
+      oddPhase,
       Function.iterate_succ_apply']
     rfl
   have hL : ∑ j ∈ Finset.Ico (0 + 1) (d + 1), (P.coeff j : ℝ) * w j =
       ∑ j ∈ Finset.Ico 1 (d + 1), (P.coeff j : ℝ) * (((wy α)^[j] u : ℝ) + 1) :=
     Finset.sum_congr rfl fun j hj => by
-      rw [Finset.mem_Ico] at hj; simp only [w, if_neg (show j ≠ 0 by omega)]
+      rw [Finset.mem_Ico] at hj; simp only [w, ite_eq_right (show j ≠ 0 by omega)]
   have hR : ∑ k ∈ Finset.Ico (0 + 1) d, synDiv P x k * (w (k + 1) - x * w k) =
       ∑ k ∈ Finset.Ico 1 d, synDiv P x k * oddPhase α ((wy α)^[k] u) :=
     Finset.sum_congr rfl fun k hk => by rw [gk k (Finset.mem_Ico.1 hk).1]
   rw [g0, hL, hR, coeff_zero_eq_synDiv hroot] at h
-  have hw0 : w 0 = (u : ℝ) * (α - 1) := if_pos rfl
+  have hw0 : w 0 = (u : ℝ) * (α - 1) := ite_eq_left rfl
   rw [hw0] at h
   have hT : ∑ k ∈ Finset.Ico 1 d, synDiv P x k * phaseVec α u k =
       (∑ k ∈ Finset.Ico 1 d, synDiv P x k * oddPhase α ((wy α)^[k] u)) / 2 := by

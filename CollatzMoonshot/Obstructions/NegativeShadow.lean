@@ -362,7 +362,7 @@ theorem witness_step_odd (p : ℕ) :
     rw [witnessRef_num]
     omega
   unfold rationalStep
-  rw [if_neg hnum]
+  rw [ite_eq_right hnum]
   unfold witnessRef
   rw [witnessA_cast, witnessB_cast, witnessA_cast, witnessB_cast]
   have h3 : (3 : ℚ) ^ p ≠ 0 := by positivity
@@ -376,7 +376,7 @@ theorem witness_step_even (p : ℕ) :
     rw [witnessRef_double_num]
     omega
   unfold rationalStep
-  rw [if_pos hnum]
+  rw [ite_eq_left hnum]
   ring
 
 /-- Bridge to the actual inverse basin, including the rational parity test. -/

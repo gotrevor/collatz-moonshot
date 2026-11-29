@@ -129,7 +129,7 @@ theorem sweepCutSucc_sameCycle_to_activeForward (b k : ℕ)
         orbitSucc_apply_forward (i := mkAt (k - 1) r.1.1 hrprev
           r.isInfinite .forward) rfl]
       simp only [prev, mkAt]
-      congr 1 <;> omega
+      congr 1; omega
     exact (sameCycle_of_apply_eq hfirst).trans (sameCycle_of_apply_eq hsecond)
   · have hstep : sweepCutSucc b hb x =
         mkAt k r.1.1 r.le_level r.isInfinite .forward := by

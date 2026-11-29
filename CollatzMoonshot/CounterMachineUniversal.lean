@@ -818,7 +818,7 @@ theorem stepAux_reaches (l₀ : Λ') (s : Stmt') (v : Option Γ') (S : K' → Li
     have h := one_real l₀ (s := TM2.Stmt.branch f q₁ q₂) (v := v) S rfl
     simp only [gadExit] at h
     simp only [TM2.stepAux]
-    cases hf : f v <;> rw [hf] at h <;> simp only [cond_false, cond_true] at h ⊢
+    cases hf : f v <;> rw [hf] at h <;> simp only [Bool.cond_false, Bool.cond_true] at h ⊢
     · have := chain h (ih₂ v S).1
       exact ⟨this.1, fun _ => this.2⟩
     · have := chain h (ih₁ v S).1

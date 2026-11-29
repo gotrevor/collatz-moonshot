@@ -181,7 +181,7 @@ theorem card_SP_le (t k M : ℕ) :
     refine (Finset.card_le_card (SP_one_subset k M)).trans ?_
     rcases k with _ | k
     · simp
-    · rw [if_pos (by omega), Finset.sum_range_succ']; simp
+    · rw [ite_eq_left (by omega), Finset.sum_range_succ']; simp
   | succ t ih =>
     refine (Finset.card_le_card (SP_succ_subset (t + 1) k M (by omega))).trans ?_
     refine (Finset.card_union_le _ _).trans ?_
@@ -207,7 +207,7 @@ theorem sum_SP_le (t k M : ℕ) :
       (fun _ _ _ => by positivity)).trans ?_
     rcases k with _ | k
     · simp
-    · rw [if_pos (by omega), Finset.sum_range_succ']
+    · rw [ite_eq_left (by omega), Finset.sum_range_succ']
       simp only [Finset.sum_singleton, length_singleton, pow_one, Nat.choose_zero_right]
       have : ∀ i ∈ Finset.range k, ((Nat.choose 0 (i + 1) : ℕ) : ℝ) / 2 ^ (0 + 1) = 0 := by
         intro i _; simp

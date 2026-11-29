@@ -83,7 +83,7 @@ the separate positivity envelope `2^q < K*M`. -/
 theorem blockMultiplier_le_two_pow (q e : ℕ) :
     (3 : ℚ)^q / 2^(q+e) ≤ 2^q := by
   apply (div_le_iff₀ (by positivity : (0 : ℚ) < 2^(q+e))).2
-  calc (3 : ℚ)^q ≤ 4^q := by gcongr <;> norm_num
+  calc (3 : ℚ)^q ≤ 4^q := by gcongr; norm_num
     _ = 2^q * 2^q := by rw [← mul_pow]; norm_num
     _ ≤ 2^q * 2^(q+e) := mul_le_mul_of_nonneg_left
       (pow_le_pow_right₀ (by norm_num) (Nat.le_add_right q e)) (by positivity)

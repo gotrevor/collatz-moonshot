@@ -91,7 +91,7 @@ theorem gRoot_spec (hr : 2 ≤ r) :
     obtain ⟨x, ⟨hx1, hx2⟩, hx⟩ := intermediate_value_Ioo' (by norm_num) hF h0
     exact ⟨x, hx1, hx2, by simp only [F] at hx; linarith⟩
   unfold gRoot
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   exact hex.choose_spec
 
 /-- Two roots of `x^{m+1} − 2rx + r` in `(1/2, 1)` coincide: the slopes of the convex
@@ -462,25 +462,26 @@ lemma Nf_update (x : ℝ) (ρ : ℤ) (ψ : ℕ → ℝ) (i : ℕ) (t : ℤ) (l :
     simp only [Nf]
     by_cases hi : 0 = i
     · subst hi
-      rw [Function.update_self, if_pos rfl, show 2 * (ψ 0 + t / 2) = 2 * ψ 0 + t by ring,
+      rw [Function.update_self, ite_eq_left rfl, show 2 * (ψ 0 + t / 2) = 2 * ψ 0 + t by ring,
         Int.floor_add_intCast]
-    · rw [Function.update_of_ne hi, if_neg hi, add_zero]
+    · rw [Function.update_of_ne hi, ite_eq_right hi, add_zero]
   | succ l ih =>
     simp only [Nf]
     rw [ih]
     by_cases h1 : l + 1 = i
     · subst h1
-      rw [Function.update_self, Function.update_of_ne (by omega), if_neg (by omega), if_pos rfl,
+      rw [Function.update_self, Function.update_of_ne (by omega), ite_eq_right (by omega),
+        ite_eq_left rfl,
         add_zero, show 2 * (ψ (l + 1) + t / 2) + x * (ρ + Nf x ρ ψ l - 2 * ψ l) =
           2 * ψ (l + 1) + x * (ρ + Nf x ρ ψ l - 2 * ψ l) + t by ring, Int.floor_add_intCast]
-    · rw [Function.update_of_ne h1, if_neg h1, add_zero]
+    · rw [Function.update_of_ne h1, ite_eq_right h1, add_zero]
       by_cases h2 : l = i
       · subst h2
-        rw [Function.update_self, if_pos rfl]
+        rw [Function.update_self, ite_eq_left rfl]
         congr 1
         push_cast
         ring
-      · rw [Function.update_of_ne h2, if_neg h2, add_zero]
+      · rw [Function.update_of_ne h2, ite_eq_right h2, add_zero]
 
 /-- The unit cube `[0, 1)^m`. -/
 def cube (m : ℕ) : Set (Fin m → ℝ) := Set.univ.pi fun _ => Set.Ico (0 : ℝ) 1
@@ -491,16 +492,16 @@ lemma ext_add_single {m : ℕ} (ψ : Fin m → ℝ) (i : Fin m) :
   funext l
   unfold ext
   by_cases hl : l < m
-  · rw [dif_pos hl]
+  · rw [dite_eq_left hl]
     by_cases hli : l = (i : ℕ)
     · subst hli
-      rw [Function.update_self, dif_pos i.2]
+      rw [Function.update_self, dite_eq_left i.2]
       simp
       ring
-    · rw [Function.update_of_ne hli, dif_pos hl]
+    · rw [Function.update_of_ne hli, dite_eq_left hl]
       have : (⟨l, hl⟩ : Fin m) ≠ i := fun h => hli (by rw [← h])
       simp [this]
-  · rw [dif_neg hl, Function.update_of_ne (by omega), dif_neg hl]
+  · rw [dite_eq_right hl, Function.update_of_ne (by omega), dite_eq_right hl]
 
 lemma measurable_Nf (x : ℝ) (ρ : ℤ) (m : ℕ) (l : ℕ) :
     Measurable fun ψ : Fin m → ℝ => Nf x ρ (ext ψ) l := by
@@ -508,8 +509,8 @@ lemma measurable_Nf (x : ℝ) (ρ : ℤ) (m : ℕ) (l : ℕ) :
     intro l
     unfold ext
     by_cases hl : l < m
-    · simp only [dif_pos hl]; exact measurable_pi_apply _
-    · simp only [dif_neg hl]; exact measurable_const
+    · simp only [dite_eq_left hl]; exact measurable_pi_apply _
+    · simp only [dite_eq_right hl]; exact measurable_const
   induction l with
   | zero => exact ((he 0).const_mul 2).floor
   | succ l ih =>
@@ -751,7 +752,7 @@ lemma volume_frontier_cyl {x : ℝ} (hx0 : 0 < x) (hx1 : x < 3 / 4) {ρ : ℤ} (
     cyl x ρ m I p ∩ {ψ | ψ ∈ cube m ∧ ∀ l < m, Nf x ρ (ext ψ) l = nf g l}
   have hcover : cyl x ρ m I p = ⋃ g, P g := by
     ext ψ
-    simp only [Set.mem_iUnion, P, Set.mem_inter_iff, Set.mem_setOf_eq]
+    simp only [Set.mem_iUnion, P, Set.mem_inter_iff, Set.mem_ofPred_eq]
     constructor
     · intro hψ
       have hc := (mem_cyl.1 hψ).1
@@ -768,7 +769,7 @@ lemma volume_frontier_cyl {x : ℝ} (hx0 : 0 < x) (hx1 : x < 3 / 4) {ρ : ℤ} (
           omega
       refine ⟨fun j => ⟨(Nf x ρ (ext ψ) j + 3).toNat, by have := hb j; omega⟩, hψ, hc,
         fun l hl => ?_⟩
-      simp only [nf, dif_pos hl]
+      simp only [nf, dite_eq_left hl]
       have := hb l
       omega
     · rintro ⟨g, hψ, -⟩

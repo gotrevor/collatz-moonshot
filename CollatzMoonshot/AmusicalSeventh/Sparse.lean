@@ -726,8 +726,8 @@ theorem sum_descent_period_errors_le (K L : ℕ) :
       apply Finset.sum_le_sum
       intro i hi
       have hiL : i ≤ L := (Finset.mem_Icc.mp hi).2
-      have h4 : (4 : ℝ) ^ i ≤ 324 ^ i := by gcongr <;> norm_num
-      have h3 : (3 : ℝ) ^ i ≤ 324 ^ i := by gcongr <;> norm_num
+      have h4 : (4 : ℝ) ^ i ≤ 324 ^ i := by gcongr; norm_num
+      have h3 : (3 : ℝ) ^ i ≤ 324 ^ i := by gcongr; norm_num
       have hpow : (324 : ℝ) ^ i ≤ 324 ^ L := by
         exact pow_le_pow_right₀ (by norm_num) hiL
       nlinarith [show (0 : ℝ) ≤ 324 ^ i by positivity]

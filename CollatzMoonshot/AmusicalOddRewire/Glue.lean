@@ -85,7 +85,7 @@ theorem glueChange_spec (σ : Equiv.Perm ℕ) (S : Set ℕ) (B : ℕ → ℕ) (q
       (sparseCutSide q = 0 → (sparseCutAfter q : ℤ) ≤ k) ∧
       (sparseCutSide q ≠ 0 → k ≤ -(sparseCutAfter q : ℤ)) := by
   unfold glueChange
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   split_ifs with hs
   · have hc := Classical.choose_spec (h.exists_fwd (B q + q) (sparseCutAfter q))
     exact ⟨hc.2.2, _, rfl, fun _ => hc.1, fun h' => (h' hs).elim⟩

@@ -82,7 +82,7 @@ theorem orbitMinNat_mem {n : ℤ} (hn : 0 ≤ n) : (orbitMinNat n : ℤ) ∈ amu
   have h : ∃ k : ℕ, (k : ℤ) ∈ amusicalOrbit n := ⟨n.toNat, by
     rw [Int.toNat_of_nonneg hn]; exact mem_amusicalOrbit_self n⟩
   unfold orbitMinNat minNatOf
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   exact Nat.find_spec h
 
 theorem orbitMinNat_eq_of_orbit_eq {a b : ℤ} (h : amusicalOrbit a = amusicalOrbit b) :
@@ -132,7 +132,7 @@ theorem amusicalInfinitelyManyOrbits_iff_invariant :
     rintro _ ⟨n, hn0, rfl⟩
     refine ⟨amusicalOrbit n, ⟨n, hn0, rfl⟩, ?_⟩
     have h : ∃ x : ℤ, 0 ≤ x ∧ amusicalOrbit n = amusicalOrbit x := ⟨n, hn0, rfl⟩
-    simp only [g, dif_pos h]
+    simp only [g, dite_eq_left h]
     obtain ⟨_, hx⟩ := Classical.choose_spec h
     have hmem : n ∈ amusicalOrbit (Classical.choose h) := hx ▸ mem_amusicalOrbit_self n
     obtain ⟨j, hj⟩ := hmem
