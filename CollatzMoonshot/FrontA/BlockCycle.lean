@@ -46,7 +46,7 @@ theorem affineCycle_has_small {b : ℕ} (hb : 0 < b)
       apply (le_div_iff₀ hbq).2
       simpa [mul_comm] using hi'
     linarith [hstep i, hs i]
-  have hp := Finset.prod_lt_prod_of_nonempty
+  have hp := Finset.prod_lt_prod_of_nonempty₀
     (s := (Finset.univ : Finset (Fin b)))
     (f := fun i => (1-c) * z (next i)) (g := fun i => r i * z i)
     (fun i _ => mul_pos (sub_pos.mpr hc1) (hz _))
@@ -121,7 +121,7 @@ theorem squareOrbit_mass_bound (b : ℕ) (hb : 0 < b) (q : ℕ → ℕ)
     have hi' := Finset.mem_range.mp hi
     exact lt_of_le_of_lt (hq i hi') (squareOrbit_prefix_bound i z K hK hzero
       (fun j hj => hz j (by omega)) (fun j hj => hstep j (by omega)))
-  have hp := Finset.prod_lt_prod_of_nonempty (s := Finset.range b)
+  have hp := Finset.prod_lt_prod_of_nonempty₀ (s := Finset.range b)
     (f := fun i => (2 : ℚ)^(q i)) (g := fun i => K^(2^i))
     (fun i _ => by positivity) hlocal ⟨0, Finset.mem_range.mpr hb⟩
   have hsum (k : ℕ) : ∑ i ∈ Finset.range k, 2^i = 2^k-1 := by

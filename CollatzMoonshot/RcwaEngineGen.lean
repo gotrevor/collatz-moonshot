@@ -21,6 +21,8 @@ unbounded in `j`.  No primitive-root theory is needed.
 The statements mirror `RcwaEngine.lean` with `20` replaced by `N j`.
 -/
 
+noncomputable section
+
 namespace CollatzMoonshot.RcwaEngineGen
 
 /-- `N j = 4·5^(j−1) = φ(5^j)`. -/

@@ -806,7 +806,7 @@ theorem exists_two_visit (M : ℕ) (hM : 0 < M) (r r' : ℤ) :
     ⟨_, follows_orbitWord r' a, orbitWord_length r' a⟩
   obtain ⟨L, hL⟩ : ∃ L, L = block.length := ⟨_, rfl⟩
   have hO2 : (3 ^ b * m₀).Coprime 2 :=
-    Nat.Coprime.mul ((by norm_num : (3 : ℕ).Coprime 2).pow_left b) hc2
+    Nat.Coprime.mul_left ((by norm_num : (3 : ℕ).Coprime 2).pow_left b) hc2
   obtain ⟨xs, P, hP, hreal⟩ := realize (block ++ pre') (3 ^ b * m₀) hO2 r
   refine ⟨5 * 4 ^ L + 3 * P, fun s hs => ?_⟩
   have h2s : ((5 * 4 ^ L + 3 * P : ℕ) : ℤ) ≤ 2 ^ s := by

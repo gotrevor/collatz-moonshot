@@ -666,7 +666,7 @@ theorem oInf {E : ℤ[X]} (hE : E.Monic) (hE0 : E.coeff 0 = 0)
     refine ⟨E.natDegree - 1, ?_⟩
     by_contra h
     have : E = 1 := hE.natDegree_eq_zero.1 (by omega)
-    rw [this, coeff_one_zero] at hE0
+    rw [this, Polynomial.coeff_one_zero] at hE0
     exact one_ne_zero hE0
   have hlead : E.coeff (n + 1) = 1 := by rw [← hn]; exact hE.coeff_natDegree
   -- `m_k = Σ_{k<j≤d} e_j2^{d−j} = 2^{d−k−1}c_k`

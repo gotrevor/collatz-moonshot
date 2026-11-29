@@ -2536,7 +2536,7 @@ theorem coeff_log_subst_eq_composition_sum
 /-- The formal logarithm has derivative `(1 + X)⁻¹`, in multiplicative form. -/
 theorem one_add_X_mul_derivative_log :
     (1 + PowerSeries.X : PowerSeries ℝ) *
-        (PowerSeries.derivative ℝ) (PowerSeries.log ℝ) = 1 := by
+        (PowerSeries.derivative (R := ℝ)) (PowerSeries.log ℝ) = 1 := by
   rw [PowerSeries.deriv_log]
   ext (_ | n)
   · norm_num
@@ -2548,8 +2548,8 @@ theorem one_add_X_mul_derivative_log :
 coefficient one. -/
 theorem mul_derivative_logOf (Q : PowerSeries ℝ)
     (hQ : PowerSeries.constantCoeff Q = 1) :
-    Q * (PowerSeries.derivative ℝ) (PowerSeries.logOf Q) =
-      (PowerSeries.derivative ℝ) Q := by
+    Q * (PowerSeries.derivative (R := ℝ)) (PowerSeries.logOf Q) =
+      (PowerSeries.derivative (R := ℝ)) Q := by
   let φ := Q - 1
   have hφ : PowerSeries.constantCoeff φ = 0 := by
     dsimp [φ]
@@ -2557,7 +2557,7 @@ theorem mul_derivative_logOf (Q : PowerSeries ℝ)
   have hsubst : PowerSeries.HasSubst φ :=
     PowerSeries.HasSubst.of_constantCoeff_zero' hφ
   have hinv : Q *
-      ((PowerSeries.derivative ℝ) (PowerSeries.log ℝ)).subst φ = 1 := by
+      ((PowerSeries.derivative (R := ℝ)) (PowerSeries.log ℝ)).subst φ = 1 := by
     have hsub := congrArg (fun f : PowerSeries ℝ => f.subst φ)
       one_add_X_mul_derivative_log
     rw [PowerSeries.subst_mul hsubst,
@@ -2570,11 +2570,11 @@ theorem mul_derivative_logOf (Q : PowerSeries ℝ)
     convert hsub using 1 <;> dsimp [φ] <;> ring
   rw [PowerSeries.logOf_eq, PowerSeries.derivative_subst hsubst]
   calc
-    Q * (((PowerSeries.derivative ℝ) (PowerSeries.log ℝ)).subst φ *
-        (PowerSeries.derivative ℝ) φ) =
-      (Q * ((PowerSeries.derivative ℝ) (PowerSeries.log ℝ)).subst φ) *
-        (PowerSeries.derivative ℝ) φ := by ring
-    _ = (PowerSeries.derivative ℝ) Q := by
+    Q * (((PowerSeries.derivative (R := ℝ)) (PowerSeries.log ℝ)).subst φ *
+        (PowerSeries.derivative (R := ℝ)) φ) =
+      (Q * ((PowerSeries.derivative (R := ℝ)) (PowerSeries.log ℝ)).subst φ) *
+        (PowerSeries.derivative (R := ℝ)) φ := by ring
+    _ = (PowerSeries.derivative (R := ℝ)) Q := by
       rw [hinv, one_mul]
       dsimp [φ]
       simp

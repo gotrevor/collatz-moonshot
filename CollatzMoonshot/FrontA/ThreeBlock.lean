@@ -1323,6 +1323,9 @@ theorem threeBlock_finite_infeasible (b c d e f g : ℕ) (hb : 1 ≤ b) (hd : 1 
 
 /-! ### Polynomial-measure bootstrap into the strong-bracket range -/
 
+-- v4.36.0 port: this non-module file sees `Real` bodies (cookbook D); proof unchanged.
+set_option maxRecDepth 100000 in
+set_option linter.constructorNameAsVariable false in
 /-- The explicit Rhin-lite real linear-form measure implies a deliberately loose pure-`ℕ`
 polynomial deficit bound.  Dropping the helpful factor `5^6000` keeps the later power-of-two
 envelope simple and is still strong enough for the window bootstrap. -/

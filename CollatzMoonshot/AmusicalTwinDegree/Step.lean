@@ -206,7 +206,8 @@ theorem cycleMin_natDegree_le (x : (ZMod 2)[X]) (hx : x ∈ periodicPts twinU)
   subst hN2
   have hD : ((X ^ 2 : (ZMod 2)[X]) ^ p - twinQ ^ p) * x = c := by
     rw [sub_mul, ← pow_mul, hid]; ring
-  have hvle : 2 ^ padicValNat 2 p ≤ p := Nat.le_of_dvd hp pow_padicValNat_dvd
+  have hvle : 2 ^ padicValNat 2 p ≤ p :=
+    Nat.le_of_dvd hp (by rw [Nat.padicValNat_def]; exact pow_multiplicity_dvd _ _)
   have hdeg := den_natDegree p hp
   have hDne : (X ^ 2 : (ZMod 2)[X]) ^ p - twinQ ^ p ≠ 0 := by
     intro h; rw [h, natDegree_zero] at hdeg; omega

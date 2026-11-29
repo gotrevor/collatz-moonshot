@@ -602,7 +602,8 @@ theorem exists_preimage_of_counting {X : Type*} [Finite X] (φ : X → ZMod 2) (
   have himg : H β j '' S β = S j := by
     refine Set.eq_of_subset_of_ncard_le ?_ ?_
     · rintro _ ⟨x, hx, rfl⟩; exact hmaps β j hj x hx.1 hx.2
-    · rw [Set.InjOn.ncard_image ((hinj β j hj).mono fun x hx => hx.2)]; exact (hall _ _).le
+    · rw [Set.InjOn.ncard_image ((hinj β j hj).mono fun x (hx : x ∈ S β) => hx.2)]
+      exact (hall _ _).le
   have hzS : z ∈ S j := ⟨hz, hzj⟩
   rw [← himg] at hzS
   obtain ⟨x, hx, rfl⟩ := hzS

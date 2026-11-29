@@ -135,7 +135,7 @@ theorem affineCycle_multiplier_lower (b : ℕ) (hb : 0 < b)
     1 < 2^b * ∏ i, r i := by
   have hlocal (i : Fin b) : z (next i) < 2*(r i*z i) := by
     linarith [hz (next i), hs i, hstep i]
-  have hp := Finset.prod_lt_prod_of_nonempty
+  have hp := Finset.prod_lt_prod_of_nonempty₀
     (s := (Finset.univ : Finset (Fin b)))
     (f := fun i => z (next i)) (g := fun i => 2*(r i*z i))
     (fun i _ => by linarith [hz (next i)]) (fun i _ => hlocal i)

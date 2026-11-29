@@ -40,6 +40,8 @@ given undecidability of halting for the machines.
    literature input `HaltingUndecidable`, and `not_computable_sameCycle`.
 -/
 
+noncomputable section
+
 namespace CollatzMoonshot.RcwaSameOrbit
 
 open CollatzMoonshot.RcwaEngineGen
@@ -573,6 +575,7 @@ structure IsHighway (j : ℕ) (R : List Rule) (hw : List (ℤ × ℤ)) : Prop wh
   disjoint : hw.Pairwise fun a b => ∀ n, ¬ (InClass a n ∧ InClass b n)
   cover : ∀ n, n ∈ Line j R ↔ ∃ rm ∈ hw, InClass rm n
 
+attribute [local instance 2000] instBEqOfDecidableEq in
 /-- The index of the first class of `hw` containing `n`. -/
 def hwIdx (hw : List (ℤ × ℤ)) (n : ℤ) : ℕ :=
   hw.findIdx fun rm => n % rm.2 == rm.1 % rm.2
@@ -592,6 +595,7 @@ class to `r_0 + m_0 (t + 1)`. -/
 def hwNext (hw : List (ℤ × ℤ)) (n : ℤ) : ℤ :=
   hwPoint hw (hwPos hw n + 1)
 
+attribute [local instance 2000] instBEqOfDecidableEq instLawfulBEq in
 theorem inClass_iff (rm : ℤ × ℤ) (n : ℤ) :
     InClass rm n ↔ (n % rm.2 == rm.1 % rm.2) = true := by
   simp [InClass, Int.ModEq]

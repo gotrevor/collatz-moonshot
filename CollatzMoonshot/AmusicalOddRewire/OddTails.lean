@@ -75,7 +75,7 @@ theorem exists_early_odd {z : ℕ}
         have h0 : 0 ≤ amusicalInv^[t] (z : ℤ) := by
           rw [← amusicalNatPerm_pow_neg_nat_cast]; exact Int.natCast_nonneg _
         have he : Even (amusicalInv (amusicalInv^[t] (z : ℤ))) := by
-          rw [← Function.iterate_succ_apply' amusicalInv]; exact Int.not_odd_iff_even.1 (h t)
+          rw [← Function.iterate_succ_apply' amusicalInv]; exact h t
         rw [Function.iterate_succ_apply']
         exact (amusicalInv_le_of_even h0 he).trans ih
   obtain ⟨k, hk⟩ := (exists_nat_iterate_gt hinf z).2

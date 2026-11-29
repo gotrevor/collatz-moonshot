@@ -55,6 +55,8 @@ can unfold, and `sub_mul_sum_quotCoeff` certifies that they are the quotient's c
 Truth checks: `tmp/drafter-trapd/check.py` (gitignored; certified interval floors).
 -/
 
+noncomputable section
+
 namespace CollatzMoonshot.WythoffTrapDegree
 
 open CollatzMoonshot.WythoffGeneral

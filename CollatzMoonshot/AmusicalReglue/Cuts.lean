@@ -18,6 +18,8 @@ Two families of cuts, each indexed so that a cut with index `q` and its neighbou
   `σ⁻¹ y, y, σ y ≥ B b`; both `y` and `σ y` are cuts, so `{y}` is a whole segment.
 -/
 
+noncomputable section
+
 namespace CollatzMoonshot.Amusical
 
 variable {σ : Equiv.Perm ℕ} {S : Set ℕ}

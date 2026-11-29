@@ -165,7 +165,7 @@ theorem three_pow_lt_two_pow {n m : ℕ} (hn : 1 ≤ n) (hcyc : step^[m] n = n)
         = ∏ i ∈ oddS n m, (3 * step^[i] n) := by
       rw [Finset.prod_mul_distrib, Finset.prod_const]
     rw [this]
-    exact Finset.prod_lt_prod_of_nonempty
+    exact Finset.prod_lt_prod_of_nonempty₀
       (fun i hi => by have := one_le_of_mem_oddS hi; omega)
       (fun i _ => by omega) hne
   rw [← hid] at hlt
@@ -182,7 +182,7 @@ theorem two_pow_mul_pow_le {n m x : ℕ} (hn : 1 ≤ n) (hcyc : step^[m] n = n)
       ≤ (3 * x + 1) ^ (oddS n m).card * ∏ i ∈ oddS n m, step^[i] n := by
     rw [← Finset.prod_const, ← Finset.prod_mul_distrib, ← Finset.prod_const,
       ← Finset.prod_mul_distrib]
-    refine Finset.prod_le_prod (fun i _ => by positivity) ?_
+    refine Finset.prod_le_prod₀ (fun i _ => by positivity) ?_
     intro i hi
     have := hx i hi
     nlinarith

@@ -335,6 +335,9 @@ theorem log_six_le : Real.log 6 ≤ 18 / 10 := by
   rw [hsplit]
   linarith
 
+-- v4.36.0 port: this non-module file sees `Real` bodies (cookbook D); proof unchanged.
+set_option maxRecDepth 100000 in
+set_option linter.constructorNameAsVariable false in
 /-- `log (1 / rhinLiteSepC) ≤ 27203`. -/
 theorem log_rhinLiteSepC_ge : -(27203 : ℝ) ≤ Real.log rhinLiteSepC := by
   have hp : (0 : ℝ) < (396 / 5 : ℝ) ^ (6000 : ℕ) := by positivity
@@ -369,6 +372,9 @@ theorem descends_of_even {n m : ℕ} (hn : 2 ≤ n) (heven : n % 2 = 0) (h : At 
   simp only [Function.iterate_one, tstep, if_pos heven]
   omega
 
+-- v4.36.0 port: this non-module file sees `Real` bodies (cookbook D); proof unchanged.
+set_option maxRecDepth 100000 in
+set_option linter.constructorNameAsVariable false in
 theorem descends_of_oddRunCount_le_four (hv : CSTVerified) {n m : ℕ} (hn : 2 ≤ n)
     (h : At n m) (hr : oddRunCount (traceWord n m) ≤ 4) : tstep^[m] n < n := by
   rcases Nat.even_or_odd n with heven | hoddN

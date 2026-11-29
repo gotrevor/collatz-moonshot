@@ -158,15 +158,15 @@ lemma fU_injective : Function.Injective fU := by
   intro a b hab
   have c0 : (0 : (ZMod 2)[X]) ≠ 1 := zero_ne_one
   have c1 : (0 : (ZMod 2)[X]) ≠ X := fun h => by
-    simpa using congrArg (coeff · 1) h
+    simpa using congrArg (·.coeff 1) h
   have c2 : (0 : (ZMod 2)[X]) ≠ 1 + X := fun h => by
-    simpa using congrArg (coeff · 0) h
+    simpa using congrArg (·.coeff 0) h
   have c3 : (1 : (ZMod 2)[X]) ≠ X := fun h => by
-    simpa using congrArg (coeff · 0) h
+    simpa using congrArg (·.coeff 0) h
   have c4 : (1 : (ZMod 2)[X]) ≠ 1 + X := fun h => by
-    simpa using congrArg (coeff · 1) h
+    simpa using congrArg (·.coeff 1) h
   have c5 : (X : (ZMod 2)[X]) ≠ 1 + X := fun h => by
-    simpa using congrArg (coeff · 0) h
+    simpa using congrArg (·.coeff 0) h
   rcases fU_cases a with ⟨k, rfl⟩ | ⟨k, rfl⟩ | ⟨k, rfl⟩ | ⟨k, rfl⟩ <;>
   rcases fU_cases b with ⟨k', rfl⟩ | ⟨k', rfl⟩ | ⟨k', rfl⟩ | ⟨k', rfl⟩ <;>
   simp only [fU_E, fU_A, fU_B, fU_C] at hab

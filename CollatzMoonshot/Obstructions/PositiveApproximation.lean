@@ -165,6 +165,7 @@ lemma base_odd {K : ℕ} (hK : 1 ≤ K) : (2 ^ K - 1) % 2 = 1 := by
 
 /-! ## The `rayCoeff` cutoff is lossless -/
 
+attribute [local instance 2000] instLawfulBEq in
 lemma ray_any_iff (base n : ℕ) (hb : 0 < base) :
     ((List.range (n + 1)).any (fun j => n == 2 ^ j * base)) = true ↔
       ∃ j, n = 2 ^ j * base := by
@@ -183,6 +184,7 @@ lemma rayCoeff_eq_one {base n : ℕ} (hb : 0 < base) (h : ∃ j, n = 2 ^ j * bas
   unfold rayCoeff
   rw [if_pos ((ray_any_iff base n hb).2 h)]
 
+attribute [local instance 2000] instLawfulBEq in
 lemma rayCoeff_eq_zero {base n : ℕ} (h : ¬ ∃ j, n = 2 ^ j * base) :
     rayCoeff base n = 0 := by
   unfold rayCoeff

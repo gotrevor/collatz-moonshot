@@ -88,12 +88,12 @@ theorem amusical_antiKohl_class :
     have h2 : padicValRat 3 (2 : ℚ) = 0 := by
       change padicValRat 3 ((2 : ℕ) : ℚ) = 0
       rw [padicValRat.of_nat]
-      rw [padicValNat.eq_zero_of_not_dvd (p := 3) (n := 2) (by norm_num)]
+      rw [multiplicity_eq_zero_of_not_dvd (a := 3) (b := 2) (by norm_num)]
       norm_num
     have h4 : padicValRat 3 (4 : ℚ) = 0 := by
       change padicValRat 3 ((4 : ℕ) : ℚ) = 0
       rw [padicValRat.of_nat]
-      rw [padicValNat.eq_zero_of_not_dvd (p := 3) (n := 4) (by norm_num)]
+      rw [multiplicity_eq_zero_of_not_dvd (a := 3) (b := 4) (by norm_num)]
       norm_num
     have hr : r = 0 ∨ r = 1 ∨ r = 2 ∨ r = 3 := by omega
     rcases hr with rfl | rfl | rfl | rfl
@@ -750,7 +750,7 @@ theorem kappa_antiKohl_class :
     have h3 : padicValRat 2 (3 : ℚ) = 0 := by
       change padicValRat 2 ((3 : ℕ) : ℚ) = 0
       rw [padicValRat.of_nat]
-      rw [padicValNat.eq_zero_of_not_dvd (p := 2) (n := 3) (by norm_num)]
+      rw [multiplicity_eq_zero_of_not_dvd (a := 2) (b := 3) (by norm_num)]
       norm_num
     have hr : r = 0 ∨ r = 1 ∨ r = 2 ∨ r = 3 ∨ r = 4 ∨ r = 5 := by omega
     rcases hr with rfl | rfl | rfl | rfl | rfl | rfl

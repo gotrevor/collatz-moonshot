@@ -303,7 +303,7 @@ theorem pingPong_seed_inEngine {σ : ℤ → ℤ} (h : RunsPingPong σ) {x : ℤ
         rw [hy5]
         omega
   induction n using Nat.strong_induction_on generalizing x with
-  | h n ih =>
+  | ind n ih =>
       let A := padicValInt 5 x
       obtain ⟨hnextseed, hinside⟩ := seed_cycle hx
       by_cases hn : n < 2 * A + 2

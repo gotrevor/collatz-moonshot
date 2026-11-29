@@ -62,6 +62,8 @@ private theorem sum3_upper :
       < 405465108108164381978013115569 / 10 ^ 30 := by
   norm_num [Finset.sum_range_succ]
 
+-- v4.36.0 port: this non-module file sees `Real` bodies (cookbook D); proof unchanged.
+set_option maxRecDepth 2000 in
 /-- `log 2` to 30 decimals, from the first `90` Taylor terms of `−log(1 − x)` at `x = 1/2`
 (truncation error `≤ 2^{-90} < 10^{-27}`). -/
 theorem log_two_bounds_26 :
@@ -94,6 +96,9 @@ theorem log_three_eq : Real.log 3 = Real.log 2 + Real.log (3 / 2) := by
   rw [← Real.log_mul (by norm_num) (by norm_num)]
   norm_num
 
+-- v4.36.0 port: this non-module file sees `Real` bodies (cookbook D); proof unchanged.
+set_option maxRecDepth 2000 in
+set_option linter.constructorNameAsVariable false in
 /-- `c₁ = 103768467013/65470613321 < log₂ 3`, in cleared form. -/
 theorem key_lower : (103768467013 : ℝ) * Real.log 2 < 65470613321 * Real.log 3 := by
   rw [log_three_eq]
@@ -101,6 +106,8 @@ theorem key_lower : (103768467013 : ℝ) * Real.log 2 < 65470613321 * Real.log 3
   have h3 := log_three_halves_bounds_26.1
   nlinarith [h2, h3]
 
+-- v4.36.0 port: this non-module file sees `Real` bodies (cookbook D); proof unchanged.
+set_option maxRecDepth 2000 in
 /-- `log₂ (3 + 2^{-68}) < c₂ = 10439860591/6586818670`, in cleared form. -/
 theorem key_upper :
     (6586818670 : ℝ) * Real.log (3 + 1 / 2 ^ 68) < 10439860591 * Real.log 2 := by

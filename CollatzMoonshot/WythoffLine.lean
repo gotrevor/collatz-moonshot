@@ -46,6 +46,8 @@ even step is `v ↦ ⌊Av⌋` and the odd step is `v ↦ ⌈x(v + 1)⌉ − 1`. 
 `c_0 = A = r` and `W(n) = ⌊rn⌋ = rn`.)
 -/
 
+noncomputable section
+
 namespace CollatzMoonshot.WythoffLine
 
 open CollatzMoonshot.WythoffGeneral CollatzMoonshot.MonotonePotential

@@ -18,6 +18,8 @@ where `B q` is a threshold past which `F > q`.  The cut set is the `σ`-image of
 points, and `IsCutSet.glue` reconnects at the cuts.
 -/
 
+noncomputable section
+
 namespace CollatzMoonshot.Amusical
 
 /-- `x` lies on an infinite `σ`-orbit that meets `S` at unboundedly late and early times. -/

@@ -1625,7 +1625,7 @@ theorem rhinLiteI₁_logConvex (t : ℕ) :
         rhinLiteEvenNormalized_eq (t + 1) hx0]
       set A : ℝ := rhinLiteKernelAbs x / x ^ rhinLiteScale with hA
       have hpow : A ^ (2 * t) * A ^ (2 * (t + 2)) = (A ^ (2 * (t + 1))) ^ 2 := by
-        rw [← pow_add, ← pow_mul]; congr 1; ring
+        rw [← pow_add, ← pow_mul]; exact congrArg (fun m : ℕ => A ^ m) (by ring)
       rw [div_mul_div_comm, hpow]
       generalize A ^ (2 * (t + 1)) = C
       rw [div_pow, pow_two x]
@@ -1768,7 +1768,8 @@ theorem rhinLiteI₁_ratio_base :
   have hfnn : ∀ x ∈ Icc (2:ℝ) 3, 0 ≤ rhinLiteKernelSq x / x :=
     fun x hx => div_nonneg (rhinLiteKernelSq_nonneg x) (by linarith [hx.1])
   have hfcont : ContinuousOn (fun x => rhinLiteKernelSq x / x) (Icc (2:ℝ) 3) :=
-    ContinuousOn.div (rhinLiteKernelSq_continuousOn.mono (Icc_subset_Icc le_rfl (by norm_num)))
+    ContinuousOn.div (f := rhinLiteKernelSq) (g := fun x => x)
+      (rhinLiteKernelSq_continuousOn.mono (Icc_subset_Icc le_rfl (by norm_num)))
       continuousOn_id (fun x hx => by linarith [hx.1])
   have hint : ∀ p q : ℝ, 2 ≤ p → p ≤ q → q ≤ 3 →
       IntervalIntegrable (fun x => rhinLiteKernelSq x / x) volume p q := by
@@ -1782,7 +1783,8 @@ theorem rhinLiteI₁_ratio_base :
   have hintc : IntervalIntegrable (fun x => rhinLiteKernelSq a / x) volume a b := by
     apply ContinuousOn.intervalIntegrable
     rw [uIcc_of_le hab.le]
-    exact continuousOn_const.div continuousOn_id (fun x hx => by linarith [hx.1])
+    exact ContinuousOn.div (f := fun _ => rhinLiteKernelSq a) (g := fun x => x)
+      continuousOn_const continuousOn_id (fun x hx => by linarith [hx.1])
   -- ∫_a^b kernelSq/x ≥ kernelSq a * log(b/a)
   have hstep1 : rhinLiteKernelSq a * Real.log (b/a)
       ≤ ∫ x in a..b, rhinLiteKernelSq x / x := by
@@ -1851,6 +1853,8 @@ theorem rhinLiteI₁_ratio_base :
 
 
 
+-- v4.36.0 port: this non-module file sees `Real` bodies (cookbook D); proof unchanged.
+set_option maxRecDepth 20000 in
 /-- **Sub-node (I₁ `[2,3]`-concentration per-step lower bound) — PROVED from log-convexity.**
 `2κ·I₁(t) ≤ I₁(t+1)` for all `t`.  The step ratio `I₁(t+1)/I₁(t)` is nondecreasing in `t` (immediate
 from the moment log-convexity `rhinLiteI₁_logConvex`), so it stays above its base value
