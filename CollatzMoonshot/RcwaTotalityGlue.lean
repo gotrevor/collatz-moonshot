@@ -126,11 +126,11 @@ theorem glue_chain_reaches_of_inr [DecidableEq ι] (k : Fin L) (v : ι → ℕ) 
     intro k hk v h
     have h1 := glue_step_link (U := U) (hole := hole) (back := back) (i := i) ⟨k, hk⟩ v
     by_cases hk1 : k + 1 < L
-    · rw [chainNext, dif_pos hk1] at h1
+    · rw [chainNext, dite_eq_left hk1] at h1
       have h2 := ih (k + 1) hk1 (Function.update v i (v i + 1)) (by omega)
       rw [update_add_add, show 1 + n = n + 1 by omega] at h2
       exact Relation.TransGen.head h1 h2
-    · rw [chainNext, dif_neg hk1] at h1
+    · rw [chainNext, dite_eq_right hk1] at h1
       obtain rfl : n = 0 := by omega
       exact .single h1
 
@@ -141,7 +141,7 @@ theorem glue_chain_reaches [DecidableEq ι] (v : ι → ℕ) :
       (.inl back, Function.update v i (v i + (L + 1))) := by
   by_cases hL : 0 < L
   · have h1 := glue_step_plug (U := U) (hole := hole) (back := back) (i := i) (L := L) v
-    rw [chainFirst, dif_pos hL] at h1
+    rw [chainFirst, dite_eq_left hL] at h1
     have h2 := glue_chain_reaches_of_inr (U := U) (hole := hole) (back := back) (i := i)
       ⟨0, hL⟩
       (Function.update v i (v i + 1))
@@ -149,7 +149,7 @@ theorem glue_chain_reaches [DecidableEq ι] (v : ι → ℕ) :
     simpa [Nat.add_comm 1 L] using Relation.TransGen.head h1 h2
   · obtain rfl : L = 0 := by omega
     have h1 := glue_step_plug (U := U) (hole := hole) (back := back) (i := i) (L := 0) v
-    rw [chainFirst, dif_neg (lt_irrefl 0)] at h1
+    rw [chainFirst, dite_eq_right (lt_irrefl 0)] at h1
     exact .single h1
 
 /-- No configuration on the chain (`hole` included) is a halting ID. -/

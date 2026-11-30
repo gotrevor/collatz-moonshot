@@ -44,7 +44,7 @@ theorem period_lower_bound (x : (ZMod 2)[X]) (hx : x ∈ periodicPts twinU) :
   have hD := cycleMin_natDegree_le _ hyp hmin
   rw [minimalPeriod_apply_iterate hx j₀] at hD
   have hvle : 2 ^ padicValNat 2 (minimalPeriod twinU x) ≤ minimalPeriod twinU x :=
-    Nat.le_of_dvd hp pow_padicValNat_dvd
+    Nat.le_of_dvd hp (by rw [Nat.padicValNat_def]; exact pow_multiplicity_dvd _ _)
   have hye : twinU^[j₀] x ∉ exc := by rwa [iterate_mem_exc_iff]
   have h1 := (natDegree_iterate_le x hxe j₀).2
   have hback : twinU^[minimalPeriod twinU x - j₀] (twinU^[j₀] x) = x := by

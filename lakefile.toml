@@ -1,5 +1,6 @@
 name = "CollatzMoonshot"
 defaultTargets = ["CollatzMoonshot", "MSP2"]
+allowNonModules = true
 
 # Birth-time switch (cheapest at repo birth - flipping later forces a full rebuild):
 # machine-authored binders must be declared, never hallucinated into existence.
@@ -12,7 +13,7 @@ autoImplicit = false
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"
-rev = "v4.33.1"
+rev = "v4.36.0"
 
 [[lean_lib]]
 name = "CollatzMoonshot"
@@ -26,5 +27,5 @@ name = "MSP2"
 [[require]]
 name = "LeanLedger"
 git = "https://github.com/gotrevor/lean-agent-skills.git"
-rev = "fec556e47718d69a6fa8796c5faab1eeba8974a5"
+rev = "97a1e13bb29d802404be0ced664743b75fd4bf31"
 subDir = "lean"

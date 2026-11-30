@@ -47,9 +47,9 @@ lemma den_odd_natDegree (q : ℕ) (hq : Odd q) :
     intro N hN
     rw [coeff_sub, coeff_X_pow]
     rcases (show N = 2 * q ∨ 2 * q < N by omega) with rfl | hN'
-    · rw [if_pos rfl, ← hdeg, hmon.coeff_natDegree, sub_self]
-    · rw [if_neg (by omega), coeff_eq_zero_of_natDegree_lt (by omega), sub_zero]
-  · rw [coeff_sub, coeff_X_pow, if_neg (by omega), hcoef]
+    · rw [ite_eq_left rfl, ← hdeg, hmon.coeff_natDegree, sub_self]
+    · rw [ite_eq_right (by omega), coeff_eq_zero_of_natDegree_lt (by omega), sub_zero]
+  · rw [coeff_sub, coeff_X_pow, ite_eq_right (by omega), hcoef]
     decide
 
 /-- **D1.**  `deg (t^{2p} − Q^p) = 2p − 2^{v₂(p)}`. -/
@@ -58,8 +58,9 @@ theorem den_natDegree (p : ℕ) (hp : 0 < p) :
   obtain ⟨v, q, hq, rfl⟩ := Nat.exists_eq_two_pow_mul_odd hp.ne'
   have hq0 : 0 < q := hq.pos
   have hv : padicValNat 2 (2 ^ v * q) = v := by
-    rw [padicValNat.mul (by positivity) hq0.ne', padicValNat.prime_pow,
-      padicValNat.eq_zero_of_not_dvd (by simpa [Nat.two_dvd_ne_zero] using Nat.odd_iff.mp hq),
+    rw [Nat.padicValNat_def, Nat.multiplicity_mul (by positivity) hq0.ne',
+      Nat.multiplicity_prime_pow,
+      multiplicity_eq_zero_of_not_dvd (by simpa [Nat.two_dvd_ne_zero] using Nat.odd_iff.mp hq),
       add_zero]
   rw [hv, mul_comm (2 ^ v) q, pow_mul, pow_mul, ← sub_pow_char_pow (p := 2), natDegree_pow,
     den_odd_natDegree q hq]

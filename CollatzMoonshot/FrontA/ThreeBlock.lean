@@ -1145,7 +1145,7 @@ theorem threeBlock_scaled_small_d_bound {b d e f g t : ℕ} (hdsmall : d < t + 2
           ≤ 2 ^ t * (2 ^ (f + q) * 2 ^ (d + e + s + 1)) := by gcongr
         _ = 2 ^ (t + (f + q) + (d + e + s + 1)) := by
           rw [← pow_add, ← pow_add]
-          congr 1 <;> omega
+          congr 1; omega
     have hlt : (2 : ℕ) ^ (d + e + f + (b + g))
         < 2 ^ (t + (f + q) + (d + e + s + 1)) := lt_of_le_of_lt hL (lt_of_lt_of_le hS3 hR)
     have := (Nat.pow_lt_pow_iff_right (a := 2) (by norm_num)).1 hlt
@@ -1228,7 +1228,7 @@ theorem threeBlock_scaled_k_bound (b c d e f g t : ℕ) (hc : 1 ≤ c)
           ≤ 2 ^ t * (2 ^ (f + q) * 2 ^ (d + e + 1)) := by gcongr
         _ = 2 ^ (t + (f + q) + (d + e + 1)) := by
           rw [← pow_add, ← pow_add]
-          congr 1 <;> omega
+          congr 1; omega
     have hlt : (2 : ℕ) ^ (d + e + f + (b + g))
         < 2 ^ (t + (f + q) + (d + e + 1)) := lt_of_le_of_lt hL (lt_of_lt_of_le n3 hR)
     have := (Nat.pow_lt_pow_iff_right (a := 2) (by norm_num)).1 hlt
@@ -1251,7 +1251,7 @@ theorem threeBlock_scaled_k_bound (b c d e f g t : ℕ) (hc : 1 ≤ c)
       _ = 2 ^ (b + f + r + d + e + 2) := by
         change (2 ^ 1 * 2 ^ (b + f + r)) * 2 ^ (d + e + 1) = _
         rw [← pow_add, ← pow_add]
-        congr 1 <;> omega
+        congr 1; omega
   have hDpow' : 2 ^ m - 3 ^ k ≤ 2 ^ (b + f + r + e + 2) := by
     exact Nat.le_of_mul_le_mul_right (by
       calc (2 ^ m - 3 ^ k) * 2 ^ d ≤ 2 ^ (b + f + r + d + e + 2) := hDpow
@@ -1323,6 +1323,9 @@ theorem threeBlock_finite_infeasible (b c d e f g : ℕ) (hb : 1 ≤ b) (hd : 1 
 
 /-! ### Polynomial-measure bootstrap into the strong-bracket range -/
 
+-- v4.36.0 port: this non-module file sees `Real` bodies (cookbook D); proof unchanged.
+set_option maxRecDepth 100000 in
+set_option linter.constructorNameAsVariable false in
 /-- The explicit Rhin-lite real linear-form measure implies a deliberately loose pure-`ℕ`
 polynomial deficit bound.  Dropping the helpful factor `5^6000` keeps the later power-of-two
 envelope simple and is still strong enough for the window bootstrap. -/

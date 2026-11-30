@@ -51,14 +51,14 @@ lemma fQ_ne_zero : fQ ≠ 0 := fQ_monic.ne_zero
 
 lemma fU_E (k : (ZMod 2)[X]) : fU (X * k) = fQ * k := by
   have h0 : (X * k).coeff 0 = 0 := by simp
-  rw [fU, if_pos h0, mul_divByMonic_cancel_left k monic_X]
+  rw [fU, ite_eq_left h0, mul_divByMonic_cancel_left k monic_X]
 
 lemma fU_A (k : (ZMod 2)[X]) : fU (1 + X ^ 2 * k) = fQ * k + 1 := by
   have h0 : (1 + X ^ 2 * k).coeff 0 ≠ 0 := by
     simp [coeff_add, coeff_one]
   have h1 : (1 + X ^ 2 * k).coeff 1 = 0 := by
     simp [coeff_add, coeff_one, coeff_X_pow_mul']
-  rw [fU, if_neg h0, if_pos h1, add_sub_cancel_left,
+  rw [fU, ite_eq_right h0, ite_eq_left h1, add_sub_cancel_left,
     mul_divByMonic_cancel_left k (monic_X_pow 2)]
 
 lemma fU_B (k : (ZMod 2)[X]) : fU (1 + X + X ^ 3 * k) = fQ * k + X := by
@@ -69,7 +69,8 @@ lemma fU_B (k : (ZMod 2)[X]) : fU (1 + X + X ^ 3 * k) = fQ * k + X := by
   have h2 : (1 + X + X ^ 3 * k).coeff 2 = 0 := by
     simp [coeff_add, coeff_one, coeff_X, coeff_X_pow_mul']
   have hs : (1 + X + X ^ 3 * k : (ZMod 2)[X]) - 1 - X = X ^ 3 * k := by ring
-  rw [fU, if_neg h0, if_neg h1, if_pos h2, hs, mul_divByMonic_cancel_left k (monic_X_pow 3)]
+  rw [fU, ite_eq_right h0, ite_eq_right h1, ite_eq_left h2, hs,
+    mul_divByMonic_cancel_left k (monic_X_pow 3)]
 
 lemma fU_C (k : (ZMod 2)[X]) : fU (1 + X + X ^ 2 + X ^ 3 * k) = fQ * k + (1 + X) := by
   have h0 : (1 + X + X ^ 2 + X ^ 3 * k).coeff 0 ≠ 0 := by
@@ -79,7 +80,8 @@ lemma fU_C (k : (ZMod 2)[X]) : fU (1 + X + X ^ 2 + X ^ 3 * k) = fQ * k + (1 + X)
   have h2 : (1 + X + X ^ 2 + X ^ 3 * k).coeff 2 ≠ 0 := by
     simp [coeff_add, coeff_one, coeff_X, coeff_X_pow, coeff_X_pow_mul']
   have hs : (1 + X + X ^ 2 + X ^ 3 * k : (ZMod 2)[X]) - 1 - X - X ^ 2 = X ^ 3 * k := by ring
-  rw [fU, if_neg h0, if_neg h1, if_neg h2, hs, mul_divByMonic_cancel_left k (monic_X_pow 3)]
+  rw [fU, ite_eq_right h0, ite_eq_right h1, ite_eq_right h2, hs,
+    mul_divByMonic_cancel_left k (monic_X_pow 3)]
 
 lemma zmod2_cases (c : ZMod 2) : c = 0 ∨ c = 1 := by
   fin_cases c
@@ -158,15 +160,15 @@ lemma fU_injective : Function.Injective fU := by
   intro a b hab
   have c0 : (0 : (ZMod 2)[X]) ≠ 1 := zero_ne_one
   have c1 : (0 : (ZMod 2)[X]) ≠ X := fun h => by
-    simpa using congrArg (coeff · 1) h
+    simpa using congrArg (·.coeff 1) h
   have c2 : (0 : (ZMod 2)[X]) ≠ 1 + X := fun h => by
-    simpa using congrArg (coeff · 0) h
+    simpa using congrArg (·.coeff 0) h
   have c3 : (1 : (ZMod 2)[X]) ≠ X := fun h => by
-    simpa using congrArg (coeff · 0) h
+    simpa using congrArg (·.coeff 0) h
   have c4 : (1 : (ZMod 2)[X]) ≠ 1 + X := fun h => by
-    simpa using congrArg (coeff · 1) h
+    simpa using congrArg (·.coeff 1) h
   have c5 : (X : (ZMod 2)[X]) ≠ 1 + X := fun h => by
-    simpa using congrArg (coeff · 0) h
+    simpa using congrArg (·.coeff 0) h
   rcases fU_cases a with ⟨k, rfl⟩ | ⟨k, rfl⟩ | ⟨k, rfl⟩ | ⟨k, rfl⟩ <;>
   rcases fU_cases b with ⟨k', rfl⟩ | ⟨k', rfl⟩ | ⟨k', rfl⟩ | ⟨k', rfl⟩ <;>
   simp only [fU_E, fU_A, fU_B, fU_C] at hab

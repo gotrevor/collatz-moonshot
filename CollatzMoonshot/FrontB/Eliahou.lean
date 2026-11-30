@@ -82,10 +82,10 @@ theorem not_mem_oddS (n m : ℕ) : m ∉ oddS n m := by simp [oddS]
 theorem not_mem_evenS (n m : ℕ) : m ∉ evenS n m := by simp [evenS]
 
 theorem two_mul_step_of_even {x : ℕ} (h : x % 2 = 0) : 2 * step x = x := by
-  unfold step; rw [if_pos h]; omega
+  unfold step; rw [ite_eq_left h]; omega
 
 theorem step_of_odd {x : ℕ} (h : x % 2 = 1) : step x = 3 * x + 1 := by
-  unfold step; rw [if_neg (by omega)]
+  unfold step; rw [ite_eq_right (by omega)]
 
 theorem mem_oddS {n m i : ℕ} : i ∈ oddS n m ↔ i < m ∧ step^[i] n % 2 = 1 := by
   simp [oddS]
@@ -102,9 +102,9 @@ theorem card_oddS_add_card_evenS (n m : ℕ) :
   | succ k ih =>
     rw [oddS_succ, evenS_succ]
     rcases Nat.mod_two_eq_zero_or_one (step^[k] n) with h | h
-    · rw [if_neg (by omega), if_pos h, Finset.card_insert_of_notMem (not_mem_evenS n k)]
+    · rw [ite_eq_right (by omega), ite_eq_left h, Finset.card_insert_of_notMem (not_mem_evenS n k)]
       omega
-    · rw [if_pos h, if_neg (by omega), Finset.card_insert_of_notMem (not_mem_oddS n k)]
+    · rw [ite_eq_left h, ite_eq_right (by omega), Finset.card_insert_of_notMem (not_mem_oddS n k)]
       omega
 
 /-! ### The product identity -/
@@ -120,7 +120,7 @@ theorem step_prod_identity (n m : ℕ) :
   | succ k ih =>
     rcases Nat.mod_two_eq_zero_or_one (step^[k] n) with h | h
     · rw [oddS_succ, evenS_succ, Function.iterate_succ_apply',
-        if_neg (show ¬ step^[k] n % 2 = 1 by omega), if_pos h,
+        ite_eq_right (show ¬ step^[k] n % 2 = 1 by omega), ite_eq_left h,
         Finset.card_insert_of_notMem (not_mem_evenS n k)]
       have h2 := two_mul_step_of_even h
       calc 2 ^ ((evenS n k).card + 1) * step (step^[k] n) * ∏ i ∈ oddS n k, step^[i] n
@@ -128,8 +128,8 @@ theorem step_prod_identity (n m : ℕ) :
               * ∏ i ∈ oddS n k, step^[i] n := by ring
         _ = 2 ^ (evenS n k).card * step^[k] n * ∏ i ∈ oddS n k, step^[i] n := by rw [h2]
         _ = _ := ih
-    · rw [oddS_succ, evenS_succ, Function.iterate_succ_apply', if_pos h,
-        if_neg (show ¬ step^[k] n % 2 = 0 by omega),
+    · rw [oddS_succ, evenS_succ, Function.iterate_succ_apply', ite_eq_left h,
+        ite_eq_right (show ¬ step^[k] n % 2 = 0 by omega),
         Finset.prod_insert (not_mem_oddS n k), Finset.prod_insert (not_mem_oddS n k),
         step_of_odd h]
       calc 2 ^ (evenS n k).card * (3 * step^[k] n + 1)
@@ -165,7 +165,7 @@ theorem three_pow_lt_two_pow {n m : ℕ} (hn : 1 ≤ n) (hcyc : step^[m] n = n)
         = ∏ i ∈ oddS n m, (3 * step^[i] n) := by
       rw [Finset.prod_mul_distrib, Finset.prod_const]
     rw [this]
-    exact Finset.prod_lt_prod_of_nonempty
+    exact Finset.prod_lt_prod_of_nonempty₀
       (fun i hi => by have := one_le_of_mem_oddS hi; omega)
       (fun i _ => by omega) hne
   rw [← hid] at hlt
@@ -182,7 +182,7 @@ theorem two_pow_mul_pow_le {n m x : ℕ} (hn : 1 ≤ n) (hcyc : step^[m] n = n)
       ≤ (3 * x + 1) ^ (oddS n m).card * ∏ i ∈ oddS n m, step^[i] n := by
     rw [← Finset.prod_const, ← Finset.prod_mul_distrib, ← Finset.prod_const,
       ← Finset.prod_mul_distrib]
-    refine Finset.prod_le_prod (fun i _ => by positivity) ?_
+    refine Finset.prod_le_prod₀ (fun i _ => by positivity) ?_
     intro i hi
     have := hx i hi
     nlinarith

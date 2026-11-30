@@ -136,7 +136,7 @@ theorem encard_infiniteOrbits_le_of_agree (hS : S.Finite) (h : ∀ y ∉ S, σ y
     rintro O ⟨x, rfl, hinf⟩
     obtain ⟨N, hN⟩ := exists_forward_avoid hS hinf
     have hO : P (orb σ x) := ⟨_, zpow_mem_orb σ x N, by simpa using hN⟩
-    refine ⟨hO, (orb_eq_of_mem hO.choose_spec.1).symm, hinf, dif_pos hO⟩
+    refine ⟨hO, (orb_eq_of_mem hO.choose_spec.1).symm, hinf, dite_eq_left hO⟩
   refine Set.encard_le_encard_of_injOn (f := f) (fun O hO => ?_) (fun O1 h1 O2 h2 he => ?_)
   · obtain ⟨hO, hOe, hinf, hf⟩ := hP O hO
     refine ⟨_, hf, hf ▸ orb_infinite_of_forward h hO.choose_spec.2 (hOe ▸ hinf)⟩

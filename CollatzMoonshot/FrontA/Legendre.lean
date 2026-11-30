@@ -40,11 +40,11 @@ private lemma Finsum_iterate_deriv [CommRing R] (k : ℕ) (h : ℕ → ℕ) :
   induction' k + 1 with n hn
   · simp only [Finset.range_zero, Finset.sum_empty, iterate_map_zero]
   · rw [Finset.sum_range, Finset.sum_range, Fin.sum_univ_castSucc, Fin.sum_univ_castSucc] at *
-    simp only [Fin.coe_castSucc, Fin.val_last, iterate_map_add, hn, add_right_inj]
+    simp only [Fin.val_castSucc, Fin.val_last, iterate_map_add, hn, add_right_inj]
     rw [nsmul_eq_mul, mul_assoc, ← nsmul_eq_mul, Polynomial.iterate_derivative_smul, nsmul_eq_mul,
       mul_assoc]
     rcases n.even_or_odd with (hn1 | hn2)
-    · simp_all only [nsmul_eq_mul, Int.even_coe_nat, Even.neg_pow, one_pow, one_mul]
+    · simp_all only [nsmul_eq_mul, Int.even_natCast, Even.neg_pow, one_pow, one_mul]
     · rw [Odd.neg_one_pow]
       simp only [neg_mul, one_mul, iterate_map_neg, mul_neg]
       exact_mod_cast hn2
@@ -109,7 +109,7 @@ lemma shiftedLegendre_eq_int_poly (n : ℕ) : ∃ a : ℕ → ℤ, shiftedLegend
 turns `∫₀¹ P_n·f` into the linear form) vanish. -/
 lemma shiftedLegendre_poly_eval_zero_eq_zero (n : ℕ) {m : ℕ} (h : m < n) :
     eval 0 ((⇑derivative)^[m] (X ^ n * (1 - X) ^ n) : ℝ[X]) = 0 := by
-  rw [Polynomial.iterate_derivative_mul, Polynomial.eval_finset_sum]
+  rw [Polynomial.iterate_derivative_mul, Polynomial.eval_finsetSum]
   apply Finset.sum_eq_zero
   intro x hx
   simp_all only [Nat.succ_eq_add_one, Finset.mem_range, nsmul_eq_mul, eval_mul, eval_natCast,
@@ -130,7 +130,7 @@ lemma shiftedLegendre_poly_eval_zero_eq_zero (n : ℕ) {m : ℕ} (h : m < n) :
 `x^n (1-x)^n` vanishes at `1`.  The companion boundary condition. -/
 lemma shiftedLegendre_poly_eval_one_eq_zero (n : ℕ) {m : ℕ} (h : m < n) :
     eval 1 ((⇑derivative)^[m] (X ^ n * (1 - X) ^ n) : ℝ[X]) = 0 := by
-  rw [Polynomial.iterate_derivative_mul, Polynomial.eval_finset_sum]
+  rw [Polynomial.iterate_derivative_mul, Polynomial.eval_finsetSum]
   apply Finset.sum_eq_zero
   intro x hx
   simp_all only [Nat.succ_eq_add_one, Finset.mem_range, nsmul_eq_mul, eval_mul, eval_natCast,
@@ -268,7 +268,8 @@ theorem legendre_mobius_integral (a : ℝ) (n : ℕ) (ha : a < 1) :
     intro k _
     have hgk : ContinuousOn (fun z => (k ! : ℝ) * a ^ k / (1 - a * z) ^ (k + 1))
         (Set.uIcc (0 : ℝ) 1) :=
-      ContinuousOn.div (by fun_prop) (by fun_prop)
+      ContinuousOn.div (f := fun z => (k ! : ℝ) * a ^ k) (g := fun z => (1 - a * z) ^ (k + 1))
+        (by fun_prop) (by fun_prop)
         (fun z hz => pow_ne_zero _ (ne_of_gt (hpos z hz)))
     exact hgk.congr (fun z hz => mobius_iterate_deriv a k z (ne_of_gt (hpos z hz)))
   -- differentiability giving `HasDerivAt (deriv^[k] f) (deriv^[k+1] f y) y`
@@ -332,7 +333,8 @@ theorem legendre_mobius_remainder_bound (a : ℝ) (n : ℕ) (ha0 : 0 ≤ a) (ha1
       MeasureTheory.volume 0 1 := by
     apply ContinuousOn.intervalIntegrable
     rw [Set.uIcc_of_le (by norm_num)]
-    apply ContinuousOn.div (by fun_prop) (by fun_prop)
+    apply ContinuousOn.div (f := fun y => y ^ n * (1 - y) ^ n) (g := fun y => (1 - a * y) ^ (n + 1))
+      (by fun_prop) (by fun_prop)
     intro y hy
     obtain ⟨hy0, hy1⟩ := hy
     exact pow_ne_zero _ (ne_of_gt (by nlinarith))
@@ -368,7 +370,8 @@ theorem mobius_base_integral (a : ℝ) (ha : a < 1) (ha0 : a ≠ 0) :
     exact (hlog.neg).div_const a
   have hint : IntervalIntegrable (fun y => 1 / (1 - a * y)) MeasureTheory.volume 0 1 := by
     apply ContinuousOn.intervalIntegrable
-    apply ContinuousOn.div (by fun_prop) (by fun_prop)
+    apply ContinuousOn.div (f := fun _ => (1 : ℝ)) (g := fun y => 1 - a * y)
+      (by fun_prop) (by fun_prop)
     exact fun y hy => ne_of_gt (hpos y hy)
   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hderiv hint]
   simp
@@ -391,7 +394,8 @@ theorem mobius_moment_rec (a : ℝ) (ha : a < 1) (ha0 : a ≠ 0) (k : ℕ) :
       MeasureTheory.volume 0 1 := by
     intro j
     apply ContinuousOn.intervalIntegrable
-    apply ContinuousOn.div (by fun_prop) (by fun_prop)
+    apply ContinuousOn.div (f := fun y => y ^ j) (g := fun y => 1 - a * y)
+      (by fun_prop) (by fun_prop)
     exact fun y hy => ne_of_gt (hpos y hy)
   rw [← intervalIntegral.integral_const_mul]
   have hcongr : ∀ y ∈ Set.uIcc (0 : ℝ) 1,
@@ -559,7 +563,8 @@ theorem legendre_mobius_int_linear_form (a : ℤ) (ha : a ≤ -1) (n : ℕ) :
     intro k _
     apply IntervalIntegrable.const_mul
     apply ContinuousOn.intervalIntegrable
-    apply ContinuousOn.div (by fun_prop) (by fun_prop)
+    apply ContinuousOn.div (f := fun y => y ^ k) (g := fun y => 1 - (a : ℝ) * y)
+      (by fun_prop) (by fun_prop)
     exact fun y hy => ne_of_gt (hpos y hy)
   have hΛ : (∫ y in (0 : ℝ)..1, eval y (shiftedLegendre n) / (1 - (a : ℝ) * y))
       = ∑ k ∈ Finset.range (n + 1),
@@ -568,12 +573,12 @@ theorem legendre_mobius_int_linear_form (a : ℤ) (ha : a ≤ -1) (n : ℕ) :
         eval y (shiftedLegendre n) / (1 - (a : ℝ) * y)
           = ∑ k ∈ Finset.range (n + 1), (c k : ℝ) * (y ^ k / (1 - (a : ℝ) * y)) := by
       intro y _
-      rw [hc, eval_finset_sum, Finset.sum_div]
+      rw [hc, eval_finsetSum, Finset.sum_div]
       apply Finset.sum_congr rfl
       intro k _
       simp only [eval_mul, eval_intCast, eval_pow, eval_X]
       ring
-    rw [intervalIntegral.integral_congr hintegrand, intervalIntegral.integral_finset_sum hInt]
+    rw [intervalIntegral.integral_congr hintegrand, intervalIntegral.integral_finsetSum hInt]
     apply Finset.sum_congr rfl
     intro k _
     rw [intervalIntegral.integral_const_mul]
@@ -629,7 +634,8 @@ theorem legendre_mobius_linear_form (a : ℝ) (ha : a < 1) (ha0 : a ≠ 0) (n : 
     intro k _
     apply IntervalIntegrable.const_mul
     apply ContinuousOn.intervalIntegrable
-    apply ContinuousOn.div (by fun_prop) (by fun_prop)
+    apply ContinuousOn.div (f := fun y => y ^ k) (g := fun y => 1 - a * y)
+      (by fun_prop) (by fun_prop)
     exact fun y hy => ne_of_gt (hpos y hy)
   refine ⟨∑ k ∈ Finset.range (n + 1), (c k : ℝ) * r k,
           -∑ k ∈ Finset.range (n + 1), (c k : ℝ) / a ^ (k + 1), ?_⟩
@@ -637,12 +643,12 @@ theorem legendre_mobius_linear_form (a : ℝ) (ha : a < 1) (ha0 : a ≠ 0) (n : 
       eval y (shiftedLegendre n) / (1 - a * y)
         = ∑ k ∈ Finset.range (n + 1), (c k : ℝ) * (y ^ k / (1 - a * y)) := by
     intro y _
-    rw [hc, eval_finset_sum, Finset.sum_div]
+    rw [hc, eval_finsetSum, Finset.sum_div]
     apply Finset.sum_congr rfl
     intro k _
     simp only [eval_mul, eval_intCast, eval_pow, eval_X]
     ring
-  rw [intervalIntegral.integral_congr hintegrand, intervalIntegral.integral_finset_sum hInt]
+  rw [intervalIntegral.integral_congr hintegrand, intervalIntegral.integral_finsetSum hInt]
   have hterm : ∀ k ∈ Finset.range (n + 1),
       (∫ y in (0 : ℝ)..1, (c k : ℝ) * (y ^ k / (1 - a * y)))
         = (c k : ℝ) * r k - (c k : ℝ) / a ^ (k + 1) * Real.log (1 - a) := by
@@ -674,7 +680,8 @@ theorem legendre_mobius_ne_zero (a : ℝ) (ha : a < 1) (ha0 : a ≠ 0) (n : ℕ)
   have hpos : 0 < ∫ y in (0 : ℝ)..1, (y ^ n * (1 - y) ^ n) / (1 - a * y) ^ (n + 1) := by
     apply intervalIntegral.intervalIntegral_pos_of_pos_on ?_ ?_ (by norm_num)
     · apply ContinuousOn.intervalIntegrable
-      apply ContinuousOn.div (by fun_prop) (by fun_prop)
+      apply ContinuousOn.div (f := fun y => y ^ n * (1 - y) ^ n)
+        (g := fun y => (1 - a * y) ^ (n + 1)) (by fun_prop) (by fun_prop)
       exact fun y hy => pow_ne_zero _ (ne_of_gt (hden y hy))
     · intro y hy
       obtain ⟨hy0, hy1⟩ := hy
@@ -715,12 +722,12 @@ theorem legendre_remainder_neg_one_bound (n : ℕ) :
           exact pow_le_pow_right₀ (by linarith) (by omega)
   have hint : IntervalIntegrable (fun y => (y ^ n * (1 - y) ^ n) / (1 + y) ^ (n + 1))
       MeasureTheory.volume 0 1 := by
-    apply ContinuousOn.intervalIntegrable
-    rw [Set.uIcc_of_le (by norm_num)]
-    apply ContinuousOn.div (by fun_prop) (by fun_prop)
-    intro y hy
-    obtain ⟨hy0, _⟩ := hy
-    exact pow_ne_zero _ (by positivity)
+    have hden : ∀ y ∈ Set.uIcc (0 : ℝ) 1, (1 + y) ^ (n + 1) ≠ 0 := by
+      intro y hy
+      rw [Set.uIcc_of_le (by norm_num)] at hy
+      exact pow_ne_zero _ (by linarith [hy.1])
+    exact (ContinuousOn.div (f := fun y : ℝ => y ^ n * (1 - y) ^ n) (by fun_prop) (by fun_prop)
+      hden).intervalIntegrable
   calc (∫ y in (0 : ℝ)..1, (y ^ n * (1 - y) ^ n) / (1 + y) ^ (n + 1))
       ≤ ∫ _ in (0 : ℝ)..1, (1 / 5 : ℝ) ^ n :=
         intervalIntegral.integral_mono_on (by norm_num) hint intervalIntegrable_const hbound

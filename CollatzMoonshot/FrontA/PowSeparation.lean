@@ -309,7 +309,7 @@ theorem sep_of_measure (k m C : ℕ) (hmeas : 3 ^ k ≤ (2 ^ m - 3 ^ k) * k ^ C)
   calc 3 ^ (3 * k) = (3 ^ k) ^ 3 := by rw [← pow_mul, Nat.mul_comm]
     _ ≤ (D * k ^ C) ^ 3 := Nat.pow_le_pow_left hmeas 3
     _ = D ^ 3 * k ^ (3 * C) := by rw [mul_pow, ← pow_mul, Nat.mul_comm C 3]
-    _ ≤ D ^ 3 * 2 ^ k := by gcongr
+    _ ≤ D ^ 3 * 2 ^ k := Nat.mul_le_mul_left _ hgrow
 
 /-- **Elementary growth: every fixed polynomial is eventually dominated by `2^k` (pure ℕ).**
 For each exponent `C` there is a threshold `K` with `k ^ C ≤ 2 ^ k` for all `k ≥ K`.  This is the
@@ -378,7 +378,6 @@ theorem sep_two_three_small (k m : ℕ) (hk : 6 ≤ k) (hklt : k < 130)
         _ ≤ 2 * 3 ^ 129 := by
               have hk129 : k ≤ 129 := by omega
               gcongr
-              norm_num
         _ < 2 ^ 208 := by norm_num
     exact (Nat.pow_lt_pow_iff_right (a := 2) (by norm_num)).mp hlt
   rcases sep_two_three_finite_check k (Finset.mem_range.mpr hklt) m (Finset.mem_range.mpr hmlt)
@@ -555,7 +554,7 @@ theorem grow_two_three (k : ℕ) (hk : 15 ≤ k) : 3 ^ (k + 2) ≤ 2 ^ (2 * k - 
       calc 3 ^ (n + 1 + 2) = 3 ^ (n + 2) * 3 := by
               rw [show n + 1 + 2 = (n + 2) + 1 by ring, pow_succ]
         _ ≤ 2 ^ (2 * n - 3) * 3 := by gcongr
-        _ ≤ 2 ^ (2 * n - 3) * 2 ^ 2 := by gcongr <;> norm_num
+        _ ≤ 2 ^ (2 * n - 3) * 2 ^ 2 := by gcongr; norm_num
         _ = 2 ^ (2 * (n + 1) - 3) := by rw [e2, pow_add]
 
 /-- Finite check (`native_decide`): for `6 ≤ k ≤ 14`, no near-critical configuration survives the
@@ -793,7 +792,6 @@ theorem sep_two_three_small_450 (k m : ℕ) (hk : 6 ≤ k) (hklt : k < 450)
         _ ≤ 2 * 3 ^ 449 := by
               have hk449 : k ≤ 449 := by omega
               gcongr
-              norm_num
         _ < 2 ^ 713 := by native_decide
     exact (Nat.pow_lt_pow_iff_right (a := 2) (by norm_num)).mp hlt
   rcases sep_two_three_finite_check_450 k (Finset.mem_range.mpr hklt) m (Finset.mem_range.mpr hmlt)

@@ -23,7 +23,7 @@ single accelerated step are re-established here. -/
 
 /-- One accelerated step halves an even number. -/
 private theorem two_tstep_even {u : ℕ} (hu : u % 2 = 0) : 2 * tstep u = u := by
-  simp only [tstep, hu, if_true]
+  simp only [tstep, hu, ite_true]
   omega
 
 /-- One accelerated step from an even number, in offset form. -/

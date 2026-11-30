@@ -35,7 +35,7 @@ theorem amusical_iterate_add_forwardPeriod_mul (t : ℕ) (n q : ℤ) :
         have hnimage : amusical n = 3 * (n / 2) := by
           conv_lhs => rw [hnform]
           rw [amusical_two_mul]
-        rw [if_pos hn]
+        rw [ite_eq_left hn]
         calc
           amusical^[t] (amusical
               (n + 2 * amusicalForwardPeriod t (amusical n) * q)) =
@@ -48,11 +48,11 @@ theorem amusical_iterate_add_forwardPeriod_mul (t : ℕ) (n q : ℤ) :
             rw [amusical_two_mul, hnimage]
             ring
           _ = amusical^[t] (amusical n) + 3 ^ t * (3 * q) := by
-            convert ih (amusical n) (3 * q) using 1 <;> ring
+            convert ih (amusical n) (3 * q) using 1; ring
           _ = amusical^[t] (amusical n) + 3 * 3 ^ t * q := by ring
       · have hnodd : n % 2 = 1 := by omega
         have hmod : n % 4 = 1 ∨ n % 4 = 3 := by omega
-        rw [if_neg hn]
+        rw [ite_eq_right hn]
         rcases hmod with hn1 | hn3
         · have hnform : n = 4 * (n / 4) + 1 := by
             have hdiv := Int.mul_ediv_add_emod n 4
@@ -72,7 +72,7 @@ theorem amusical_iterate_add_forwardPeriod_mul (t : ℕ) (n q : ℤ) :
               rw [amusical_four_mul_add_one, hnimage]
               ring
             _ = amusical^[t] (amusical n) + 3 ^ t * (3 * q) := by
-              convert ih (amusical n) (3 * q) using 1 <;> ring
+              convert ih (amusical n) (3 * q) using 1; ring
             _ = amusical^[t] (amusical n) + 3 * 3 ^ t * q := by ring
         · have hnform : n = 4 * (n / 4) + 3 := by
             have hdiv := Int.mul_ediv_add_emod n 4
@@ -92,7 +92,7 @@ theorem amusical_iterate_add_forwardPeriod_mul (t : ℕ) (n q : ℤ) :
               rw [amusical_four_mul_add_three, hnimage]
               ring
             _ = amusical^[t] (amusical n) + 3 ^ t * (3 * q) := by
-              convert ih (amusical n) (3 * q) using 1 <;> ring
+              convert ih (amusical n) (3 * q) using 1; ring
             _ = amusical^[t] (amusical n) + 3 * 3 ^ t * q := by ring
 
 /-- The exact forward-cylinder period is divisible by `2^t`. -/

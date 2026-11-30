@@ -155,10 +155,10 @@ section UStar
 variable {P : ℤ[X]} {x : ℝ}
 
 /-- **(proved).**  `ε_0 = e0`. -/
-theorem ustarSeq_zero (e0 x : ℝ) : ustarSeq e0 x 0 = e0 := if_pos rfl
+theorem ustarSeq_zero (e0 x : ℝ) : ustarSeq e0 x 0 = e0 := ite_eq_left rfl
 
 /-- **(proved).**  `ε_i = 1 − x` for `i ≠ 0`. -/
-theorem ustarSeq_of_ne (e0 x : ℝ) {i : ℕ} (hi : i ≠ 0) : ustarSeq e0 x i = 1 - x := if_neg hi
+theorem ustarSeq_of_ne (e0 x : ℝ) {i : ℕ} (hi : i ≠ 0) : ustarSeq e0 x i = 1 - x := ite_eq_right hi
 
 /-- **(proved; U\*, the integer in `(q̃_0/2, q̃_0)`).**  For real `q` with `|q| > 1` and
 `|q| ≠ 2`, some `e0 ∈ (0, 1/2)` makes `q(1 − e0)` an integer.  Paper proof: by symmetry
@@ -666,7 +666,7 @@ theorem oInf {E : ℤ[X]} (hE : E.Monic) (hE0 : E.coeff 0 = 0)
     refine ⟨E.natDegree - 1, ?_⟩
     by_contra h
     have : E = 1 := hE.natDegree_eq_zero.1 (by omega)
-    rw [this, coeff_one_zero] at hE0
+    rw [this, Polynomial.coeff_one_zero] at hE0
     exact one_ne_zero hE0
   have hlead : E.coeff (n + 1) = 1 := by rw [← hn]; exact hE.coeff_natDegree
   -- `m_k = Σ_{k<j≤d} e_j2^{d−j} = 2^{d−k−1}c_k`
@@ -754,12 +754,12 @@ theorem oInf {E : ℤ[X]} (hE : E.Monic) (hE0 : E.coeff 0 = 0)
   ext j
   rw [coeff_X_pow, hn]
   rcases Nat.lt_trichotomy j (n + 1) with h | h | h
-  · rw [if_neg (by omega)]
+  · rw [ite_eq_right (by omega)]
     rcases Nat.eq_zero_or_pos j with h0 | h0
     · subst h0; exact hE0
     · exact hek j h0 (by omega)
-  · rw [if_pos h, h, hlead]
-  · rw [if_neg (by omega)]
+  · rw [ite_eq_left h, h, hlead]
+  · rw [ite_eq_right (by omega)]
     exact coeff_eq_zero_of_natDegree_lt (by omega)
 
 end OInf

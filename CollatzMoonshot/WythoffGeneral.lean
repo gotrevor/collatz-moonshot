@@ -38,13 +38,13 @@ variable {α : ℝ}
 /-- **(ratified).**  Even branch. -/
 theorem wy_two_mul (α : ℝ) (k : ℤ) : wy α (2 * k) = ⌊(k : ℝ) * α⌋ := by
   unfold wy
-  rw [if_pos (by omega), show 2 * k / 2 = k by omega]
+  rw [ite_eq_left (by omega), show 2 * k / 2 = k by omega]
 
 /-- **(ratified).**  Odd branch. -/
 theorem wy_two_mul_sub_one (α : ℝ) (k : ℤ) :
     wy α (2 * k - 1) = ⌈(k : ℝ) * (α / (α - 1))⌉ - 1 := by
   unfold wy
-  rw [if_neg (by omega), show (2 * k - 1 + 1) / 2 = k by omega]
+  rw [ite_eq_right (by omega), show (2 * k - 1 + 1) / 2 = k by omega]
 
 /-- **(ratified).**  `α` and `β = α/(α − 1)` are Hölder conjugate for `α > 1`
 (`Real.HolderConjugate.conjExponent`). -/

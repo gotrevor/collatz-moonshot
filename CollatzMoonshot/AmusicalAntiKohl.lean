@@ -88,12 +88,12 @@ theorem amusical_antiKohl_class :
     have h2 : padicValRat 3 (2 : ℚ) = 0 := by
       change padicValRat 3 ((2 : ℕ) : ℚ) = 0
       rw [padicValRat.of_nat]
-      rw [padicValNat.eq_zero_of_not_dvd (p := 3) (n := 2) (by norm_num)]
+      rw [multiplicity_eq_zero_of_not_dvd (a := 3) (b := 2) (by norm_num)]
       norm_num
     have h4 : padicValRat 3 (4 : ℚ) = 0 := by
       change padicValRat 3 ((4 : ℕ) : ℚ) = 0
       rw [padicValRat.of_nat]
-      rw [padicValNat.eq_zero_of_not_dvd (p := 3) (n := 4) (by norm_num)]
+      rw [multiplicity_eq_zero_of_not_dvd (a := 3) (b := 4) (by norm_num)]
       norm_num
     have hr : r = 0 ∨ r = 1 ∨ r = 2 ∨ r = 3 := by omega
     rcases hr with rfl | rfl | rfl | rfl
@@ -705,17 +705,20 @@ theorem kappaInv_kappa (x : ℤ) : kappaInv (kappa x) = x := by
 theorem kappa_kappaInv (y : ℤ) : kappa (kappaInv y) = y := by
   have h : y % 4 = 0 ∨ y % 4 = 2 ∨ y % 4 = 3 ∨ y % 12 = 5 ∨ y % 12 = 1 ∨ y % 12 = 9 := by omega
   rcases h with h | h | h | h | h | h
-  · rw [kappaInv, if_pos h]; unfold kappa; split_ifs <;> omega
-  · rw [kappaInv, if_neg (by omega), if_pos h]; unfold kappa; split_ifs <;> omega
-  · rw [kappaInv, if_neg (by omega), if_neg (by omega), if_pos h]; unfold kappa
+  · rw [kappaInv, ite_eq_left h]; unfold kappa; split_ifs <;> omega
+  · rw [kappaInv, ite_eq_right (by omega), ite_eq_left h]; unfold kappa; split_ifs <;> omega
+  · rw [kappaInv, ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_left h]; unfold kappa
     split_ifs <;> omega
-  · rw [kappaInv, if_neg (by omega), if_neg (by omega), if_neg (by omega), if_pos h]
+  · rw [kappaInv, ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega),
+      ite_eq_left h]
     unfold kappa; split_ifs <;> omega
-  · rw [kappaInv, if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega),
-      if_pos h]
+  · rw [kappaInv, ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega),
+      ite_eq_right (by omega),
+      ite_eq_left h]
     unfold kappa; split_ifs <;> omega
-  · rw [kappaInv, if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega),
-      if_neg (by omega)]
+  · rw [kappaInv, ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega),
+      ite_eq_right (by omega),
+      ite_eq_right (by omega)]
     unfold kappa; split_ifs <;> omega
 
 /-- `κ` as a permutation of `ℤ`. -/
@@ -750,7 +753,7 @@ theorem kappa_antiKohl_class :
     have h3 : padicValRat 2 (3 : ℚ) = 0 := by
       change padicValRat 2 ((3 : ℕ) : ℚ) = 0
       rw [padicValRat.of_nat]
-      rw [padicValNat.eq_zero_of_not_dvd (p := 2) (n := 3) (by norm_num)]
+      rw [multiplicity_eq_zero_of_not_dvd (a := 2) (b := 3) (by norm_num)]
       norm_num
     have hr : r = 0 ∨ r = 1 ∨ r = 2 ∨ r = 3 ∨ r = 4 ∨ r = 5 := by omega
     rcases hr with rfl | rfl | rfl | rfl | rfl | rfl
@@ -896,7 +899,7 @@ theorem kCover_step {F Z O : ℤ → Prop} {v : ℤ} (h : kCover F Z O v) :
   have hv3 : v % 3 = 0 ∨ v % 3 = 1 ∨ v % 3 = 2 := by omega
   rcases h with hF | ⟨hv, hZ⟩ | ⟨hv, hO⟩
   · rcases hv3 with hv3 | hv3 | hv3
-    · have hT : kappaT v = 2 * (v / 3) + 1 := by unfold kappaT; split_ifs <;> omega
+    · have hT : kappaT v = 2 * (v / 3) + 1 := by unfold kappaT; split_ifs; omega
       rw [hT]
       exact Or.inl (Or.inl ⟨by omega, key (by omega) hF⟩)
     · have hT : kappaT v = 6 * (v / 3) := by unfold kappaT; split_ifs <;> omega

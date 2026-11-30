@@ -151,7 +151,7 @@ theorem card_nearCycleStart_block_le {D : ℕ} (hfin : {p : ℕ | NearCycleStart
     (Y : ℕ) : ((Finset.Ioo Y (2 * Y)).filter (NearCycleStart D)).card ≤
       Nat.card {p : ℕ // NearCycleStart D p} := by
   have h := Nat.card_mono (s := (((Finset.Ioo Y (2 * Y)).filter (NearCycleStart D) : Finset ℕ) :
-    Set ℕ)) hfin (fun p hp => by simp only [Finset.coe_filter, Set.mem_setOf_eq] at hp; exact hp.2)
+    Set ℕ)) hfin (fun p hp => by simp only [Finset.coe_filter, Set.mem_ofPred_eq] at hp; exact hp.2)
   refine le_of_eq_of_le ?_ h
   rw [Nat.card_coe_set_eq, Set.ncard_coe_finset]
 

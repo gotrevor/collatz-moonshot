@@ -152,12 +152,12 @@ theorem rhinLiteKernelAbs_le_boundProduct (i : Fin 7) {x : ℝ}
   simp only [rhinLiteKernelAbs, rhinLiteBoundProduct, Rat.cast_mul, Rat.cast_pow]
   gcongr <;>
     first
-    | exact abs_rhinLiteFactor1_le i hx
-    | exact abs_rhinLiteFactor2_le i hx
-    | exact abs_rhinLiteFactor3_le i hx
-    | exact abs_rhinLiteFactor4_le i hx
-    | exact abs_rhinLiteFactor5_le i hx
-    | exact abs_rhinLiteFactor6_le i hx
+    | with_reducible exact abs_rhinLiteFactor1_le i hx
+    | with_reducible exact abs_rhinLiteFactor2_le i hx
+    | with_reducible exact abs_rhinLiteFactor3_le i hx
+    | with_reducible exact abs_rhinLiteFactor4_le i hx
+    | with_reducible exact abs_rhinLiteFactor5_le i hx
+    | with_reducible exact abs_rhinLiteFactor6_le i hx
 
 theorem rhinLite_positiveRootLeft (i : Fin 7) :
     (0 : ℚ) < rhinLiteRootLeft i.succ := by

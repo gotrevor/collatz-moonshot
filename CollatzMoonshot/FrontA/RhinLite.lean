@@ -254,7 +254,7 @@ noncomputable def rhinLiteLinear (c l : ℕ) : ℚ[X] := C (c : ℚ) + C (l : �
 
 theorem rhinLiteLinear_coeff_nonneg (c l : ℕ) : CoeffNonneg (rhinLiteLinear c l) := by
   intro k
-  simp [rhinLiteLinear, coeff_X]
+  simp [rhinLiteLinear, coeff_X, Finsupp.single_apply]
   positivity
 
 /-- Exact binomial coefficient of `(c + lX)^n`. -/

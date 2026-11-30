@@ -47,10 +47,10 @@ theorem integral_monomial_div_pow {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) (j N 
   rw [hcongr]
   by_cases hjN : j = N
   · subst hjN
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     simp only [show ((j : ℤ) - ((j + 1 : ℕ) : ℤ)) = (-1 : ℤ) by push_cast; ring, zpow_neg_one]
     exact integral_inv h0
-  · rw [if_neg hjN, integral_zpow (Or.inr ⟨by
+  · rw [ite_eq_right hjN, integral_zpow (Or.inr ⟨by
         intro hcon
         apply hjN
         have : (j : ℤ) = N := by push_cast at hcon ⊢; linarith [hcon]
@@ -100,8 +100,8 @@ theorem integral_poly_div_pow_split {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) (p 
   rw [integral_poly_div_pow ha hab,
     ← Finset.add_sum_erase _ _ (mem_range.mpr (by omega : N < p.natDegree + 1))]
   congr 1
-  · rw [if_pos rfl]
-  · exact Finset.sum_congr rfl (fun j hj => by rw [if_neg (Finset.ne_of_mem_erase hj)])
+  · rw [ite_eq_left rfl]
+  · exact Finset.sum_congr rfl (fun j hj => by rw [ite_eq_right (Finset.ne_of_mem_erase hj)])
 
 /-! ## Denominator-clearing arithmetic for the rational tail -/
 

@@ -96,7 +96,7 @@ theorem fiveHeightStep_growing {d x y j : ℕ} {i : Fin 5} (hd : 2 ≤ d)
         rw [hblock]
         exact Nat.mul_le_mul_right x h16
       clear hblock
-      simp only [if_neg h2, if_neg h3]
+      simp only [ite_eq_right h2, ite_eq_right h3]
       fin_cases i <;> simp_all <;> omega
 
 /-- Floor-safe five-state transition for the actual shrinking `j = 1` block,
@@ -354,7 +354,7 @@ theorem twoThirdsNatImage_eq (i : Fin 5) (r t : ℕ) :
   unfold twoThirdsNatImage twoThirdsNatEdge twoThirdsImage
   rw [Fin.sum_univ_seven]
   by_cases hs : fiveHasShrink i r = true <;>
-    simp only [hs, if_true, Bool.false_eq_true, if_false] <;>
+    simp only [hs, ite_true, Bool.false_eq_true, ite_false] <;>
     push_cast <;>
     rw [← h0, ← h1, ← h2, ← h3, ← h4, ← h5, ← h6] <;>
     ring
@@ -472,7 +472,7 @@ theorem exists_twoThirdsExpansion {d x : ℕ} (i : Fin 5) (hd : 2 ≤ d)
               else 0) := by
         unfold twoThirdsImage
         rw [Finset.sum_congr rfl fun k _ => by rw [hpotEq k]]
-        simp only [hs, if_true, hz81]
+        simp only [hs, ite_true, hz81]
       exact himg ▸ hcert
   · refine ⟨ys, 0, hys, hgrow, fun hcontra => absurd hcontra hs, ?_⟩
     have himg : twoThirdsImage i x (x / 81 % 3) =
@@ -487,7 +487,7 @@ theorem exists_twoThirdsExpansion {d x : ℕ} (i : Fin 5) (hd : 2 ≤ d)
       unfold twoThirdsImage
       rw [Finset.sum_congr rfl fun k _ => by rw [hpotEq k]]
       rw [Bool.not_eq_true] at hs
-      simp only [hs, Bool.false_eq_true, if_false]
+      simp only [hs, Bool.false_eq_true, ite_false]
     exact himg ▸ hcert
 
 end CollatzMoonshot.FrontA

@@ -19,6 +19,9 @@ namespace CollatzMoonshot.FrontA.FirstCrossing
 
 open CollatzMoonshot CollatzMoonshot.FrontB
 
+-- v4.36.0 port: this non-module file sees `Real` bodies (cookbook D); proof unchanged.
+set_option maxRecDepth 100000 in
+set_option linter.constructorNameAsVariable false in
 theorem survivor_ones_pow_ge {n m : ℕ} (hn : n % 2 = 1) (h : At n m)
     (hsurv : n ≤ tstep^[m] n) :
     3 * rhinLiteSepC * (n : ℝ) ≤ ((ones (traceWord n m) : ℕ) : ℝ) ^ 437 := by

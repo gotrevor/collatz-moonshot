@@ -112,7 +112,7 @@ theorem yCubic_lt {a b : ℝ} (h : a < b) :
 theorem yRoot_spec :
     1 / 2 < yRoot ∧ yRoot < 3 / 5 ∧ yRoot ^ 3 + yRoot ^ 2 + 3 * yRoot - 2 = 0 := by
   unfold yRoot
-  rw [dif_pos exists_yRoot]
+  rw [dite_eq_left exists_yRoot]
   exact exists_yRoot.choose_spec
 
 /-- **(drafted, 99%).**  `x³ + x² + 3x − 2` has exactly one real root.  Paper proof: it is
@@ -826,7 +826,7 @@ theorem wy_two_mul_odd_iff (k : ℤ) :
 theorem yF1_phase {k : ℤ} (h : 1 / 2 ≤ Int.fract ((k : ℝ) * yc0)) :
     yF1 (2 * k) = 2 * Int.fract ((k : ℝ) * yc0) - 1 := by
   unfold yF1
-  rw [wy_two_mul_phase, if_pos h, show 2 * k / 2 = k by omega]
+  rw [wy_two_mul_phase, ite_eq_left h, show 2 * k / 2 = k by omega]
   have := Int.floor_add_fract ((k : ℝ) * yc0)
   unfold yc0 at *
   push_cast
@@ -837,7 +837,7 @@ theorem yF1_phase {k : ℤ} (h : 1 / 2 ≤ Int.fract ((k : ℝ) * yc0)) :
 theorem wy_wy_two_mul_phase {k : ℤ} (h : 1 / 2 ≤ Int.fract ((k : ℝ) * yc0)) :
     wy alphaY (wy alphaY (2 * k)) = 2 * ⌊(k : ℝ) * yc1⌋ +
       ⌈2 * (Int.fract ((k : ℝ) * yc1) - yRoot * Int.fract ((k : ℝ) * yc0) + yRoot)⌉ - 1 := by
-  rw [wy_two_mul_phase, if_pos h,
+  rw [wy_two_mul_phase, ite_eq_left h,
     show 2 * ⌊(k : ℝ) * yc0⌋ + 1 = 2 * (⌊(k : ℝ) * yc0⌋ + 1) - 1 by ring,
     wy_two_mul_sub_one, alphaY_div_sub_one, betaY]
   have h0 := Int.floor_add_fract ((k : ℝ) * yc0)
@@ -894,7 +894,7 @@ theorem yFodd_phase {k : ℤ} (h : 1 / 2 ≤ Int.fract ((k : ℝ) * yc0))
   unfold yFodd
   rw [wy_wy_two_mul_phase h]
   unfold yW2 at hc ⊢
-  rw [hc, wy_two_mul_phase, if_pos h]
+  rw [hc, wy_two_mul_phase, ite_eq_left h]
   have h0' := Int.floor_add_fract ((k : ℝ) * yc0)
   have h1' := Int.floor_add_fract ((k : ℝ) * yc1)
   have hcc : yc1 = yRoot * yc0 := by unfold yc0 yc1; ring

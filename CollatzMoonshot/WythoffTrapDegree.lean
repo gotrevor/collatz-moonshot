@@ -55,6 +55,8 @@ can unfold, and `sub_mul_sum_quotCoeff` certifies that they are the quotient's c
 Truth checks: `tmp/drafter-trapd/check.py` (gitignored; certified interval floors).
 -/
 
+noncomputable section
+
 namespace CollatzMoonshot.WythoffTrapDegree
 
 open CollatzMoonshot.WythoffGeneral
@@ -804,7 +806,7 @@ def cubicP : ℕ → ℤ
 /-- **(proved).**  The root exists. -/
 theorem cRoot_spec : 14 / 5 < cRoot ∧ cRoot < 29 / 10 ∧ cRoot ^ 3 = 3 * cRoot ^ 2 - 1 := by
   unfold cRoot
-  rw [dif_pos exists_cRoot]
+  rw [dite_eq_left exists_cRoot]
   exact exists_cRoot.choose_spec
 
 /-- **(proved).**  Uniqueness above `2`: `t³ − 3t² + 1` is strictly increasing on `(2, ∞)`

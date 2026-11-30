@@ -54,13 +54,16 @@ theorem amusicalRat_intCast (n : ℤ) : amusicalRat n = amusical n := by
     · exact .inr (.inl ⟨n / 4, by omega⟩)
     · exact .inr (.inr ⟨n / 4, by omega⟩)
   rcases hcases with ⟨m, rfl⟩ | ⟨m, rfl⟩ | ⟨m, rfl⟩
-  · rw [if_neg (by omega), if_pos (by omega), if_pos (by omega), show 2 * m / 2 = m by omega]
+  · rw [ite_eq_right (by omega), ite_eq_left (by omega), ite_eq_left (by omega),
+      show 2 * m / 2 = m by omega]
     push_cast; ring
-  · rw [if_neg (by omega), if_neg (by omega), if_pos (by omega), if_neg (by omega),
-      if_pos (by omega), show (4 * m + 1) / 4 = m by omega]
+  · rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_left (by omega),
+      ite_eq_right (by omega),
+      ite_eq_left (by omega), show (4 * m + 1) / 4 = m by omega]
     push_cast; ring
-  · rw [if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega),
-      if_neg (by omega), show (4 * m + 3) / 4 = m by omega]
+  · rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega),
+      ite_eq_right (by omega),
+      ite_eq_right (by omega), show (4 * m + 3) / 4 = m by omega]
     push_cast; ring
 
 /-- **Proved (Proposition L, rational form).**  A nonzero subgroup of `ℤ_(2)` closed under the
@@ -69,8 +72,8 @@ extension of `U` contains `1`, hence `ℤ`.  Paper proof: pick `x ≠ 0`; while 
 theorem amusicalRat_subgroup_one_mem (Λ : AddSubgroup ℚ) (hden : ∀ x ∈ Λ, x.den % 2 = 1)
     (hinv : ∀ x ∈ Λ, amusicalRat x ∈ Λ) (hne : Λ ≠ ⊥) : (1 : ℚ) ∈ Λ := by
   refine Adelic.one_mem amusicalRat (fun x hd he => ?_) (fun x hd ho => ?_) Λ hden hinv hne
-  · unfold amusicalRat; rw [if_neg (by omega), if_pos he]
-  · unfold amusicalRat; rw [if_neg (by omega), if_neg (by omega)]
+  · unfold amusicalRat; rw [ite_eq_right (by omega), ite_eq_left he]
+  · unfold amusicalRat; rw [ite_eq_right (by omega), ite_eq_right (by omega)]
     split_ifs
     · left; ring
     · right; ring

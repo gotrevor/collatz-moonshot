@@ -164,11 +164,12 @@ theorem minBoundOkB_iff (X p e : ℕ) : minBoundOkB X p e = true ↔ natMinBound
   simp only [Nat.pow_eq, Nat.sub_eq, Nat.mul_eq, Nat.add_eq]
   by_cases h : 3 ^ p ≤ 2 ^ e
   · have : Nat.ble (3 ^ p) (2 ^ e) = true := Nat.ble_eq.mpr h
-    simp only [this, cond_true, if_pos h, max_eq_left h, Nat.ble_eq]
+    simp only [this, Bool.cond_true, ite_eq_left h, max_eq_left h, Nat.ble_eq]
     rfl
   · have : Nat.ble (3 ^ p) (2 ^ e) = false := by
       rw [← Bool.not_eq_true, Nat.ble_eq]; exact h
-    simp only [this, cond_false, if_neg h, max_eq_right (by omega : 2 ^ e ≤ 3 ^ p), Nat.ble_eq]
+    simp only [this, Bool.cond_false, ite_eq_right h, max_eq_right (by omega : 2 ^ e ≤ 3 ^ p),
+      Nat.ble_eq]
     rfl
 
 theorem minBoundCheck_succ (X n : ℕ) :

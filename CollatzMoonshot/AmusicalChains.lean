@@ -49,9 +49,9 @@ theorem fwdWalk_ge (L a b : ℕ) (ha : 0 < a) (hab : a < b) :
   | succ L ih =>
       have hb : 0 < b := lt_trans ha hab
       have h2 : 2 * a < 3 * b := by omega
-      rw [fwdWalk, if_pos h2]
+      rw [fwdWalk, ite_eq_left h2]
       by_cases h4 : 4 * a < 3 * b
-      · rw [if_pos h4]
+      · rw [ite_eq_left h4]
         have hpos2 : 0 < 2 * a := by positivity
         have hpos4 : 0 < 4 * a := by positivity
         have hleft := ih (2 * a) (3 * b) hpos2 h2
@@ -70,7 +70,7 @@ theorem fwdWalk_ge (L a b : ℕ) (ha : 0 < a) (hab : a < b) :
                   gcongr
                   · simpa [Nat.cast_mul] using ih (2 * a) (3 * b) hpos2 h2
                   · simpa [Nat.cast_mul] using ih (4 * a) (3 * b) hpos4 h4
-      · rw [if_neg h4]
+      · rw [ite_eq_right h4]
         have hleft := ih (2 * a) (3 * b) (by positivity) h2
         norm_num [Nat.cast_mul] at hleft
         have hbq : (0 : ℚ) < b := by exact_mod_cast hb
@@ -93,9 +93,9 @@ theorem bwdWalk_ge (L a b : ℕ) (ha : 0 < a) (hab : a < b) :
   | succ L ih =>
       have hb : 0 < b := lt_trans ha hab
       have h4 : 3 * a < 4 * b := by omega
-      rw [bwdWalk, if_pos h4]
+      rw [bwdWalk, ite_eq_left h4]
       by_cases h2 : 3 * a < 2 * b
-      · rw [if_pos h2]
+      · rw [ite_eq_left h2]
         have hleft := ih (3 * a) (2 * b) (by positivity) h2
         have hright := ih (3 * a) (4 * b) (by positivity) h4
         norm_num [Nat.cast_mul] at hleft hright
@@ -112,7 +112,7 @@ theorem bwdWalk_ge (L a b : ℕ) (ha : 0 < a) (hab : a < b) :
                   gcongr
                   · simpa [Nat.cast_mul] using ih (3 * a) (2 * b) (by positivity) h2
                   · simpa [Nat.cast_mul] using ih (3 * a) (4 * b) (by positivity) h4
-      · rw [if_neg h2]
+      · rw [ite_eq_right h2]
         have hright := ih (3 * a) (4 * b) (by positivity) h4
         norm_num [Nat.cast_mul] at hright
         have hbq : (0 : ℚ) < b := by exact_mod_cast hb
@@ -339,7 +339,7 @@ theorem fwdWalkSum_eq_fwdWalk (L a b : ℕ) : fwdWalkSum L a b = fwdWalk L a b :
   | zero =>
       unfold fwdWalkSum
       simp only [Fintype.sum_unique]
-      rw [if_pos (by intro t ht1 ht0; omega)]
+      rw [ite_eq_left (by intro t ht1 ht0; omega)]
       simp [fwdWalk]
   | succ L ih => rw [fwdWalkSum_succ, fwdWalk, ih, ih]
 
@@ -348,7 +348,7 @@ theorem bwdWalkSum_eq_bwdWalk (L a b : ℕ) : bwdWalkSum L a b = bwdWalk L a b :
   | zero =>
       unfold bwdWalkSum
       simp only [Fintype.sum_unique]
-      rw [if_pos (by intro t ht1 ht0; omega)]
+      rw [ite_eq_left (by intro t ht1 ht0; omega)]
       simp [bwdWalkWeight, latticeMarked, latticeUnmarked, bwdWalk]
   | succ L ih => rw [bwdWalkSum_succ, bwdWalk, ih, ih]
 

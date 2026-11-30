@@ -179,20 +179,20 @@ theorem macroStep_of_chain {B : Set Q} {Step : Q × V → Q × V → Prop} {c m 
       refine ⟨fun i => if i ≤ n then x i else e, n + 1, by simp [h0], by simp, fun i hi => ?_,
         fun i h1 h2 => ?_⟩
       · by_cases hin : i + 1 ≤ n
-        · simp only [show i ≤ n by omega, hin, if_true]; exact hs i (by omega)
-        · simp only [show i ≤ n by omega, hin, if_true, if_false]
+        · simp only [show i ≤ n by omega, hin, ite_true]; exact hs i (by omega)
+        · simp only [show i ≤ n by omega, hin, ite_true, ite_false]
           rw [show i = n by omega, hn]; exact hst.1
       · by_cases hin : i ≤ n
-        · simp only [hin, if_true]; exact hoff i h1 hin
-        · simp only [hin, if_false]; exact hst.2
+        · simp only [hin, ite_true]; exact hoff i h1 hin
+        · simp only [hin, ite_false]; exact hst.2
   obtain ⟨x, n, h0, hn, hs, hoff⟩ := key m hcm
   refine ⟨hc, hd, fun i => if i ≤ n then x i else d, n + 1, by omega, by simp [h0], by simp,
     fun i hi => ?_, fun i h1 h2 => ?_⟩
   · by_cases hin : i + 1 ≤ n
-    · simp only [show i ≤ n by omega, hin, if_true]; exact hs i (by omega)
-    · simp only [show i ≤ n by omega, hin, if_true, if_false]
+    · simp only [show i ≤ n by omega, hin, ite_true]; exact hs i (by omega)
+    · simp only [show i ≤ n by omega, hin, ite_true, ite_false]
       rw [show i = n by omega, hn]; exact hmd
-  · simp only [show i ≤ n by omega, if_true]; exact hoff i h1 (by omega)
+  · simp only [show i ≤ n by omega, ite_true]; exact hoff i h1 (by omega)
 
 /-- Along a closed walk every potential telescopes to `0`. -/
 theorem walk_sum_zero {X : Type*} (f : X → ℤ) (src dst : ℕ → X) {m : ℕ} (hm : 0 < m)
@@ -855,7 +855,7 @@ theorem genc_inj [Fintype ι] (hp : PrimeData p N) {J J' : ℕ} {v v' : ι → �
       Nat.factorization_pow, Finsupp.smul_apply, smul_eq_mul]
     rw [Nat.factorization_eq_zero_of_not_dvd (hJp i), zero_add,
       Finset.sum_eq_single i (fun k _ hk => by
-        rw [(hp.prime k).factorization, Finsupp.single_apply, if_neg (fun e => hk (hp.inj e)),
+        rw [(hp.prime k).factorization, Finsupp.single_apply, ite_eq_right (fun e => hk (hp.inj e)),
           mul_zero]) (by simp), (hp.prime i).factorization_self, mul_one]
   have hv : v = v' := funext fun i => by rw [← hf J v hJ hJp i, h0, hf J' v' hJ' hJp' i]
   subst hv
@@ -1236,31 +1236,31 @@ theorem grule_lap (hB : B.Det) (hp : PrimeData p N) {r : Quad (GState Q N) (Fin 
   cases hr <;> simp [grank, gD, gI, gdn, gup, Op.delta] at hs hd ⊢
   all_goals try omega
   case mulIn q i q' h =>
-    rw [if_pos, if_neg]
+    rw [ite_eq_left, ite_eq_right]
     · omega
     · rintro ⟨i', q'', h'⟩; exact absurd (det_nontest hB h h' (by simp)).1 (by simp)
     · exact ⟨i, q', h⟩
   case mulB₂ q i q' j h hj =>
-    rw [if_neg]
+    rw [ite_eq_right]
     rintro ⟨i', q'', h'⟩; exact absurd (det_nontest hB h h' (by simp)).1 (by simp)
   case dvLast q i q' j h hj =>
-    rw [if_pos]
+    rw [ite_eq_left]
     · have := hp.le i; omega
     · exact ⟨i, q', h⟩
   case dvB₂ q i q' h =>
-    rw [if_neg]
+    rw [ite_eq_right]
     · omega
     · rintro ⟨i', q'', h'⟩; exact absurd (det_nontest hB h h' (by simp)).1 (by simp)
   case wP q i b q' j h hj =>
     have hc : ¬ ∃ i' b' q'', (⟨q, .test i' b', q''⟩ : Quad Q ι) ∈ B ∧ j.val = p i' := by
       rintro ⟨i', b', q'', h', hj'⟩; obtain rfl := det_test_counter hB h h'; omega
-    rw [if_neg hc]
+    rw [ite_eq_right hc]
     simp only [Fin.ext_iff, Fin.val_zero]
     refine ⟨by split_ifs <;> omega, by omega⟩
   case wBack q i b q' j j' h hj hj' =>
     have hc : ∃ i' b' q'', (⟨q, .test i' b', q''⟩ : Quad Q ι) ∈ B ∧ j.val = p i' :=
       ⟨i, b, q', h, hj⟩
-    rw [if_pos hc]
+    rw [ite_eq_left hc]
     have := (hp.prime i).two_le
     simp only [Fin.ext_iff, Fin.val_zero]
     refine ⟨by split_ifs <;> omega, by omega⟩
@@ -1630,8 +1630,8 @@ theorem prod_fact [Fintype ι] (hp : PrimeData p N) (v : ι → ℕ) (q : ℕ) :
 
 theorem prod_fact_at [Fintype ι] (hp : PrimeData p N) (v : ι → ℕ) (i : ι) :
     (∏ k, p k ^ v k).factorization (p i) = v i := by
-  rw [prod_fact hp, Finset.sum_eq_single i (fun k _ hk => if_neg fun e => hk (hp.inj e))
-    (by simp), if_pos rfl]
+  rw [prod_fact hp, Finset.sum_eq_single i (fun k _ hk => ite_eq_right fun e => hk (hp.inj e))
+    (by simp), ite_eq_left rfl]
 
 /-- Every positive `x` is an encoding with junk coprime to every `p i`. -/
 theorem exists_enc [Fintype ι] (hp : PrimeData p N) {x : ℕ} (hx : 0 < x) :
@@ -1644,9 +1644,9 @@ theorem exists_enc [Fintype ι] (hp : PrimeData p N) {x : ℕ} (hx : 0 < x) :
     rw [prod_fact hp]
     by_cases hq : ∃ i, p i = q
     · obtain ⟨i, rfl⟩ := hq
-      rw [Finset.sum_eq_single i (fun k _ hk => if_neg fun e => hk (hp.inj e)) (by simp),
-        if_pos rfl]
-    · rw [Finset.sum_eq_zero fun k _ => if_neg fun e => hq ⟨k, e⟩]
+      rw [Finset.sum_eq_single i (fun k _ hk => ite_eq_right fun e => hk (hp.inj e)) (by simp),
+        ite_eq_left rfl]
+    · rw [Finset.sum_eq_zero fun k _ => ite_eq_right fun e => hq ⟨k, e⟩]
       exact Nat.zero_le _
   obtain ⟨J, hJ⟩ := hdvd
   have hJ0 : 0 < J := Nat.pos_of_ne_zero fun h => by rw [h, mul_zero] at hJ; omega
@@ -2049,7 +2049,7 @@ theorem mem_turnRules {nP nM : Q → ℕ} {q : Q} {ρ' : Rule} :
     simpa using hany ρ hρ hq
   · rintro ⟨b₀, b₁, hno, rfl⟩
     refine ⟨(b₀, b₁), by cases b₀ <;> cases b₁ <;> simp, ?_⟩
-    rw [if_neg]
+    rw [ite_eq_right]
     simp only [List.any_eq_true, Bool.and_eq_true, decide_eq_true_eq, not_exists, not_and]
     intro ρ hρ hq
     simp [hno ρ hρ hq]

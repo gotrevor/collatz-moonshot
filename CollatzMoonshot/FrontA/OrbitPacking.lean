@@ -127,7 +127,7 @@ theorem weightSum_le (m : ℕ) : weightSum m ≤ 3 ^ m := by
       have h0 : (2 * t + 1) % 2 = 1 := by omega
       have h1 : tstep (2 * t + 1) = 3 * t + 2 := by
         have hne : ¬ (2 * t + 1) % 2 = 0 := by omega
-        simp only [tstep, if_neg hne]; omega
+        simp only [tstep, ite_eq_right hne]; omega
       have h2 : traceWord (2 * t + 1) (k + 1) = true :: traceWord (3 * t + 2) k := by
         rw [traceWord, h1]; simp [h0]
       rw [h2, traceWord_mod]

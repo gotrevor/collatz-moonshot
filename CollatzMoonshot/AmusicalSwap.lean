@@ -36,48 +36,52 @@ def ampSwap (c : ℕ → Bool) (x : ℕ) : ℕ :=
 /-- **Target.**  Every swap pattern gives a permutation of `ℕ`. -/
 theorem ampSwap_bijective (c : ℕ → Bool) : Function.Bijective (ampSwap c) := by
   have e0 : ∀ m, ampSwap c (2 * m) = 3 * m := fun m => by
-    unfold ampSwap; rw [if_pos (by omega)]; omega
+    unfold ampSwap; rw [ite_eq_left (by omega)]; omega
   have e1 : ∀ n, ampSwap c (4 * n + 1) = 3 * n + (if c n then 2 else 1) := fun n => by
-    unfold ampSwap; rw [if_neg (by omega), if_pos (by omega), show (4 * n + 1) / 4 = n by omega]
+    unfold ampSwap; rw [ite_eq_right (by omega), ite_eq_left (by omega),
+      show (4 * n + 1) / 4 = n by omega]
   have e3 : ∀ n, ampSwap c (4 * n + 3) = 3 * n + (if c n then 1 else 2) := fun n => by
-    unfold ampSwap; rw [if_neg (by omega), if_neg (by omega), show (4 * n + 3) / 4 = n by omega]
+    unfold ampSwap; rw [ite_eq_right (by omega), ite_eq_right (by omega),
+      show (4 * n + 3) / 4 = n by omega]
   let g : ℕ → ℕ := fun m =>
     if m % 3 = 0 then 2 * (m / 3)
     else if m % 3 = 1 then (if c (m / 3) then 4 * (m / 3) + 3 else 4 * (m / 3) + 1)
     else (if c (m / 3) then 4 * (m / 3) + 1 else 4 * (m / 3) + 3)
   have g0 : ∀ m, g (3 * m) = 2 * m := fun m => by
-    simp only [g]; rw [if_pos (by omega)]; omega
+    simp only [g]; rw [ite_eq_left (by omega)]; omega
   have g1 : ∀ n, g (3 * n + 1) = if c n then 4 * n + 3 else 4 * n + 1 := fun n => by
-    simp only [g]; rw [if_neg (by omega), if_pos (by omega), show (3 * n + 1) / 3 = n by omega]
+    simp only [g]; rw [ite_eq_right (by omega), ite_eq_left (by omega),
+      show (3 * n + 1) / 3 = n by omega]
   have g2 : ∀ n, g (3 * n + 2) = if c n then 4 * n + 1 else 4 * n + 3 := fun n => by
-    simp only [g]; rw [if_neg (by omega), if_neg (by omega), show (3 * n + 2) / 3 = n by omega]
+    simp only [g]; rw [ite_eq_right (by omega), ite_eq_right (by omega),
+      show (3 * n + 2) / 3 = n by omega]
   refine Function.bijective_iff_has_inverse.mpr ⟨g, fun x => ?_, fun m => ?_⟩
   · rcases (by omega : x % 2 = 0 ∨ x % 4 = 1 ∨ x % 4 = 3) with h | h | h
     · obtain ⟨m, rfl⟩ : ∃ m, x = 2 * m := ⟨x / 2, by omega⟩
       rw [e0, g0]
     · obtain ⟨n, rfl⟩ : ∃ n, x = 4 * n + 1 := ⟨x / 4, by omega⟩
-      rw [e1]; cases h : c n <;> simp only [Bool.false_eq_true, if_false, if_true]
+      rw [e1]; cases h : c n <;> simp only [Bool.false_eq_true, ite_false, ite_true]
       · rw [g1, h]; rfl
       · rw [g2, h]; rfl
     · obtain ⟨n, rfl⟩ : ∃ n, x = 4 * n + 3 := ⟨x / 4, by omega⟩
-      rw [e3]; cases h : c n <;> simp only [Bool.false_eq_true, if_false, if_true]
+      rw [e3]; cases h : c n <;> simp only [Bool.false_eq_true, ite_false, ite_true]
       · rw [g2, h]; rfl
       · rw [g1, h]; rfl
   · rcases (by omega : m % 3 = 0 ∨ m % 3 = 1 ∨ m % 3 = 2) with h | h | h
     · obtain ⟨k, rfl⟩ : ∃ k, m = 3 * k := ⟨m / 3, by omega⟩
       rw [g0, e0]
     · obtain ⟨n, rfl⟩ : ∃ n, m = 3 * n + 1 := ⟨m / 3, by omega⟩
-      rw [g1]; cases h : c n <;> simp only [Bool.false_eq_true, if_false, if_true]
+      rw [g1]; cases h : c n <;> simp only [Bool.false_eq_true, ite_false, ite_true]
       · rw [e1, h]; rfl
       · rw [e3, h]; rfl
     · obtain ⟨n, rfl⟩ : ∃ n, m = 3 * n + 2 := ⟨m / 3, by omega⟩
-      rw [g2]; cases h : c n <;> simp only [Bool.false_eq_true, if_false, if_true]
+      rw [g2]; cases h : c n <;> simp only [Bool.false_eq_true, ite_false, ite_true]
       · rw [e3, h]; rfl
       · rw [e1, h]; rfl
 
 /-- **Target.**  The even branch is `U`'s. -/
 theorem ampSwap_even (c : ℕ → Bool) (m : ℕ) : ampSwap c (2 * m) = 3 * m := by
-  unfold ampSwap; rw [if_pos (by omega)]; omega
+  unfold ampSwap; rw [ite_eq_left (by omega)]; omega
 
 /-- **Target.**  Bounded offset on odd points. -/
 theorem ampSwap_offset (c : ℕ → Bool) (x : ℕ) (hx : x % 2 = 1) :
@@ -89,7 +93,7 @@ theorem ampSwap_offset (c : ℕ → Bool) (x : ℕ) (hx : x % 2 = 1) :
 /-- **Target.**  No swaps is `U`. -/
 theorem ampSwap_false (x : ℕ) : (ampSwap (fun _ => false) x : ℤ) = amusical (x : ℤ) := by
   unfold ampSwap amusical
-  simp only [Bool.false_eq_true, if_false]
+  simp only [Bool.false_eq_true, ite_false]
   split_ifs <;> push_cast <;> omega
 
 /-- **Target (CT1).**  Near-cycle starts are the previous-smaller parents of points within `D`. -/

@@ -387,13 +387,13 @@ theorem continuous_count_forwardWord_pred (N : ℕ) (P : (Fin N → Bool) → Pr
       intro w _
       rw [Finset.filter_filter]
       by_cases hw : P w
-      · rw [if_pos hw, ← count_amusicalForwardWord_eq N w,
+      · rw [ite_eq_left hw, ← count_amusicalForwardWord_eq N w,
           Nat.count_eq_card_filter_range]
         congr 1
         apply Finset.filter_congr
         intro r _
         exact ⟨fun h => h.2, fun h => ⟨h ▸ hw, h⟩⟩
-      · rw [if_neg hw, Finset.card_eq_zero, Finset.filter_eq_empty_iff]
+      · rw [ite_eq_right hw, Finset.card_eq_zero, Finset.filter_eq_empty_iff]
         rintro r _ ⟨hP, heq⟩
         exact hw (heq ▸ hP)
     _ = (Finset.univ.filter P).card * 2 ^ N := by

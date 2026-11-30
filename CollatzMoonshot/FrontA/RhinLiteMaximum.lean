@@ -40,12 +40,22 @@ noncomputable def rhinLiteLogSq (x : ℝ) : ℝ :=
     (2 * (rhinLiteScale : ℝ)) * Real.log x
 
 lemma rhinLiteKernelSq_continuousOn : ContinuousOn rhinLiteKernelSq (Icc (2 : ℝ) 4) := by
-  unfold rhinLiteKernelSq rhinLiteKernel rhinLiteFactor1 rhinLiteFactor2 rhinLiteFactor3
-    rhinLiteFactor4 rhinLiteFactor5 rhinLiteFactor6
-  apply ContinuousOn.pow
-  apply ContinuousOn.div (by fun_prop) (by fun_prop)
-  intro x hx
-  exact pow_ne_zero _ (by linarith [hx.1])
+  have hnum : Continuous fun x : ℝ =>
+      rhinLiteFactor1 x ^ rhinLiteW1 * rhinLiteFactor2 x ^ rhinLiteW2 *
+        rhinLiteFactor3 x ^ rhinLiteW3 * rhinLiteFactor4 x ^ rhinLiteW4 *
+        rhinLiteFactor5 x ^ rhinLiteW5 * rhinLiteFactor6 x ^ rhinLiteW6 := by
+    have c1 : Continuous rhinLiteFactor1 := by unfold rhinLiteFactor1; fun_prop
+    have c2 : Continuous rhinLiteFactor2 := by unfold rhinLiteFactor2; fun_prop
+    have c3 : Continuous rhinLiteFactor3 := by unfold rhinLiteFactor3; fun_prop
+    have c4 : Continuous rhinLiteFactor4 := by unfold rhinLiteFactor4; fun_prop
+    have c5 : Continuous rhinLiteFactor5 := by unfold rhinLiteFactor5; fun_prop
+    have c6 : Continuous rhinLiteFactor6 := by unfold rhinLiteFactor6; fun_prop
+    exact (((((c1.pow _).mul (c2.pow _)).mul (c3.pow _)).mul (c4.pow _)).mul (c5.pow _)).mul
+      (c6.pow _)
+  have hk : ContinuousOn rhinLiteKernel (Icc (2 : ℝ) 4) :=
+    hnum.continuousOn.div (continuous_pow rhinLiteScale).continuousOn
+      fun x hx => pow_ne_zero _ (by linarith [hx.1])
+  exact hk.pow 2
 
 lemma rhinLiteKernelSq_nonneg (x : ℝ) : 0 ≤ rhinLiteKernelSq x := by
   exact sq_nonneg _
@@ -337,8 +347,8 @@ theorem rhinLiteKernelAbs_div_pow_le_on_Icc34 {x : ℝ} (hx : x ∈ Icc (3 : ℝ
   have hsquares : |rhinLiteKernel x| ^ 2 ≤ |rhinLiteKernel m| ^ 2 := by
     simpa [rhinLiteKernelSq, sq_abs] using hmax hx
   rw [← abs_rhinLiteKernel_eq x hxpos]
-  have htarget : 0 ≤ (2205 / 10000 : ℝ) ^ rhinLiteScale := pow_nonneg (by norm_num) _
-  nlinarith [abs_nonneg (rhinLiteKernel x), abs_nonneg (rhinLiteKernel m),
-    sq_nonneg (|rhinLiteKernel x| + |rhinLiteKernel m|)]
+  have hxm : |rhinLiteKernel x| ≤ |rhinLiteKernel m| :=
+    (pow_le_pow_iff_left₀ (abs_nonneg _) (abs_nonneg _) two_ne_zero).mp hsquares
+  exact hxm.trans habsm
 
 end CollatzMoonshot.FrontA

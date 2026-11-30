@@ -33,7 +33,7 @@ theorem carry_potential_at (x : ℕ → ℤ) (hE : ∀ k, Even (x k) → 2 * x (
   | zero =>
     intro _
     refine ⟨0, by simp [cntE], ?_⟩
-    rw [cntR_one, if_pos h0, if_neg (Int.not_odd_iff_even.mpr h0)]
+    rw [cntR_one, ite_eq_left h0, ite_eq_right (Int.not_odd_iff_even.mpr h0)]
     simp
   | succ k ih =>
     intro hk
@@ -58,14 +58,14 @@ theorem carry_potential_at (x : ℕ → ℤ) (hE : ∀ k, Even (x k) → 2 * x (
         rw [hstep, Real.log_div (by positivity) (by norm_num),
           Real.log_mul (by norm_num) (by positivity)]
       refine ⟨s, ?_, ?_⟩
-      · rw [hlog, cntE_succ, if_pos he]
+      · rw [hlog, cntE_succ, ite_eq_left he]
         convert hs using 2
         push_cast; ring
       · have h1 : (0 : ℝ) ≤ (if Odd (x (k + 1)) then (P : ℝ) / (x (k + 1) - 1) else 0) := by
           split_ifs
           · exact div_nonneg (by linarith) (by linarith)
           · exact le_rfl
-        rw [if_neg (Int.not_odd_iff_even.mpr he)] at hpot
+        rw [ite_eq_right (Int.not_odd_iff_even.mpr he)] at hpot
         have hR : (cntR x (k + 1) : ℝ) ≤ cntR x (k + 1 + 1) := by
           exact_mod_cast cntR_le_succ x (k + 1)
         linarith
@@ -81,7 +81,7 @@ theorem carry_potential_at (x : ℕ → ℤ) (hE : ∀ k, Even (x k) → 2 * x (
       have hc := odd_step_log (by linarith) hstep
       set τ := 1 / ((x (k + 1) : ℝ) - 1) - 1 / ((x k : ℝ) - 1) with hτ
       refine ⟨s + τ, ?_, ?_⟩
-      · rw [cntE_succ, if_neg (Int.not_even_iff_odd.mpr ho)]
+      · rw [cntE_succ, ite_eq_right (Int.not_even_iff_odd.mpr ho)]
         have := abs_add_le (Real.log (x k) - Real.log (x 0) -
           (k * Real.log 3 - (2 * k - cntE x k) * Real.log 2))
           (Real.log (x (k + 1)) - Real.log (x k) - (Real.log 3 - 2 * Real.log 2))
@@ -91,17 +91,17 @@ theorem carry_potential_at (x : ℕ → ℤ) (hE : ∀ k, Even (x k) → 2 * x (
               (Real.log (x (k + 1)) - Real.log (x k) - (Real.log 3 - 2 * Real.log 2))| := by
                 congr 1; ring
           _ ≤ s + τ := by linarith
-      · rw [if_pos ho] at hpot
+      · rw [ite_eq_left ho] at hpot
         rw [cntR_succ]
         have hdiv : (P : ℝ) / (x (k + 1) - 1) ≤ 1 := by
           rw [div_le_one (by linarith)]; linarith
         have hpt : (P : ℝ) * τ = P / (x (k + 1) - 1) - P / (x k - 1) := by
           rw [hτ]; ring
         by_cases hodd : Odd (x (k + 1))
-        · rw [if_pos hodd, if_neg (fun h => (Int.not_even_iff_odd.mpr hodd) h.1)]
+        · rw [ite_eq_left hodd, ite_eq_right (fun h => (Int.not_even_iff_odd.mpr hodd) h.1)]
           push_cast
           nlinarith
-        · rw [if_neg hodd, if_pos ⟨Int.not_odd_iff_even.mp hodd, ho⟩]
+        · rw [ite_eq_right hodd, ite_eq_left ⟨Int.not_odd_iff_even.mp hodd, ho⟩]
           push_cast
           nlinarith
 
@@ -115,7 +115,7 @@ theorem prefix_balance' {D p g t : ℕ} (h : NearCycleAt D p g) (hp : 2 ≤ p)
     (by simp only [Function.iterate_zero, id_eq]; omega) (by omega)
     (fun k hk hkt => by have := h.2.2.2 k hk (by omega); omega) t le_rfl
   simp only [Function.iterate_zero, id_eq, Int.cast_natCast] at hs hpot
-  rw [if_neg (Int.not_odd_iff_even.mpr hE)] at hpot
+  rw [ite_eq_right (Int.not_odd_iff_even.mpr hE)] at hpot
   obtain ⟨t', rfl⟩ : ∃ t', t = t' + 1 := ⟨t - 1, by omega⟩
   have hR : cntR (fun k => amusical^[k] (p : ℤ)) (t' + 1 + 1) ≤ eRuns p (t' + 1) + 1 := by
     rw [cntR_succ]; split_ifs <;> simp [eRuns, cntR]

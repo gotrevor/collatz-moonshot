@@ -99,7 +99,7 @@ theorem pCubic_lt {a b : ℝ} (h : a < b) :
 theorem pRoot_spec :
     1 / 2 < pRoot ∧ pRoot < 3 / 5 ∧ pRoot ^ 3 - pRoot ^ 2 + 2 * pRoot - 1 = 0 := by
   unfold pRoot
-  rw [dif_pos exists_pRoot]
+  rw [dite_eq_left exists_pRoot]
   exact exists_pRoot.choose_spec
 
 /-- **(proved).**  `x³ − x² + 2x − 1` has exactly one real root (`pCubic_lt`). -/

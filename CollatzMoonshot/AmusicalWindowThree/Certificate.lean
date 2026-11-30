@@ -954,6 +954,7 @@ theorem orphanWords_shape :
 
 theorem constrainedBlocks_nodup : constrainedBlocks.Nodup := by decide +kernel
 
+attribute [local instance 2000] instBEqOfDecidableEq instLawfulBEq in
 theorem constrainedBlocks_complement :
     ∀ a b c : Symbol, (a, b, c) ∉ constrainedBlocks ↔
       (a, b, c) = (1, 1, 2) ∨ (a, b, c) = (2, 2, 1) := by

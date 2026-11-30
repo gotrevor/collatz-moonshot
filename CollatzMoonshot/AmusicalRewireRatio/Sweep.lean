@@ -252,7 +252,7 @@ theorem sweepCutPerm_apply (b : ℕ) (hb : IsInfiniteOrbitRep b)
   classical
   rw [sweepCutPerm, fiberwisePerm_apply]
   unfold sweepLocal
-  rw [dif_pos ((hbmin i.rep i.rep_isInfinite).trans i.rep_le)]
+  rw [dite_eq_left ((hbmin i.rep i.rep_isInfinite).trans i.rep_le)]
 
 end ScaleCutIndex
 

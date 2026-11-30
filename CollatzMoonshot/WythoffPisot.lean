@@ -419,10 +419,10 @@ theorem perturb (hd : 1 ≤ d) (a0 : ℤ) {e : ℕ → ℝ} (he0 : 0 ≤ e 0 ∧
         rw [hSbdef, Finset.mul_sum, ← Finset.sum_add_distrib]
         refine Finset.sum_congr rfl fun k hk => ?_
         have hk0 : k ≠ 0 := by have := (Finset.mem_Ico.1 hk).1; omega
-        simp only [ε, if_neg hk0]
+        simp only [ε, ite_eq_right hk0]
         ring
       rw [hsum]
-      simp only [ε, if_pos rfl]
+      simp only [ε, ite_eq_left rfl]
       rw [div_mul_cancel₀ _ hSb, ← hqt]
       ring
     · obtain ⟨m, hm⟩ := hrow i hi
@@ -432,7 +432,7 @@ theorem perturb (hd : 1 ≤ d) (a0 : ℤ) {e : ℕ → ℝ} (he0 : 0 ≤ e 0 ∧
         unfold stdRow
         refine Finset.sum_congr rfl fun k _ => ?_
         have : i + k ≠ 0 := by omega
-        simp only [ε, if_neg this]
+        simp only [ε, ite_eq_right this]
       rw [heq, stdRow_add_smul, hb i hi, mul_zero, add_zero, hm]
   -- the box holds eventually as δ → 0⁺
   have hbox : ∀ᶠ δ in 𝓝[>] (0 : ℝ), ∀ i ∈ Finset.range n, 0 < ε δ i ∧ ε δ i < 1 / 2 := by
@@ -443,7 +443,7 @@ theorem perturb (hd : 1 ≤ d) (a0 : ℤ) {e : ℕ → ℝ} (he0 : 0 ≤ e 0 ∧
         Ioo_mem_nhdsGT (by norm_num)
       filter_upwards [h4] with δ hδ
       obtain ⟨hδ0, hδ1⟩ := hδ
-      simp only [ε, if_pos rfl, hσ]
+      simp only [ε, ite_eq_left rfl, hσ]
       split_ifs with h
       · constructor <;> linarith
       · rw [not_le] at h; constructor <;> linarith
@@ -453,7 +453,7 @@ theorem perturb (hd : 1 ≤ d) (a0 : ℤ) {e : ℕ → ℝ} (he0 : 0 ≤ e 0 ∧
       have hev := (hcont.mono_left (nhdsWithin_le_nhds (s := Set.Ioi 0))).eventually
         (Ioo_mem_nhds (he i hi).1 (he i hi).2)
       filter_upwards [hev] with δ hδ
-      simp only [ε, if_neg (Nat.pos_iff_ne_zero.1 hi)]
+      simp only [ε, ite_eq_right (Nat.pos_iff_ne_zero.1 hi)]
       exact hδ
   obtain ⟨δ, hδ⟩ := hbox.exists
   exact ⟨ε δ, fun i hi => hδ i (Finset.mem_range.2 hi), (hrows δ).1, (hrows δ).2⟩

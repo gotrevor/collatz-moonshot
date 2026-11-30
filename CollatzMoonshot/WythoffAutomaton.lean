@@ -349,7 +349,7 @@ theorem first_step_eq_ceil (hα : 1 < α) (hP : P.Monic) (hd : 2 ≤ P.natDegree
   have hL : ∑ j ∈ Finset.Ico (0 + 1) (d + 1), (P.coeff j : ℝ) * w j =
       ∑ j ∈ Finset.Ico 1 (d + 1), (P.coeff j : ℝ) * (((wy α)^[j] n : ℝ) + 1) :=
     Finset.sum_congr rfl fun j hj => by
-      rw [Finset.mem_Ico] at hj; simp only [w, if_neg (show j ≠ 0 by omega)]
+      rw [Finset.mem_Ico] at hj; simp only [w, ite_eq_right (show j ≠ 0 by omega)]
   -- right side
   have hR : ∑ k ∈ Finset.Ico 0 d, synDiv P x k * (w (k + 1) - x * w k) =
       synDiv P x 0 * evenPhase α n +
@@ -362,11 +362,13 @@ theorem first_step_eq_ceil (hα : 1 < α) (hP : P.Monic) (hd : 2 ≤ P.natDegree
     rw [Nat.sub_add_cancel (by omega)] at e2
     rw [e1, e2, synDiv_natDegree_sub_one hP (by omega), one_mul]
     have g0 : w (0 + 1) - x * w 0 = evenPhase α n := by
-      simp only [w, if_pos rfl, evenPhase, Function.iterate_one, zero_add, if_neg one_ne_zero]
+      simp only [w, ite_eq_left rfl, evenPhase, Function.iterate_one, zero_add,
+        ite_eq_right one_ne_zero]
       linear_combination (-(n : ℝ)) * hx
     have gk : ∀ k, 1 ≤ k → w (k + 1) - x * w k = oddPhase α ((wy α)^[k] n) := by
       intro k hk
-      simp only [w, if_neg (show k + 1 ≠ 0 by omega), if_neg (show k ≠ 0 by omega), oddPhase,
+      simp only [w, ite_eq_right (show k + 1 ≠ 0 by omega), ite_eq_right (show k ≠ 0 by omega),
+        oddPhase,
         Function.iterate_succ_apply']
       rfl
     have gd := gk (d - 1) (by omega)
@@ -375,7 +377,7 @@ theorem first_step_eq_ceil (hα : 1 < α) (hP : P.Monic) (hd : 2 ≤ P.natDegree
     congr 2
     exact Finset.sum_congr rfl fun k hk => by rw [gk k (Finset.mem_Ico.1 hk).1]
   rw [hR, hL, coeff_zero_eq_synDiv hroot] at h
-  have hw0 : w 0 = (n : ℝ) * (α - 1) := if_pos rfl
+  have hw0 : w 0 = (n : ℝ) * (α - 1) := ite_eq_left rfl
   rw [hw0] at h
   have hE : evenPhase α n = ((wy α n : ℤ) : ℝ) + 1 - α / 2 * n := rfl
   have hG := oddPhase_mem (α := α) hodd
@@ -432,7 +434,7 @@ theorem monic_gPoly {d : ℕ} (hd : 2 ≤ d) (r : ℤ) : (gPoly d r).Monic := by
   have hdeg : (gPoly d r).natDegree = d := by
     unfold gPoly; compute_degree!
     all_goals omega
-  rw [Monic, leadingCoeff, hdeg, coeff_gPoly hd, if_pos rfl]
+  rw [Monic, leadingCoeff, hdeg, coeff_gPoly hd, ite_eq_left rfl]
 
 /-- **(proved).** -/
 theorem natDegree_gPoly {d : ℕ} (hd : 2 ≤ d) (r : ℤ) : (gPoly d r).natDegree = d := by
@@ -454,16 +456,16 @@ theorem synDiv_gPoly {d : ℕ} (hd : 2 ≤ d) (r : ℤ) (x : ℝ) (k : ℕ) :
   · subst h0
     rw [Finset.sum_eq_add 1 d (by omega)]
     · rw [coeff_gPoly hd, coeff_gPoly hd]
-      simp only [if_neg (show 1 ≠ d by omega), Nat.sub_zero]
+      simp only [ite_eq_right (show 1 ≠ d by omega), Nat.sub_zero]
       push_cast; ring
     · intro c hc hne
       rw [coeff_gPoly hd]
       rw [Finset.mem_Ioc] at hc
-      simp [if_neg hne.2, if_neg hne.1, show c ≠ 0 by omega]
+      simp [ite_eq_right hne.2, ite_eq_right hne.1, show c ≠ 0 by omega]
     · intro h; exact absurd (Finset.mem_Ioc.2 ⟨by omega, by omega⟩) h
     · intro h; exact absurd (Finset.mem_Ioc.2 ⟨by omega, le_rfl⟩) h
   · rw [Finset.sum_eq_single d]
-    · rw [coeff_gPoly hd, if_pos rfl]; push_cast; rw [one_mul]; congr 1; omega
+    · rw [coeff_gPoly hd, ite_eq_left rfl]; push_cast; rw [one_mul]; congr 1; omega
     · intro c hc hne
       rw [Finset.mem_Ioc] at hc
       rw [coeff_gPoly hd]
@@ -584,7 +586,7 @@ theorem firstRowCond_gPoly {x : ℝ} (hx1 : 1 / 2 < x) (hx2 : x < 1) {d : ℕ} (
     {r : ℤ} (hr : 1 ≤ r) (hroot : aeval x (gPoly d r) = 0) : FirstRowCond (gPoly d r) x := by
   have hq := synDiv_gPoly hd r x
   have hc0 : (gPoly d r).coeff 0 = r := by
-    rw [coeff_gPoly hd, if_neg (by omega), if_neg (by omega), if_pos rfl]
+    rw [coeff_gPoly hd, ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_left rfl]
   have hx0 : 0 < x := by linarith
   have hroot' : x ^ d = r * (2 * x - 1) := by
     have e : aeval x (gPoly d r) = x ^ d - 2 * r * x + r := by
@@ -595,14 +597,14 @@ theorem firstRowCond_gPoly {x : ℝ} (hx1 : 1 / 2 < x) (hx2 : x < 1) {d : ℕ} (
       ∑ k ∈ Finset.Icc 1 (d - 2), x ^ (d - 2 + 1 - k) := by
     refine Finset.sum_congr rfl fun k hk => ?_
     rw [Finset.mem_Icc] at hk
-    rw [hq, if_neg (by omega), if_pos (by omega)]; congr 1; omega
+    rw [hq, ite_eq_right (by omega), ite_eq_left (by omega)]; congr 1; omega
   have hq0 : synDiv (gPoly d r) x 0 + 2 * (gPoly d r).coeff 0 = x ^ (d - 2 + 1) := by
-    rw [hq, if_pos rfl, hc0, show d - 2 + 1 = d - 1 by omega]; ring
+    rw [hq, ite_eq_left rfl, hc0, show d - 2 + 1 = d - 1 by omega]; ring
   refine ⟨?_, ?_, ?_⟩
   · rw [hq0]; positivity
   · intro k hk
     rw [natDegree_gPoly hd, Finset.mem_Icc] at hk
-    rw [hq, if_neg (by omega), if_pos (by omega)]; positivity
+    rw [hq, ite_eq_right (by omega), ite_eq_left (by omega)]; positivity
   · rw [natDegree_gPoly hd, hsum, hq0]
     have g := one_sub_mul_geom_Icc x (d - 2)
     rw [show d - 2 + 2 = d by omega, hroot'] at g

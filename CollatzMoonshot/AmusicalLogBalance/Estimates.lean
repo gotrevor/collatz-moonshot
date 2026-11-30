@@ -80,7 +80,7 @@ theorem amusical_odd_reciprocal_error {n : ℤ} (hn : 0 < n) (hodd : ¬ 2 ∣ n)
   by_cases hn1 : n = 1
   · subst n
     norm_num [amusical]
-  · rw [if_neg hn1]
+  · rw [ite_eq_right hn1]
     have hn3 : 3 ≤ n := by omega
     have hmod : n % 4 = 1 ∨ n % 4 = 3 := by omega
     rcases hmod with hmod | hmod
@@ -211,7 +211,7 @@ theorem sum_amusical_odd_reciprocal_error (S : Set ℤ) (N : ℕ) (hN : 3 ≤ N)
       simp only [T, Finset.mem_insert, Finset.mem_Icc] at hnT
       rcases hnT with rfl | hnT
       · simp [g]
-      · simp only [g, if_neg (by omega : n ≠ 1)]
+      · simp only [g, ite_eq_right (by omega : n ≠ 1)]
         have hle : (1 : ℝ) / n ≤ 1 / (n - 1) :=
           one_div_le_one_div_of_le (by exact_mod_cast (show 0 < n - 1 by omega))
             (by norm_num)
@@ -220,12 +220,12 @@ theorem sum_amusical_odd_reciprocal_error (S : Set ℤ) (N : ℕ) (hN : 3 ≤ N)
         (1 / 2 : ℝ) * (1 / (n - 1) - 1 / n) := by
       rw [show T = insert (1 : ℤ) (Finset.Icc (3 : ℤ) N) by rfl,
         Finset.sum_insert (by simp)]
-      simp only [g, if_pos]
+      simp only [g, ite_eq_left]
       congr 1
       apply Finset.sum_congr rfl
       intro n hn
       simp only [Finset.mem_Icc] at hn
-      rw [if_neg (by omega)]
+      rw [ite_eq_right (by omega)]
     _ ≤ 1 / 3 + 1 / 4 := by linarith [sum_half_reciprocal_telescope_Icc N hN]
     _ ≤ 2 / 3 := by norm_num
 

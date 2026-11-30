@@ -90,18 +90,18 @@ theorem ediv_pos_iff' {a d : ℤ} (hd : 0 < d) : 0 < a / d ↔ d ≤ a := by
 variable {p q : ℕ}
 
 theorem wythoff_plus_even (k : ℤ) : wythoff .plus p q (2 * k) = k * p / q := by
-  rw [wythoff, if_pos (by omega), show 2 * k / 2 = k by omega]
+  rw [wythoff, ite_eq_left (by omega), show 2 * k / 2 = k by omega]
 
 theorem wythoff_plus_odd (k : ℤ) :
     wythoff .plus p q (2 * k - 1) = (k * p - 1) / ((p : ℤ) - q) := by
-  rw [wythoff, if_neg (by omega), show (2 * k - 1 + 1) / 2 = k by omega]
+  rw [wythoff, ite_eq_right (by omega), show (2 * k - 1 + 1) / 2 = k by omega]
 
 theorem wythoff_minus_even (k : ℤ) : wythoff .minus p q (2 * k) = (k * p - 1) / q := by
-  rw [wythoff, if_pos (by omega), show 2 * k / 2 = k by omega]
+  rw [wythoff, ite_eq_left (by omega), show 2 * k / 2 = k by omega]
 
 theorem wythoff_minus_odd (k : ℤ) :
     wythoff .minus p q (2 * k - 1) = k * p / ((p : ℤ) - q) := by
-  rw [wythoff, if_neg (by omega), show (2 * k - 1 + 1) / 2 = k by omega]
+  rw [wythoff, ite_eq_right (by omega), show (2 * k - 1 + 1) / 2 = k by omega]
 
 theorem wythoffInv_plus_eq {m k : ℤ} (hk : (m * q + p - 1) / p = k) :
     wythoffInv .plus p q m = if k * p - m * q < q then 2 * k else 2 * (m + 1 - k) - 1 := by
@@ -134,22 +134,22 @@ theorem wythoffInv_wythoff (hq : 0 < q) (hqp : q < p) (n : ℤ) :
   · rw [wythoff_plus_even]
     obtain ⟨h1, h2⟩ := (ediv_eq_iff hq').1 (rfl : k * p / q = _)
     rw [wythoffInv_plus_eq (k := k) ((ediv_eq_iff hp').2 ⟨by linarith, by linarith⟩),
-      if_pos (by linarith)]
+      ite_eq_left (by linarith)]
   · rw [wythoff_minus_even]
     obtain ⟨h1, h2⟩ := (ediv_eq_iff hq').1 (rfl : (k * p - 1) / q = _)
     rw [wythoffInv_minus_eq (k := k) ((ediv_eq_iff hp').2 ⟨by linarith, by linarith⟩),
-      if_pos (by linarith)]
+      ite_eq_left (by linarith)]
   · rw [wythoff_plus_odd]
     set m := (k * p - 1) / ((p : ℤ) - q) with hm
     obtain ⟨h1, h2⟩ := (ediv_eq_iff hR).1 hm.symm
     rw [wythoffInv_plus_eq (k := m + 1 - k) ((ediv_eq_iff hp').2 ⟨by linarith, by linarith⟩),
-      if_neg (by linarith)]
+      ite_eq_right (by linarith)]
     ring
   · rw [wythoff_minus_odd]
     set m := k * p / ((p : ℤ) - q) with hm
     obtain ⟨h1, h2⟩ := (ediv_eq_iff hR).1 hm.symm
     rw [wythoffInv_minus_eq (k := m + 1 - k) ((ediv_eq_iff hp').2 ⟨by linarith, by linarith⟩),
-      if_neg (by linarith)]
+      ite_eq_right (by linarith)]
     ring
 
 /-- **(ratified).**  `wythoffInv` is a right inverse. -/
@@ -437,11 +437,11 @@ theorem card_even_image_even (hp : Even p) (hcop : Nat.Coprime p q) (hq : 0 < q)
   cases s
   · have h0 : wythoff .plus p q (2 * ((0 : ℕ) : ℤ)) = 0 := by
       rw [Nat.cast_zero, wythoff_plus_even]; simp
-    rw [h0, if_pos (by norm_num), if_pos rfl]; omega
+    rw [h0, ite_eq_left (by norm_num), ite_eq_left rfl]; omega
   · have h0 : wythoff .minus p q (2 * ((0 : ℕ) : ℤ)) = -1 := by
       rw [Nat.cast_zero, wythoff_minus_even, ediv_eq_iff hq']
       constructor <;> linarith
-    rw [h0, if_neg (by norm_num), if_neg (by decide)]; omega
+    rw [h0, ite_eq_right (by norm_num), ite_eq_right (by decide)]; omega
 
 /-- **(ratified, Lemma 1, odd branch).**  The same with `R = p − q`: `u ↦ R − u` on the images
 `W(2u + 1)`, `u < R`; `+` adds the odd image `p − 1` (at `u = R − 1`), `−` the even image `0`. -/
@@ -467,13 +467,13 @@ theorem card_even_image_odd (hp : Even p) (hcop : Nat.Coprime p q) (hq : 0 < q) 
   · have h0 : wythoff .plus p q (2 * ((p - q - 1 : ℕ) : ℤ) + 1) = p - 1 := by
       rw [hlast, wythoff_plus_odd, ediv_eq_iff hR]
       constructor <;> nlinarith
-    rw [h0, if_neg (by have : (p : ℤ) = r + r := by exact_mod_cast hr
-                       omega), if_pos rfl]
+    rw [h0, ite_eq_right (by have : (p : ℤ) = r + r := by exact_mod_cast hr
+                             omega), ite_eq_left rfl]
     omega
   · have h0 : wythoff .minus p q (2 * ((p - q - 1 : ℕ) : ℤ) + 1) = p := by
       rw [hlast, wythoff_minus_odd, mul_comm, Int.mul_ediv_cancel _ hR.ne']
-    rw [h0, if_pos (by have : (p : ℤ) = r + r := by exact_mod_cast hr
-                       omega), if_neg (by decide)]
+    rw [h0, ite_eq_left (by have : (p : ℤ) = r + r := by exact_mod_cast hr
+                            omega), ite_eq_right (by decide)]
     omega
 
 end Lemma1
@@ -610,8 +610,8 @@ theorem absorbing_iff (hp : Even p) (hcop : Nat.Coprime p q) (hq : 0 < q) (hqp :
   constructor
   · rintro ⟨e, h⟩
     rcases zmod2_cases e with rfl | rfl <;> cases s <;>
-      simp (config := {decide := true}) only [fwdProb, fwdEven, bwdProb, bwdEven, if_true,
-        if_false] at h <;>
+      simp (config := {decide := true}) only [fwdProb, fwdEven, bwdProb, bwdEven, ite_true,
+        ite_false] at h <;>
       rcases h with h | h <;> field_simp at h <;>
       first
         | exact ⟨rfl, Or.inl (by linarith)⟩
@@ -924,7 +924,7 @@ theorem card_orbitMin_le (hj : 2 ≤ j) (X : ℕ) (hX : 1 ≤ X) :
       1 + X / 2 - X / (2 * j) := by
   induction X, hX using Nat.le_induction with
   | base =>
-    rw [Nat.cast_one, Finset.Icc_self, Finset.filter_singleton, if_pos (Or.inl rfl),
+    rw [Nat.cast_one, Finset.Icc_self, Finset.filter_singleton, ite_eq_left (Or.inl rfl),
       Finset.card_singleton, Nat.div_eq_of_lt (by omega : 1 < 2 * j)]
   | succ X hX ih =>
     have hnot : (X : ℤ) + 1 ∉ Finset.Icc (1 : ℤ) X := by simp
@@ -936,13 +936,13 @@ theorem card_orbitMin_le (hj : 2 ≤ j) (X : ℕ) (hX : 1 ≤ X) :
     have hle : X / (2 * j) ≤ X / 2 := Nat.div_le_div_left (by omega) (by omega)
     by_cases hd : 2 * j ∣ X + 1
     · have h2 : 2 ∣ X + 1 := (Dvd.intro _ rfl).trans hd
-      rw [if_neg (by rw [hd'.2 hd]; omega), if_pos hd, if_pos h2]
+      rw [ite_eq_right (by rw [hd'.2 hd]; omega), ite_eq_left hd, ite_eq_left h2]
       omega
-    · rw [if_neg hd]
+    · rw [ite_eq_right hd]
       by_cases h2 : 2 ∣ X + 1
-      · rw [if_pos (Or.inr ⟨by omega, fun h => hd (hd'.1 h)⟩), if_pos h2]
+      · rw [ite_eq_left (Or.inr ⟨by omega, fun h => hd (hd'.1 h)⟩), ite_eq_left h2]
         omega
-      · rw [if_neg (by omega), if_neg h2]
+      · rw [ite_eq_right (by omega), ite_eq_right h2]
         omega
 
 /-- **(ratified, Theorem E, conclusion).**  `W_{2j+}` has infinitely many infinite orbits.
@@ -1125,7 +1125,7 @@ theorem fwdStat_stationary (s : Side) (hq : 0 < q) (hqp : q < p) (hp : 3 ≤ p) 
   · have hD : 2 * (q : ℚ) * ((p : ℚ) - q) - q - ((p : ℚ) - q) ≠ 0 :=
       (by nlinarith [mul_nonneg (sub_nonneg.2 hQ) (by linarith : (0 : ℚ) ≤ (p : ℚ) - q - 1)] :
         (0 : ℚ) < _).ne'
-    simp (config := {decide := true}) only [fwdStat, fwdProb, fwdEven, if_true, if_false]
+    simp (config := {decide := true}) only [fwdStat, fwdProb, fwdEven, ite_true, ite_false]
     generalize hDd : 2 * (q : ℚ) * ((p : ℚ) - q) - q - ((p : ℚ) - q) = D at hD ⊢
     field_simp
     subst hDd
@@ -1133,7 +1133,7 @@ theorem fwdStat_stationary (s : Side) (hq : 0 < q) (hqp : q < p) (hp : 3 ≤ p) 
   · have hD : 2 * (q : ℚ) * ((p : ℚ) - q) + q + ((p : ℚ) - q) ≠ 0 :=
       (by nlinarith [mul_nonneg (by linarith : (0 : ℚ) ≤ q) (by linarith : (0 : ℚ) ≤ (p : ℚ) - q)] :
         (0 : ℚ) < _).ne'
-    simp (config := {decide := true}) only [fwdStat, fwdProb, fwdEven, if_true, if_false]
+    simp (config := {decide := true}) only [fwdStat, fwdProb, fwdEven, ite_true, ite_false]
     generalize hDd : 2 * (q : ℚ) * ((p : ℚ) - q) + q + ((p : ℚ) - q) = D at hD ⊢
     field_simp
     subst hDd
@@ -1148,7 +1148,7 @@ theorem bwdStat_stationary (s : Side) (hq : 0 < q) (hqp : q < p) (hp : 3 ≤ p) 
   have hP2 : (p : ℚ) - 2 ≠ 0 := (by linarith : (0 : ℚ) < p - 2).ne'
   have hP2' : (p : ℚ) + 2 ≠ 0 := (by linarith : (0 : ℚ) < p + 2).ne'
   cases s <;>
-  · simp (config := {decide := true}) only [bwdStat, bwdProb, bwdEven, if_true, if_false]
+  · simp (config := {decide := true}) only [bwdStat, bwdProb, bwdEven, ite_true, ite_false]
     field_simp
     ring
 

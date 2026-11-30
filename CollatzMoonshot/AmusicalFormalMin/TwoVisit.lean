@@ -151,7 +151,7 @@ private theorem exists_connector (m : ℕ) (hm : 0 < m) (hcop : m.Coprime 6)
   have h3 : IsUnit (3 : ZMod m) :=
     (ZMod.isUnit_iff_coprime 3 m).mpr h3nat.symm
   have h4 : IsUnit (4 : ZMod m) := by
-    convert h2.mul h2 using 1 <;> norm_num
+    convert h2.mul h2 using 1; norm_num
   let d : ZMod m := -2 * (3 : ZMod m)⁻¹
   have hneg2 : IsUnit (- (2 : ZMod m)) := h2.neg
   have hinv3 : IsUnit ((3 : ZMod m)⁻¹) :=
@@ -193,7 +193,7 @@ private theorem branch_injective (m : ℕ) (hcop : m.Coprime 6) (s : Fin 3) :
   have h3 : IsUnit (3 : ZMod m) :=
     (ZMod.isUnit_iff_coprime 3 m).mpr h3nat.symm
   have h4 : IsUnit (4 : ZMod m) := by
-    convert h2.mul h2 using 1 <;> norm_num
+    convert h2.mul h2 using 1; norm_num
   have hinv2 : IsUnit ((2 : ZMod m)⁻¹) :=
     isUnit_iff_exists_inv.mpr ⟨2, ZMod.inv_mul_of_unit 2 h2⟩
   have hinv4 : IsUnit ((4 : ZMod m)⁻¹) :=
@@ -227,7 +227,7 @@ private theorem cast_amusical_eq_branch (m : ℕ) (hcop : m.Coprime 6) (x : ℤ)
   have h2 : IsUnit (2 : ZMod m) :=
     (ZMod.isUnit_iff_coprime 2 m).mpr h2nat.symm
   have h4 : IsUnit (4 : ZMod m) := by
-    convert h2.mul h2 using 1 <;> norm_num
+    convert h2.mul h2 using 1; norm_num
   unfold stepSym
   split_ifs with hx2 hx4
   · have hxform : x = 2 * (x / 2) := by
@@ -321,7 +321,7 @@ private theorem stepSym_iterate_add_pow_four_mul (L i : ℕ) (hi : i < L)
     exact ⟨L - i - 1, by omega⟩
   rw [hd, pow_succ]
   convert stepSym_add_four_mul (amusical^[i] n)
-    ((4 : ℤ) ^ d * amusicalForwardMultiplier i n * q) using 1 <;> ring
+    ((4 : ℤ) ^ d * amusicalForwardMultiplier i n * q) using 1; ring
 
 /-- Realize a finite forward itinerary by reading it backwards through the exact ternary
 backward-word equivalence. -/
@@ -806,7 +806,7 @@ theorem exists_two_visit (M : ℕ) (hM : 0 < M) (r r' : ℤ) :
     ⟨_, follows_orbitWord r' a, orbitWord_length r' a⟩
   obtain ⟨L, hL⟩ : ∃ L, L = block.length := ⟨_, rfl⟩
   have hO2 : (3 ^ b * m₀).Coprime 2 :=
-    Nat.Coprime.mul ((by norm_num : (3 : ℕ).Coprime 2).pow_left b) hc2
+    Nat.Coprime.mul_left ((by norm_num : (3 : ℕ).Coprime 2).pow_left b) hc2
   obtain ⟨xs, P, hP, hreal⟩ := realize (block ++ pre') (3 ^ b * m₀) hO2 r
   refine ⟨5 * 4 ^ L + 3 * P, fun s hs => ?_⟩
   have h2s : ((5 * 4 ^ L + 3 * P : ℕ) : ℤ) ≤ 2 ^ s := by

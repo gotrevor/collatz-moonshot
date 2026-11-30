@@ -167,9 +167,9 @@ theorem sum_range_two_mul_parity (G : ℤ → ℕ) (e : ZMod 2) (K : ℕ) :
     have b : (((2 * K + 1 : ℕ) : ℤ) : ZMod 2) = 1 :=
       (intCast_zmod2_eq_one_iff _).2 (by push_cast; omega)
     rcases zmod2_cases e with rfl | rfl
-    · rw [if_pos a, if_neg (by rw [b]; decide)]
+    · rw [ite_eq_left a, ite_eq_right (by rw [b]; decide)]
       simp
-    · rw [if_neg (by rw [a]; decide), if_pos b]
+    · rw [ite_eq_right (by rw [a]; decide), ite_eq_left b]
       have : (1 : ZMod 2).val = 1 := rfl
       simp only [this]
       push_cast
@@ -385,7 +385,7 @@ theorem fwd_step (hp : Even p) (hcop : Nat.Coprime p q) (hq : 0 < q) (hqp : q < 
     rfl
   · apply sum_eq_zero
     intro m _
-    rw [if_neg (fun h => hc h.1)]
+    rw [ite_eq_right (fun h => hc h.1)]
 
 /-- Lemma 1 as the forward chain, even branch: `#{t < q : W(2t) ≡ g} = q F(0 → g)`. -/
 theorem fwd_count_even (hp : Even p) (hcop : Nat.Coprime p q) (hq : 0 < q) (hqp : q < p)
@@ -402,17 +402,17 @@ theorem fwd_count_even (hp : Even p) (hcop : Nat.Coprime p q) (hq : 0 < q) (hqp 
   obtain ⟨a, ha⟩ : ∃ a, q = 2 * a + 1 := ⟨q / 2, by omega⟩
   have hQa : (q : ℚ) = 2 * a + 1 := by rw [ha]; push_cast; ring
   rcases zmod2_cases g with rfl | rfl <;> cases s
-  · rw [h0, if_pos rfl, show (q + 1) / 2 = a + 1 by omega]
-    simp only [fwdProb, fwdEven, if_true]; push_cast; field_simp; rw [hQa]; ring
-  · rw [h0, if_neg (by decide), show (q - 1) / 2 = a by omega]
-    simp only [fwdProb, fwdEven, if_true]; push_cast; field_simp; rw [hQa]; ring
+  · rw [h0, ite_eq_left rfl, show (q + 1) / 2 = a + 1 by omega]
+    simp only [fwdProb, fwdEven, ite_true]; push_cast; field_simp; rw [hQa]; ring
+  · rw [h0, ite_eq_right (by decide), show (q - 1) / 2 = a by omega]
+    simp only [fwdProb, fwdEven, ite_true]; push_cast; field_simp; rw [hQa]; ring
   · rw [show (∑ t ∈ range q, if ((wythoff .plus p q (2 * (t : ℤ)) : ℤ) : ZMod 2) = 1 then 1 else 0)
-        = a by rw [h0, if_pos rfl] at hsum; omega]
-    simp (config := {decide := true}) only [fwdProb, fwdEven, if_true, if_false]
+        = a by rw [h0, ite_eq_left rfl] at hsum; omega]
+    simp (config := {decide := true}) only [fwdProb, fwdEven, ite_true, ite_false]
     field_simp; rw [hQa]; ring
   · rw [show (∑ t ∈ range q, if ((wythoff .minus p q (2 * (t : ℤ)) : ℤ) : ZMod 2) = 1 then 1 else 0)
-        = a + 1 by rw [h0, if_neg (by decide)] at hsum; omega]
-    simp (config := {decide := true}) only [fwdProb, fwdEven, if_true, if_false]
+        = a + 1 by rw [h0, ite_eq_right (by decide)] at hsum; omega]
+    simp (config := {decide := true}) only [fwdProb, fwdEven, ite_true, ite_false]
     push_cast; field_simp; rw [hQa]; ring
 
 /-- Lemma 1 as the forward chain, odd branch: `#{u < R : W(2u+1) ≡ g} = R F(1 → g)`. -/
@@ -434,21 +434,21 @@ theorem fwd_count_odd (hp : Even p) (hcop : Nat.Coprime p q) (hq : 0 < q) (hqp :
   have hRb' : (p : ℚ) - q = 2 * b + 1 := by rw [← hRb, Nat.cast_sub hqp.le]
   have hR : (p : ℚ) - q ≠ 0 := by rw [hRb']; positivity
   rcases zmod2_cases g with rfl | rfl <;> cases s
-  · rw [h0, if_pos rfl, show (p - q - 1) / 2 = b by omega]
-    simp (config := {decide := true}) only [fwdProb, fwdEven, if_true, if_false]
+  · rw [h0, ite_eq_left rfl, show (p - q - 1) / 2 = b by omega]
+    simp (config := {decide := true}) only [fwdProb, fwdEven, ite_true, ite_false]
     rw [hRb, show (p : ℚ) - q - 1 = ((p : ℚ) - q) - 1 by ring, hRb']; field_simp; ring
-  · rw [h0, if_neg (by decide), show (p - q + 1) / 2 = b + 1 by omega]
-    simp (config := {decide := true}) only [fwdProb, fwdEven, if_true, if_false]
+  · rw [h0, ite_eq_right (by decide), show (p - q + 1) / 2 = b + 1 by omega]
+    simp (config := {decide := true}) only [fwdProb, fwdEven, ite_true, ite_false]
     rw [hRb, show (p : ℚ) - q + 1 = ((p : ℚ) - q) + 1 by ring, hRb']; push_cast; field_simp; ring
   · rw [show (∑ u ∈ range (p - q),
         if ((wythoff .plus p q (2 * (u : ℤ) + 1) : ℤ) : ZMod 2) = 1 then 1 else 0) = b + 1 by
-        rw [h0, if_pos rfl] at hsum; omega]
-    simp (config := {decide := true}) only [fwdProb, fwdEven, if_true, if_false]
+        rw [h0, ite_eq_left rfl] at hsum; omega]
+    simp (config := {decide := true}) only [fwdProb, fwdEven, ite_true, ite_false]
     rw [hRb, show (p : ℚ) - q - 1 = ((p : ℚ) - q) - 1 by ring, hRb']; push_cast; field_simp; ring
   · rw [show (∑ u ∈ range (p - q),
         if ((wythoff .minus p q (2 * (u : ℤ) + 1) : ℤ) : ZMod 2) = 1 then 1 else 0) = b by
-        rw [h0, if_neg (by decide)] at hsum; omega]
-    simp (config := {decide := true}) only [fwdProb, fwdEven, if_true, if_false]
+        rw [h0, ite_eq_right (by decide)] at hsum; omega]
+    simp (config := {decide := true}) only [fwdProb, fwdEven, ite_true, ite_false]
     rw [hRb, show (p : ℚ) - q + 1 = ((p : ℚ) - q) + 1 by ring, hRb']; field_simp; ring
 
 /-- **M1.**  The forward class counts follow the chain `F`. -/
@@ -646,15 +646,15 @@ theorem bwd_step (hp : Even p) (hcop : Nat.Coprime p q) (hq : 0 < q) (hqp : q < 
   generalize (if wythoffInv s p q c % 2 = 0 then (q : ℤ) else (p : ℤ) - q) = Q at hQ ⊢
   simp only [cast_add_two_mul]
   by_cases hc : ((wythoffInv s p q c : ℤ) : ZMod 2) = g
-  · rw [if_pos hc]
+  · rw [ite_eq_left hc]
     simp only [hc, true_and]
     change ∑ y ∈ range ((p / 2) ^ w.length), bwdInd s p q w (wythoffInv s p q c + 2 * Q * y) = _
     rw [sum_ap_two hB (bwdInd_periodic s hp hcop hq hqp w) _ _ hQ, emod_two_eq_val, hc]
     rfl
-  · rw [if_neg hc]
+  · rw [ite_eq_right hc]
     apply sum_eq_zero
     intro y _
-    rw [if_neg (fun h => hc h.1)]
+    rw [ite_eq_right (fun h => hc h.1)]
 
 /-- The number of `c < p` of parity `e` with an even preimage is `#{t < q : W(2t) ≡ e}`. -/
 theorem bwd_even_count (hp : Even p) (hq : 0 < q) (hqp : q < p) (e : ZMod 2) :
@@ -704,15 +704,15 @@ theorem bwd_count (hp : Even p) (hcop : Nat.Coprime p q) (hq : 0 < q) (hqp : q <
   have hQ : (q : ℚ) ≠ 0 := by positivity
   have key : (q : ℚ) * fwdProb s p q 0 e = r * bwdProb s p q e 0 := by
     rcases zmod2_cases e with rfl | rfl <;> cases s <;>
-      simp (config := {decide := true}) only [fwdProb, fwdEven, bwdProb, bwdEven, if_true,
-        if_false] <;> rw [hP] <;> field_simp <;> ring
+      simp (config := {decide := true}) only [fwdProb, fwdEven, bwdProb, bwdEven, ite_true,
+        ite_false] <;> rw [hP] <;> field_simp <;> ring
   rcases zmod2_cases g with rfl | rfl
   · rw [h0, hpr, key]
   · have hA : ((∑ t ∈ range (p / 2), if ((wythoffInv s p q (e.val + 2 * (t : ℤ)) : ℤ) : ZMod 2) = 1
         then 1 else 0 : ℕ) : ℚ) = r - (q : ℚ) * fwdProb s p q 0 e := by
       rw [← h0, eq_sub_iff_add_eq, ← Nat.cast_add, add_comm, hsum, hpr]
     rw [hA, key, hpr]
-    simp (config := {decide := true}) only [bwdProb, if_true, if_false]
+    simp (config := {decide := true}) only [bwdProb, ite_true, ite_false]
     ring
 
 /-- **M2.**  The backward class counts follow the chain `B`. -/
@@ -769,8 +769,8 @@ theorem cylInd_block {f : List (ZMod 2)} {T : ℤ}
       else 0 := by
   rw [cylInd, bwdInd, hfwd, cast_add_two_mul]
   by_cases h : (u : ZMod 2) = e ∧ fwdItin s p q u f.length = f
-  · rw [if_pos h]; simp only [h, true_and]
-  · rw [if_neg h]; rw [if_neg (fun h' => h ⟨h'.1, h'.2.1⟩)]
+  · rw [ite_eq_left h]; simp only [h, true_and]
+  · rw [ite_eq_right h]; rw [ite_eq_right (fun h' => h ⟨h'.1, h'.2.1⟩)]
 
 /-- Pulling a parity-and-forward condition out as the forward class count. -/
 theorem sum_fwd_cond (e : ZMod 2) (f : List (ZMod 2)) (K X : ℕ) :
@@ -831,10 +831,10 @@ theorem cylCount_markov (hp : Even p) (hcop : Nat.Coprime p q) (hq : 0 < q) (hqp
       congr 1
     simp only [hblk]
     by_cases hc : ((u : ℤ) : ZMod 2) = e ∧ fwdItin s p q u f.length = f
-    · simp only [if_pos hc]
+    · simp only [ite_eq_left hc]
       rw [sum_ap_two hB0 (bwdInd_periodic s hp hcop hq hqp b) _ _ hcop', emod_two_eq_val, hc.1]
       rfl
-    · simp only [if_neg hc, sum_const_zero]
+    · simp only [ite_eq_right hc, sum_const_zero]
   rw [cylCount_eq_sum, mul_comm (markovPeriod _ _ _ _) k, sum_mul_period hJ,
     show markovPeriod p q f.length b.length = 2 * (q * (p - q)) ^ f.length * (p / 2) ^ b.length
       from rfl, sum_range_mul_block, sum_congr rfl hinner, sum_fwd_cond]
@@ -1031,11 +1031,11 @@ theorem bwd_count_odd (hq : 0 < q) (hqp : q < p) (g : ZMod 2) :
     have : 0 < p := by omega
     positivity
   rcases zmod2_cases g with rfl | rfl
-  · rw [h0]; simp only [iidBwd, if_true]; field_simp
+  · rw [h0]; simp only [iidBwd, ite_true]; field_simp
   · have : (∑ c ∈ range p, (if ((wythoffInv s p q c : ℤ) : ZMod 2) = 1 then 1 else 0)) = p - q := by
       omega
     rw [this, Nat.cast_sub hqp.le]
-    simp (config := {decide := true}) only [iidBwd, if_false]
+    simp (config := {decide := true}) only [iidBwd, ite_false]
     field_simp
 
 theorem isCoprime_two_piece_pow (hp : Odd p) (hcop : Nat.Coprime p q) (hqp : q < p) (c : ℤ)
@@ -1061,15 +1061,15 @@ theorem bwd_step_odd (hp : Odd p) (hcop : Nat.Coprime p q) (hq : 0 < q) (hqp : q
   generalize (if wythoffInv s p q c % 2 = 0 then (q : ℤ) else (p : ℤ) - q) = Q at hQ ⊢
   simp only [cast_add_two_mul]
   by_cases hc : ((wythoffInv s p q c : ℤ) : ZMod 2) = g
-  · rw [if_pos hc]
+  · rw [ite_eq_left hc]
     simp only [hc, true_and]
     change ∑ y ∈ range (p ^ w.length), bwdInd s p q w (wythoffInv s p q c + 2 * Q * y) = _
     rw [sum_ap hB (bwdInd_periodic_gen s hq hqp w) _ _ hQ]
     rfl
-  · rw [if_neg hc]
+  · rw [ite_eq_right hc]
     apply sum_eq_zero
     intro y _
-    rw [if_neg (fun h => hc h.1)]
+    rw [ite_eq_right (fun h => hc h.1)]
 
 /-- **M2, odd `p`.**  The backward counts follow the i.i.d. law `(q/p, R/p)`. -/
 theorem bwdCountOdd_eq (hp : Odd p) (hcop : Nat.Coprime p q) (hq : 0 < q) (hqp : q < p) :
@@ -1148,10 +1148,10 @@ theorem cylCount_iid (hp : Odd p) (hcop : Nat.Coprime p q) (hq : 0 < q) (hqp : q
       congr 1
     simp only [hblk]
     by_cases hc : ((u : ℤ) : ZMod 2) = e ∧ fwdItin s p q u f.length = f
-    · simp only [if_pos hc]
+    · simp only [ite_eq_left hc]
       rw [sum_ap hB0 (bwdInd_periodic_gen s hq hqp b) _ _ hcop']
       rfl
-    · simp only [if_neg hc, sum_const_zero]
+    · simp only [ite_eq_right hc, sum_const_zero]
   rw [cylCount_eq_sum, mul_comm (iidPeriod _ _ _ _) k, sum_mul_period hJ,
     show iidPeriod p q f.length b.length =
       2 * (2 ^ f.length * (q * (p - q)) ^ f.length) * p ^ b.length by
@@ -1239,7 +1239,7 @@ theorem tenThirds_dependent :
   rw [h 0 [0] [0] (by decide), h 1 [0] [0] (by decide), h 0 [0] [] (by decide),
     h 1 [0] [] (by decide), h 0 [] [0] (by decide), h 1 [] [0] (by decide)] at h'
   simp (config := {decide := true}) only [wordWeight, fwdProb, fwdEven, bwdProb, bwdEven,
-    if_true, if_false] at h'
+    ite_true, ite_false] at h'
   norm_num at h'
 
 /-- **(ratified, Theorem M, odd `p`).**  The i.i.d. law: every forward step and the parity of `x`

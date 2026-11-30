@@ -246,18 +246,18 @@ private theorem scaleCutSourceIndex?_spec {n : ℕ} {i : ScaleCutIndex}
   classical
   unfold scaleCutSourceIndex? at hi
   by_cases h : n ∈ Set.range ScaleCutIndex.source
-  · rw [dif_pos h] at hi
+  · rw [dite_eq_left h] at hi
     have hchosen : (Classical.choose h).source = n := Classical.choose_spec h
     have hei : Classical.choose h = i := Option.some.inj hi
     rwa [hei] at hchosen
-  · rw [dif_neg h] at hi
+  · rw [dite_eq_right h] at hi
     simp at hi
 
 private theorem scaleCutSourceIndex?_isSome {n : ℕ}
     (hn : n ∈ Set.range ScaleCutIndex.source) : ∃ i, scaleCutSourceIndex? n = some i := by
   classical
   unfold scaleCutSourceIndex?
-  simp only [dif_pos hn, Option.some.injEq, exists_eq']
+  simp only [dite_eq_left hn, Option.some.injEq, exists_eq']
 
 private noncomputable def scaleCutSourceCode (n : ℕ) : Option ((ℕ × ℕ) × ScaleCutSide) :=
   (scaleCutSourceIndex? n).map fun i => ((i.level, i.rep), i.side)

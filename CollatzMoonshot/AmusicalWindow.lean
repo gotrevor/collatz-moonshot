@@ -452,11 +452,11 @@ theorem count_amusicalBackwardWord_eq (L : ℕ) (w : Fin L → Bool) :
     rw [count_congr' hE, count_congr' hO1, count_congr' hO2, Fin.card_filter_univ_succ]
     cases b
     · simp only [true_and, Bool.false_eq_true, false_and, Fin.cons_zero, Fin.cons_succ,
-        if_false, count_false']
+        ite_false, count_false']
       rw [key 2 0 ⟨-1, 1, by norm_num⟩]
       simp
     · simp only [true_and, Bool.true_eq_false, false_and, Fin.cons_zero, Fin.cons_succ,
-        if_true, count_false']
+        ite_true, count_false']
       rw [key 4 1 ⟨1, -1, by norm_num⟩, key 4 3 ⟨1, -1, by norm_num⟩]
       ring
 

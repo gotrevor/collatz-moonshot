@@ -196,7 +196,7 @@ private theorem periodic_strip_two (t M : ℕ) (hM : M ≠ 0)
   have hinput : S (n + amusicalForwardPeriod t n * q) = S n := by
     have hp := hper.int_mul (c * k) n
     rw [show ((c * k : ℤ) : ℤ) = c * k by rfl] at hp
-    convert hp using 1 <;> dsimp [q] <;> rw [hc, hdecomp] <;> ring
+    convert hp using 1; dsimp [q]; rw [hc, hdecomp]; ring
   have hout : S (amusical^[t] n + 3 ^ t * q) = S (amusical^[t] n) := by
     calc
       S (amusical^[t] n + 3 ^ t * q) =
@@ -242,7 +242,7 @@ private theorem periodic_strip_three (t M : ℕ) (hM : M ≠ 0)
   have hinput : S (n + (3 : ℤ) ^ t * q) = S n := by
     have hp := hper.int_mul (c * k) n
     rw [show ((c * k : ℤ) : ℤ) = c * k by rfl] at hp
-    convert hp using 1 <;> dsimp [q] <;> rw [hc, hdecomp] <;> ring
+    convert hp using 1; dsimp [q]; rw [hc, hdecomp]; ring
   have hinvBack : ∀ z, S (amusicalInv^[t] z) = S z := by
     intro z
     have hz := hinv (amusicalInv^[t] z)
@@ -371,9 +371,9 @@ private theorem constant_of_periodic_coprime_two_three (m N : ℕ) (hm : 0 < m)
         _ = S (1 + 3 ^ (k + 1) * q) := by rw [amusical_iterate_allA]
     have hout' : S ((1 + 3 ^ (k + 1) * q) + δ) =
         S (1 + 3 ^ (k + 1) * q) := by
-      convert hout using 1 <;> dsimp [δ] <;> ring
+      convert hout using 1; dsimp [δ]; ring
     have hy : 1 + (3 : ℤ) ^ (k + 1) * q ≡ y [ZMOD N] := by
-      convert hq.add_left 1 using 1 <;> ring
+      convert hq.add_left 1 using 1; ring
     calc
       S (y + δ) = S ((1 + 3 ^ (k + 1) * q) + δ) :=
         by simpa using periodic_eq_of_modEq hper (hy.add_right δ).symm 0

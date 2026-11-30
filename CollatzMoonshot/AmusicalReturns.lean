@@ -209,7 +209,7 @@ theorem orbitMinNat_le_of_nonneg_mem {x y : ℤ} (hy0 : 0 ≤ y)
     rwa [Int.toNat_of_nonneg hy0]
   have hle : Nat.find hex ≤ y.toNat := Nat.find_min' hex hymem
   unfold orbitMinNat minNatOf
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   rw [← Int.toNat_of_nonneg hy0]
   exact_mod_cast hle
 
@@ -521,12 +521,12 @@ theorem exits_eq_strictMinima (X : ℕ) :
     let visits : Finset ℕ :=
       (finite_forward_visits_below (m := m) (X := X) hm'.2).toFinset
     have hzero : 0 ∈ visits := by
-      simp only [visits, Set.Finite.mem_toFinset, Set.mem_setOf_eq]
+      simp only [visits, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
       simpa using hmIcc.2
     let t : ℕ := visits.max' ⟨0, hzero⟩
     have htmem : t ∈ visits := Finset.max'_mem visits ⟨0, hzero⟩
     have htX : (amusicalPerm ^ (t : ℤ)) (m : ℤ) ≤ X := by
-      simpa only [visits, Set.Finite.mem_toFinset, Set.mem_setOf_eq] using htmem
+      simpa only [visits, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] using htmem
     have htpos : 0 < (amusicalPerm ^ (t : ℤ)) (m : ℤ) :=
       amusicalPerm_zpow_pos t (by exact_mod_cast hmIcc.1)
     let n : ℕ := ((amusicalPerm ^ (t : ℤ)) (m : ℤ)).toNat
@@ -548,7 +548,7 @@ theorem exits_eq_strictMinima (X : ℕ) :
         rw [Nat.cast_add, add_comm, zpow_add, Equiv.Perm.mul_apply, ← hncast]
         exact hjX
       have hsumMem : t + j ∈ visits := by
-        simpa only [visits, Set.Finite.mem_toFinset, Set.mem_setOf_eq] using hsumX
+        simpa only [visits, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] using hsumX
       have hmax := Finset.le_max' visits (t + j) hsumMem
       omega
     refine ⟨n, hnmem, ?_⟩
@@ -613,7 +613,7 @@ theorem exists_denseLinearReturns_of_finitelyManyOrbits (h : ¬ AmusicalInfinite
     have hg : ∀ n ∈ A, (amusicalPerm ^ g n) x = n := by
       intro n hn
       have hn' : (n : ℤ) ∈ amusicalOrbit x := (Finset.mem_filter.1 hn).2
-      simp only [g, dif_pos hn']
+      simp only [g, dite_eq_left hn']
       exact Classical.choose_spec hn'
     have hginj : Set.InjOn g A := by
       intro a ha b hb hab
@@ -686,12 +686,12 @@ theorem amusical_local_defect_bound {z : ℤ} (hz : 2 ≤ z) :
   by_cases heven : z % 2 = 0
   · have hU : 2 * amusical z = 3 * z := by
       unfold amusical
-      split_ifs <;> omega
+      split_ifs; omega
     have hratio : (amusical z : ℝ) / z = 3 / 2 := by
       have hUR : (2 : ℝ) * amusical z = 3 * z := by exact_mod_cast hU
       field_simp
       linarith
-    simp only [heven, if_pos, Nat.cast_one, one_mul, hratio]
+    simp only [heven, ite_eq_left, Nat.cast_one, one_mul, hratio]
     rw [Real.log_div (by norm_num : (3 : ℝ) ≠ 0) (by norm_num : (2 : ℝ) ≠ 0)]
     simp
     linarith
@@ -705,7 +705,7 @@ theorem amusical_local_defect_bound {z : ℤ} (hz : 2 ≤ z) :
     by_cases hfour : z % 4 = 1
     · have hU : 4 * amusical z = 3 * z + 1 := by
         unfold amusical
-        split_ifs <;> omega
+        split_ifs; omega
       have hUreal : (amusical z : ℝ) = (3 * (z : ℝ) + 1) / 4 := by
         have hUR : (4 : ℝ) * amusical z = 3 * z + 1 := by exact_mod_cast hU
         linarith
@@ -719,7 +719,7 @@ theorem amusical_local_defect_bound {z : ℤ} (hz : 2 ≤ z) :
           Real.log_div hnum0 hden0,
           Real.log_mul (by norm_num : (3 : ℝ) ≠ 0) hz0, hlog4]
         ring
-      simp only [heven, if_false, Nat.cast_ofNat]
+      simp only [heven, ite_false, Nat.cast_ofNat]
       rw [heq]
       have hqpos : (0 : ℝ) < (3 * (z : ℝ) + 1) / (3 * z) := by positivity
       have hqone : (1 : ℝ) ≤ (3 * (z : ℝ) + 1) / (3 * z) := by
@@ -737,7 +737,7 @@ theorem amusical_local_defect_bound {z : ℤ} (hz : 2 ≤ z) :
           nlinarith
     · have hU : 4 * amusical z = 3 * z - 1 := by
         unfold amusical
-        split_ifs <;> omega
+        split_ifs; omega
       have hUreal : (amusical z : ℝ) = (3 * (z : ℝ) - 1) / 4 := by
         have hUR : (4 : ℝ) * amusical z = 3 * z - 1 := by exact_mod_cast hU
         linarith
@@ -751,7 +751,7 @@ theorem amusical_local_defect_bound {z : ℤ} (hz : 2 ≤ z) :
           Real.log_div hnum0 hden0,
           Real.log_mul (by norm_num : (3 : ℝ) ≠ 0) hz0, hlog4]
         ring
-      simp only [heven, if_false, Nat.cast_ofNat]
+      simp only [heven, ite_false, Nat.cast_ofNat]
       rw [heq]
       have hqpos : (0 : ℝ) < (3 * (z : ℝ) - 1) / (3 * z) := by
         exact div_pos (by linarith) (by linarith)

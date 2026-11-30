@@ -40,6 +40,8 @@ given undecidability of halting for the machines.
    literature input `HaltingUndecidable`, and `not_computable_sameCycle`.
 -/
 
+noncomputable section
+
 namespace CollatzMoonshot.RcwaSameOrbit
 
 open CollatzMoonshot.RcwaEngineGen
@@ -388,7 +390,7 @@ noncomputable def ofInjective {α β : Type*} (f : α → Option β)
       · cases h; exact hb.choose_spec
     · intro h
       have hb : ∃ a, f a = some b := ⟨a, h⟩
-      rw [dif_pos hb, hf _ _ _ hb.choose_spec h]
+      rw [dite_eq_left hb, hf _ _ _ hb.choose_spec h]
 
 /-- Under determinism every firing rule gives the step. -/
 theorem step_eq_of_fires {R : List Rule} (hdet : Deterministic R) {ρ : Rule} (hρ : ρ ∈ R)
@@ -496,7 +498,7 @@ theorem F_eq_some_iff {j : ℕ} (hj : 1 ≤ j) {R : List Rule} (hR : Fits j R) {
     F j R n = some m ↔
       InEngine j m ∧ junk j m = junk j n ∧ step R (decode j n) = some (decode j m) := by
   unfold F step
-  rw [if_pos hn]
+  rw [ite_eq_left hn]
   cases h : R.find? (fun ρ => decide (ρ.Fires (decode j n))) with
   | none => simp
   | some ρ =>
@@ -573,6 +575,7 @@ structure IsHighway (j : ℕ) (R : List Rule) (hw : List (ℤ × ℤ)) : Prop wh
   disjoint : hw.Pairwise fun a b => ∀ n, ¬ (InClass a n ∧ InClass b n)
   cover : ∀ n, n ∈ Line j R ↔ ∃ rm ∈ hw, InClass rm n
 
+attribute [local instance 2000] instBEqOfDecidableEq in
 /-- The index of the first class of `hw` containing `n`. -/
 def hwIdx (hw : List (ℤ × ℤ)) (n : ℤ) : ℕ :=
   hw.findIdx fun rm => n % rm.2 == rm.1 % rm.2
@@ -592,6 +595,7 @@ class to `r_0 + m_0 (t + 1)`. -/
 def hwNext (hw : List (ℤ × ℤ)) (n : ℤ) : ℤ :=
   hwPoint hw (hwPos hw n + 1)
 
+attribute [local instance 2000] instBEqOfDecidableEq instLawfulBEq in
 theorem inClass_iff (rm : ℤ × ℤ) (n : ℤ) :
     InClass rm n ↔ (n % rm.2 == rm.1 % rm.2) = true := by
   simp [InClass, Int.ModEq]
@@ -1022,7 +1026,7 @@ theorem Good.tauPt_spec {j : ℕ} {M : Machine} {hw : List (ℤ × ℤ)} (h : Go
     (hx : InEngine j x) :
     InEngine j (tauPt j M x) ∧ decode j (tauPt j M x) = (M.pairFn (phase j x), C1 j x, C2 j x) ∧
       junk j (tauPt j M x) = junk j x := by
-  rw [tauPt, if_pos hx]
+  rw [tauPt, ite_eq_left hx]
   exact decode_move_zero h.one_le hx (h.pairFn_lt_ord (phase_lt_ord h.one_le hx))
 
 theorem Good.tauPt_mem {j : ℕ} {M : Machine} {hw : List (ℤ × ℤ)} (h : Good j M hw)
@@ -1034,7 +1038,7 @@ theorem Good.tauPt_mem {j : ℕ} {M : Machine} {hw : List (ℤ × ℤ)} (h : Goo
     right
     rw [h1]
     exact (h.pair_sink (decode j x.1)).1 (h.isSink_of_snk x hx)
-  · left; rwa [tauPt, if_neg hx]
+  · left; rwa [tauPt, ite_eq_right hx]
 
 theorem Good.tauPt_bijective {j : ℕ} {M : Machine} {hw : List (ℤ × ℤ)} (h : Good j M hw) :
     Function.Bijective (fun x : Snk h.eng => (⟨tauPt j M x.1, h.tauPt_mem x⟩ : Src h.eng)) := by
@@ -1051,9 +1055,9 @@ theorem Good.tauPt_bijective {j : ℕ} {M : Machine} {hw : List (ℤ × ℤ)} (h
       obtain ⟨hp, hc1, hc2⟩ := hy1
       refine decode_inj hj hx hy ?_ (hx2.symm.trans hy2)
       rw [decode, decode, h.wf.pairFn_injective hp, hc1, hc2]
-    · have := (h.tauPt_spec hx).1; rw [he, tauPt, if_neg hy] at this; exact absurd this hy
-    · have := (h.tauPt_spec hy).1; rw [← he, tauPt, if_neg hx] at this; exact absurd this hx
-    · rwa [tauPt, tauPt, if_neg hx, if_neg hy] at he
+    · have := (h.tauPt_spec hx).1; rw [he, tauPt, ite_eq_right hy] at this; exact absurd this hy
+    · have := (h.tauPt_spec hy).1; rw [← he, tauPt, ite_eq_right hx] at this; exact absurd this hx
+    · rwa [tauPt, tauPt, ite_eq_right hx, ite_eq_right hy] at he
   · by_cases hy : InEngine j y.1
     · have hsrc : IsSource M.rules (decode j y.1) := by
         have := (engine_symm_eq_none_iff _ _ _).1 y.2
@@ -1075,7 +1079,7 @@ theorem Good.tauPt_bijective {j : ℕ} {M : Machine} {hw : List (ℤ × ℤ)} (h
     · have hxs : h.eng y.1 = none := F_of_not_inEngine j M.rules hy
       refine ⟨⟨y.1, hxs⟩, Subtype.ext ?_⟩
       show tauPt j M y.1 = y.1
-      rw [tauPt, if_neg hy]
+      rw [tauPt, ite_eq_right hy]
 
 /-- The sink-to-source pairing `τ`. -/
 noncomputable def Good.tau {j : ℕ} {M : Machine} {hw : List (ℤ × ℤ)} (h : Good j M hw) :
@@ -1473,7 +1477,7 @@ theorem Good.endToStart {j : ℕ} {M : Machine} {hw : List (ℤ × ℤ)} (h : Go
     cases n with
     | zero =>
       rw [fwd_zero, Option.some.injEq] at hst
-      rw [← hst, tauPt, if_neg hs]
+      rw [← hst, tauPt, ite_eq_right hs]
     | succ n => rw [fwd_succ_of_none hF] at hst; cases hst
 
 theorem Good.complete_inl {j : ℕ} {M : Machine} {hw : List (ℤ × ℤ)} (h : Good j M hw) (x : ℤ) :

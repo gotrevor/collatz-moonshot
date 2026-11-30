@@ -68,7 +68,7 @@ theorem not_periodic_of_selfSimilar (C : Finset (ZMod 2)[X])
   have hcz := hdeg c hc
   simp only [iterate_zero, id_eq] at hz1
   have hsq : ((twinU^[j₁] z) ^ 2 + c).natDegree = 2 * (twinU^[j₁] z).natDegree := by
-    rw [natDegree_add_eq_left_of_natDegree_lt] <;> rw [natDegree_pow] <;> omega
+    rw [natDegree_add_eq_left_of_natDegree_lt] <;> rw [natDegree_pow]; omega
   have := hbound a
   rw [ha, hsq] at this
   omega

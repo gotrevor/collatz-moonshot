@@ -108,17 +108,14 @@ theorem exists_isT2Invariant_of_empirical (x : ℤ_[2]) :
   refine ⟨μ, ?_⟩
   rw [isT2Invariant_iff_map_eq]
   -- (empiricalPM x (ψ k)).map T2 → μ.map T2 by continuity of pushforward
-  have hmap_cont : Tendsto (fun k => (empiricalPM x (ψ k)).map
-      (continuous_T2.measurable.aemeasurable)) atTop
-      (𝓝 (μ.map (continuous_T2.measurable.aemeasurable))) :=
+  have hmap_cont : Tendsto (fun k => (empiricalPM x (ψ k)).map T2) atTop
+      (𝓝 (μ.map T2)) :=
     ProbabilityMeasure.tendsto_map_of_tendsto_of_continuous _ _ hψ_tendsto continuous_T2
   -- (empiricalPM x (ψ k)).map T2 → μ by the telescoping / integral characterisation
-  have hmap_int : Tendsto (fun k => (empiricalPM x (ψ k)).map
-      (continuous_T2.measurable.aemeasurable)) atTop (𝓝 μ) := by
+  have hmap_int : Tendsto (fun k => (empiricalPM x (ψ k)).map T2) atTop (𝓝 μ) := by
     rw [ProbabilityMeasure.tendsto_iff_forall_integral_tendsto]
     intro f
-    have hchange : ∀ k, ∫ ω, f ω ∂((empiricalPM x (ψ k)).map
-        (continuous_T2.measurable.aemeasurable) : Measure ℤ_[2])
+    have hchange : ∀ k, ∫ ω, f ω ∂((empiricalPM x (ψ k)).map T2 : Measure ℤ_[2])
         = ∫ ω, f (T2 ω) ∂(empiricalPM x (ψ k) : Measure ℤ_[2]) := by
       intro k
       rw [ProbabilityMeasure.toMeasure_map]
@@ -151,9 +148,9 @@ theorem exists_isT2Invariant_of_empirical (x : ℤ_[2]) :
           simpa using hinv.mul_const (2 * ‖f‖)
       exact hnull.comp hψ_mono.tendsto_atTop
     simpa using ha.add hd
-  have huniq : μ.map (continuous_T2.measurable.aemeasurable) = μ :=
+  have huniq : μ.map T2 = μ :=
     tendsto_nhds_unique hmap_cont hmap_int
-  rw [← ProbabilityMeasure.toMeasure_map μ (continuous_T2.measurable.aemeasurable), huniq]
+  rw [← ProbabilityMeasure.toMeasure_map μ (f := T2), huniq]
 
 /-! ## Support of the empirical/cluster measure on the orbit closure (M2′ piece)
 
@@ -209,16 +206,13 @@ theorem cluster_isT2Invariant_orbitClosure (n : ℕ) {φ : ℕ → ℕ}
   refine ⟨?_, ?_⟩
   · -- Invariance via the Krylov–Bogolyubov telescoping.
     rw [isT2Invariant_iff_map_eq]
-    have hmap_cont : Tendsto (fun k => (empiricalPM x (φ k)).map
-        (continuous_T2.measurable.aemeasurable)) atTop
-        (𝓝 (μ.map (continuous_T2.measurable.aemeasurable))) :=
+    have hmap_cont : Tendsto (fun k => (empiricalPM x (φ k)).map T2) atTop
+        (𝓝 (μ.map T2)) :=
       ProbabilityMeasure.tendsto_map_of_tendsto_of_continuous _ _ hconv continuous_T2
-    have hmap_int : Tendsto (fun k => (empiricalPM x (φ k)).map
-        (continuous_T2.measurable.aemeasurable)) atTop (𝓝 μ) := by
+    have hmap_int : Tendsto (fun k => (empiricalPM x (φ k)).map T2) atTop (𝓝 μ) := by
       rw [ProbabilityMeasure.tendsto_iff_forall_integral_tendsto]
       intro f
-      have hchange : ∀ k, ∫ ω, f ω ∂((empiricalPM x (φ k)).map
-          (continuous_T2.measurable.aemeasurable) : Measure ℤ_[2])
+      have hchange : ∀ k, ∫ ω, f ω ∂((empiricalPM x (φ k)).map T2 : Measure ℤ_[2])
           = ∫ ω, f (T2 ω) ∂(empiricalPM x (φ k) : Measure ℤ_[2]) := by
         intro k
         rw [ProbabilityMeasure.toMeasure_map]
@@ -251,9 +245,9 @@ theorem cluster_isT2Invariant_orbitClosure (n : ℕ) {φ : ℕ → ℕ}
             simpa using hinv.mul_const (2 * ‖f‖)
         exact hnull.comp hφ
       simpa using ha.add hd
-    have huniq : μ.map (continuous_T2.measurable.aemeasurable) = μ :=
+    have huniq : μ.map T2 = μ :=
       tendsto_nhds_unique hmap_cont hmap_int
-    rw [← ProbabilityMeasure.toMeasure_map μ (continuous_T2.measurable.aemeasurable), huniq]
+    rw [← ProbabilityMeasure.toMeasure_map μ (f := T2), huniq]
   · -- Support: closed-set Portmanteau carries the full empirical mass to the limit.
     have hclosed : IsClosed (orbitClosure n) := isClosed_closure
     have hlimsup := ProbabilityMeasure.limsup_measure_closed_le_of_tendsto hconv hclosed
@@ -287,7 +281,7 @@ theorem T2_iterate_natCast_mem_oddSetZ2 (n k : ℕ) :
     T2^[k] (n : ℤ_[2]) ∈ oddSetZ2 ↔ step^[k] n % 2 = 1 := by
   rw [T2_iterate_natCast]
   unfold oddSetZ2
-  rw [Set.mem_compl_iff, Set.mem_setOf_eq, two_dvd_natCast_iff]
+  rw [Set.mem_compl_iff, Set.mem_ofPred_eq, two_dvd_natCast_iff]
   omega
 
 /-- **The frequency link.**  The empirical odd-mass is exactly the odd-step count over `N`
@@ -305,9 +299,9 @@ theorem empiricalMeasure_oddSetZ2 (n : ℕ) (N : ℕ) :
     rw [Measure.dirac_apply' _ hmeas]
     by_cases h : step^[k] n % 2 = 1
     · rw [Set.indicator_of_mem ((T2_iterate_natCast_mem_oddSetZ2 n k).mpr h), Pi.one_apply,
-        if_pos h]
+        ite_eq_left h]
     · rw [Set.indicator_of_notMem (fun hc => h ((T2_iterate_natCast_mem_oddSetZ2 n k).mp hc)),
-        if_neg h]
+        ite_eq_right h]
   simp_rw [hterm]
   induction N with
   | zero => simp

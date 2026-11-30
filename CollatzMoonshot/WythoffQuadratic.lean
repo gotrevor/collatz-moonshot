@@ -80,32 +80,33 @@ variable {r : ℕ}
 /-- **(ratified).**  Even branch. -/
 theorem wq_two_mul (r : ℕ) (k : ℤ) : wq r (2 * k) = 2 * r * k + sfl r k := by
   unfold wq
-  rw [if_pos (by omega), show 2 * k / 2 = k by omega]
+  rw [ite_eq_left (by omega), show 2 * k / 2 = k by omega]
   ring
 
 /-- **(ratified).**  Odd branch. -/
 theorem wq_two_mul_sub_one (r : ℕ) (k : ℤ) : wq r (2 * k - 1) = 2 * r * k - sfl r k - 1 := by
   unfold wq
-  rw [if_neg (by omega), show (2 * k - 1 + 1) / 2 = k by omega]
+  rw [ite_eq_right (by omega), show (2 * k - 1 + 1) / 2 = k by omega]
   ring
 
 /-- **(ratified).**  Partner, even branch. -/
 theorem wqp_two_mul (r : ℕ) (k : ℤ) : wqp r (2 * k) = 2 * r * k - sfl r k - 1 := by
   unfold wqp
-  rw [if_pos (by omega), show 2 * k / 2 = k by omega]
+  rw [ite_eq_left (by omega), show 2 * k / 2 = k by omega]
   ring
 
 /-- **(ratified).**  Partner, odd branch. -/
 theorem wqp_two_mul_sub_one (r : ℕ) (k : ℤ) : wqp r (2 * k - 1) = 2 * r * k + sfl r k := by
   unfold wqp
-  rw [if_neg (by omega), show (2 * k - 1 + 1) / 2 = k by omega]
+  rw [ite_eq_right (by omega), show (2 * k - 1 + 1) / 2 = k by omega]
   ring
 
 /-- **(ratified).**  The partner is `wq` precomposed with the involution `2k ↔ 2k − 1`. -/
 theorem wqp_eq_wq (r : ℕ) (n : ℤ) : wqp r n = wq r (if n % 2 = 0 then n - 1 else n + 1) := by
   obtain ⟨k, rfl | rfl⟩ : ∃ k, n = 2 * k ∨ n = 2 * k - 1 := ⟨(n + 1) / 2, by omega⟩
-  · rw [if_pos (by omega), wqp_two_mul, wq_two_mul_sub_one]
-  · rw [if_neg (by omega), show 2 * k - 1 + 1 = 2 * k by ring, wqp_two_mul_sub_one, wq_two_mul]
+  · rw [ite_eq_left (by omega), wqp_two_mul, wq_two_mul_sub_one]
+  · rw [ite_eq_right (by omega), show 2 * k - 1 + 1 = 2 * k by ring, wqp_two_mul_sub_one,
+      wq_two_mul]
 
 /-- The radicand `r² − r` is nonnegative for every natural `r`. -/
 lemma radicand_nonneg (r : ℕ) : (0 : ℝ) ≤ (r : ℝ) ^ 2 - r := by

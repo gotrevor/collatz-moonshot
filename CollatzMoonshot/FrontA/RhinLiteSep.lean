@@ -519,7 +519,7 @@ theorem crossover_exp_436_141000 (k : ℕ) (hk : 141000 ≤ k) :
   have : ((141000 : ℝ) ^ 436) * (2 * (396 ^ 6000 / 5 ^ 6000 * 6 ^ 436)) * 5 ^ 6000
       = 2 * 141000 ^ 436 * 396 ^ 6000 * 6 ^ 436 := by
     field_simp
-  nlinarith [this, hR, h5]
+  exact le_of_mul_le_mul_right (by rw [this]; exact hR) h5
 
 /-! ### The finite range through convergent brackets of `log₂3` -/
 

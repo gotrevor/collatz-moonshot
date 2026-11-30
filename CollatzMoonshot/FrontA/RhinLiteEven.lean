@@ -27,10 +27,10 @@ theorem coeff_comp_neg_X (p : ℚ[X]) (k : ℕ) :
       rw [monomial_comp, coeff_C_mul,
         show (-X : ℚ[X]) ^ n = C ((-1 : ℚ) ^ n) * X ^ n by
           rw [neg_eq_neg_one_mul, mul_pow]; simp,
-        coeff_C_mul, coeff_X_pow, coeff_monomial]
+        coeff_C_mul, coeff_X_pow, coeff_monomial, Finsupp.single_apply]
       by_cases h : n = k
       · subst h; simp [mul_comm]
-      · rw [if_neg h, if_neg (by simpa [eq_comm] using h)]; ring
+      · rw [ite_eq_right h, ite_eq_right (by simpa [eq_comm] using h)]; ring
 
 /-- The original index on the even Rhin-lite subsequence. -/
 def rhinLiteEvenIndex (t : ℕ) : ℕ := 2 * rhinLiteScale * t
@@ -158,9 +158,14 @@ open MeasureTheory
 
 /-- The absolute kernel is a continuous real function. -/
 theorem continuous_rhinLiteKernelAbs : Continuous rhinLiteKernelAbs := by
-  unfold rhinLiteKernelAbs rhinLiteFactor1 rhinLiteFactor2 rhinLiteFactor3 rhinLiteFactor4
-    rhinLiteFactor5 rhinLiteFactor6
-  fun_prop
+  have c1 : Continuous rhinLiteFactor1 := by unfold rhinLiteFactor1; fun_prop
+  have c2 : Continuous rhinLiteFactor2 := by unfold rhinLiteFactor2; fun_prop
+  have c3 : Continuous rhinLiteFactor3 := by unfold rhinLiteFactor3; fun_prop
+  have c4 : Continuous rhinLiteFactor4 := by unfold rhinLiteFactor4; fun_prop
+  have c5 : Continuous rhinLiteFactor5 := by unfold rhinLiteFactor5; fun_prop
+  have c6 : Continuous rhinLiteFactor6 := by unfold rhinLiteFactor6; fun_prop
+  exact (((((c1.abs.pow _).mul (c2.abs.pow _)).mul (c3.abs.pow _)).mul (c4.abs.pow _)).mul
+    (c5.abs.pow _)).mul (c6.abs.pow _)
 
 /-- The normalized even integrand is continuous on `[2,4]`. -/
 theorem continuousOn_rhinLiteEvenNormalized (t : ℕ) :
@@ -205,6 +210,8 @@ theorem rhinLiteKernelAbs_pos {x : ℝ}
   have a4 := abs_pos.mpr h4; have a5 := abs_pos.mpr h5; have a6 := abs_pos.mpr h6
   positivity
 
+-- v4.36.0 port: this non-module file sees `Real` bodies (cookbook D); proof unchanged.
+set_option maxRecDepth 20000 in
 /-- The normalized even integrand is strictly positive wherever all six factors are nonzero
 (and `x > 0`). -/
 theorem rhinLiteEvenNormalized_pos (t : ℕ) {x : ℝ} (hx : 0 < x)

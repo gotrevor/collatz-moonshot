@@ -102,7 +102,7 @@ a faithful rendering of Rozier--Terracol Theorem 3.2.
 theorem tstep_two_pow_succ_mul (x i : ℕ) : tstep (2 ^ (i + 1) * x) = 2 ^ i * x := by
   have h2 : 2 ^ (i + 1) * x = 2 * (2 ^ i * x) := by rw [pow_succ]; ring
   rw [h2]; unfold tstep
-  rw [if_pos (by omega), Nat.mul_div_cancel_left _ (by norm_num)]
+  rw [ite_eq_left (by omega), Nat.mul_div_cancel_left _ (by norm_num)]
 
 /-- The first `k` shortcut steps from `2^k x` are pure halvings. -/
 theorem tstep_iterate_two_pow_mul_le (x : ℕ) :
@@ -761,7 +761,7 @@ theorem step_iterate_two_pow_mul (x k : ℕ) : step^[k] (2 ^ k * x) = x := by
     have hstep : step (2 ^ (i + 1) * x) = 2 ^ i * x := by
       have h2 : 2 ^ (i + 1) * x = 2 * (2 ^ i * x) := by rw [pow_succ]; ring
       rw [h2]; unfold step
-      rw [if_pos (by omega), Nat.mul_div_cancel_left _ (by norm_num)]
+      rw [ite_eq_left (by omega), Nat.mul_div_cancel_left _ (by norm_num)]
     rw [Function.iterate_succ_apply, hstep, ih]
 
 /-- A divergent orbit's `2^k`-fold blow-up still diverges. -/
@@ -779,7 +779,7 @@ theorem step_le_shortcut (s i : ℕ) : ∃ j, step^[i] s ≤ 3 * tstep^[j] s + 1
   have epeak : ∀ x : ℕ, x % 2 = 1 → step (3 * x + 1) = tstep x := by
     intro x hx
     unfold step tstep
-    rw [if_pos (by omega), if_neg (by omega)]
+    rw [ite_eq_left (by omega), ite_eq_right (by omega)]
   suffices h : ∀ i, ∃ j,
       step^[i] s = tstep^[j] s ∨ (tstep^[j] s % 2 = 1 ∧ step^[i] s = 3 * tstep^[j] s + 1) by
     obtain ⟨j, hj⟩ := h i
@@ -798,7 +798,7 @@ theorem step_le_shortcut (s i : ℕ) : ∃ j, step^[i] s ≤ 3 * tstep^[j] s + 1
       · -- x odd: step x = 3x+1 (the peak)
         refine ⟨j, Or.inr ⟨Nat.odd_iff.mp ho, ?_⟩⟩
         rw [Function.iterate_succ_apply', h]
-        unfold step; rw [if_neg (by simp [Nat.odd_iff.mp ho])]
+        unfold step; rw [ite_eq_right (by simp [Nat.odd_iff.mp ho])]
     · -- step^[p] s = 3x+1 with x odd; step(3x+1) = tstep x = tstep^[j+1] s
       refine ⟨j + 1, Or.inl ?_⟩
       rw [Function.iterate_succ_apply', h, epeak _ hodd, Function.iterate_succ_apply']
@@ -897,7 +897,7 @@ theorem tstep_iterate_pos {n : ℕ} (hn : 1 ≤ n) (k : ℕ) : 1 ≤ tstep^[k] n
 
 /-- An odd `n > 2` strictly increases under one accelerated step. -/
 theorem tstep_odd_gt {n : ℕ} (h2 : 2 < n) (hodd : n % 2 = 1) : n < tstep n := by
-  unfold tstep; rw [if_neg (by omega)]; omega
+  unfold tstep; rw [ite_eq_right (by omega)]; omega
 
 /-- **The infinite-witness node.**  For an odd shortcut-periodic `n > 2`, the set of lengths `m`
 with `AcyclicParadoxical n m` is infinite: witnesses `m = L·(3·3^a + j) + 1`, `j ∈ ℕ`. -/
@@ -952,7 +952,7 @@ theorem tstep_iterate_all_even {n : ℕ} : ∀ i, (∀ k < i, tstep^[k] n % 2 = 
     intro h
     have hi := ih (fun k hk => h k (by omega))
     have he := h i (by omega)
-    rw [Function.iterate_succ_apply', tstep, if_pos he, pow_succ]
+    rw [Function.iterate_succ_apply', tstep, ite_eq_left he, pow_succ]
     have : tstep^[i] n / 2 * 2 = tstep^[i] n := Nat.div_mul_cancel (Nat.dvd_of_mod_eq_zero he)
     calc tstep^[i] n / 2 * (2 ^ i * 2) = (tstep^[i] n / 2 * 2) * 2 ^ i := by ring
       _ = n := by rw [this, hi]

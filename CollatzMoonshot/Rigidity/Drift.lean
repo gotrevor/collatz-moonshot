@@ -51,11 +51,11 @@ namespace CollatzMoonshot
 /-- The even branch of `step`, as a rewrite rule (`unfold step` would also unfold
 the `step` inside `step^[k]`). -/
 theorem step_of_even {m : ℕ} (h : m % 2 = 0) : step m = m / 2 := by
-  unfold step; rw [if_pos h]
+  unfold step; rw [ite_eq_left h]
 
 /-- The odd branch of `step`, as a rewrite rule. -/
 theorem step_of_odd {m : ℕ} (h : m % 2 = 1) : step m = 3 * m + 1 := by
-  unfold step; rw [if_neg (by omega)]
+  unfold step; rw [ite_eq_right (by omega)]
 
 /-- Odd steps taken in the first `k` steps of the orbit of `n`. -/
 def oddSteps (n : ℕ) : ℕ → ℕ

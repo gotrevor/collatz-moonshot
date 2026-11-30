@@ -38,7 +38,7 @@ def rayEdge (σ τ : ℕ × ℤ) : Prop :=
 
 private theorem tstep_even_val' {u v : ℕ} (hu : u % 2 = 0) (h : u = 2 * v) :
     tstep u = v := by
-  simp only [tstep, hu, if_true]; omega
+  simp only [tstep, hu, ite_true]; omega
 
 private theorem tstep_odd_val'' {u v : ℕ} (hu : u % 2 = 1) (h : 3 * u + 1 = 2 * v) :
     tstep u = v := by

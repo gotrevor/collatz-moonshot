@@ -126,10 +126,10 @@ theorem exists_escape_threshold (δ : ℝ) (hδ : 0 < δ) :
       (Real.continuousAt_logb (b := 2) (x := 1) (by norm_num)).tendsto.comp hbackwardArg
   have hevForward : ∀ᶠ n : ℕ in Filter.atTop,
       Real.logb 2 (3 + 1 / ((n : ℝ) + 1)) < Real.logb 2 3 + δ / 2 := by
-    exact hforward (Iio_mem_nhds (by linarith))
+    exact hforward (Iio_mem_nhds (by linarith : Real.logb 2 3 < Real.logb 2 3 + δ / 2))
   have hevBackward : ∀ᶠ n : ℕ in Filter.atTop,
       Real.logb 2 (1 + (1 / 2) * (1 / ((n : ℝ) + 1))) < δ / 2 := by
-    exact hbackward (Iio_mem_nhds (by linarith))
+    exact hbackward (Iio_mem_nhds (by linarith : (0 : ℝ) < δ / 2))
   obtain ⟨n, hn⟩ := Filter.eventually_atTop.1 (hevForward.and hevBackward)
   have hn' := hn n le_rfl
   refine ⟨n + 1, by omega, ?_, ?_⟩

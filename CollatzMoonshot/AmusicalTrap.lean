@@ -277,11 +277,11 @@ theorem signBlind_gate (K : ℕ) :
       set y := (signCollatz ε)^[k] (4 * K + 3)
       obtain ⟨hodd, hge⟩ := ih
       unfold signCollatz
-      rw [if_neg (by omega)]
+      rw [ite_eq_right (by omega)]
       by_cases h3 : y % 4 = 3
-      · rw [if_pos (by simp [ε, h3])]
+      · rw [ite_eq_left (by simp [ε, h3])]
         omega
-      · rw [if_neg (by simp [ε]; omega)]
+      · rw [ite_eq_right (by simp [ε]; omega)]
         omega
   refine Filter.tendsto_atTop_mono (fun k => ?_) Filter.tendsto_id
   have := (hinv k).2

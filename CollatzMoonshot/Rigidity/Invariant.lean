@@ -25,6 +25,8 @@ archimedean structure enters, and exactly the intertwining gap named in
 `APPROACHES.md` (Approach 1, "the new math").
 -/
 
+noncomputable section
+
 namespace CollatzMoonshot
 
 open MeasureTheory

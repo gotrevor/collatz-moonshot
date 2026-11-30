@@ -2636,7 +2636,7 @@ theorem fourFifthsNatImage_eq (i : Fin 5) (r t : ℕ) :
   unfold fourFifthsNatImage fourFifthsNatEdge fourFifthsImage
   rw [Fin.sum_univ_seven]
   by_cases hs : threeQuartersHasShrink i r = true <;>
-    simp only [hs, if_true, Bool.false_eq_true, if_false] <;>
+    simp only [hs, ite_true, Bool.false_eq_true, ite_false] <;>
     push_cast <;>
     rw [← h0, ← h1, ← h2, ← h3, ← h4, ← h5, ← h6] <;>
     ring
@@ -2745,7 +2745,7 @@ theorem exists_fourFifthsExpansion {d x : ℕ} (i : Fin 5) (hd : 2 ≤ d)
               else 0) := by
         unfold fourFifthsImage
         rw [Finset.sum_congr rfl fun k _ => by rw [hpotEq k]]
-        simp only [hs, if_true, hz6561]
+        simp only [hs, ite_true, hz6561]
       exact himg ▸ hcert
   · refine ⟨ys, 0, hys, hgrow, fun hcontra => absurd hcontra hs, ?_⟩
     have himg : fourFifthsImage i x (x / 6561 % 3) =
@@ -2760,7 +2760,7 @@ theorem exists_fourFifthsExpansion {d x : ℕ} (i : Fin 5) (hd : 2 ≤ d)
       unfold fourFifthsImage
       rw [Finset.sum_congr rfl fun k _ => by rw [hpotEq k]]
       rw [Bool.not_eq_true] at hs
-      simp only [hs, Bool.false_eq_true, if_false]
+      simp only [hs, Bool.false_eq_true, ite_false]
     exact himg ▸ hcert
 
 end CollatzMoonshot.FrontA

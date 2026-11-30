@@ -103,11 +103,11 @@ lemma step (y : (ZMod 2)[X]) (hy : y ∉ exc) :
   · have hk : k ≠ 0 := by rintro rfl; exact hy (by simp [exc])
     right; left
     have hd : (1 + X ^ 2 * k).natDegree = k.natDegree + 2 := by
-      rw [natDegree_add_eq_right_of_natDegree_lt] <;> rw [natDegree_X_pow_mul hk] <;> simp
+      rw [natDegree_add_eq_right_of_natDegree_lt] <;> rw [natDegree_X_pow_mul hk]; simp
     refine ⟨?_, ?_⟩
     · rw [twinU_A]; unfold twinQ
       linear_combination (norm := (ring_nf; reduce_mod_char))
-    · rw [twinU_A, hd, natDegree_add_eq_left_of_natDegree_lt] <;> rw [natDegree_Q_mul hk] <;>
+    · rw [twinU_A, hd, natDegree_add_eq_left_of_natDegree_lt] <;> rw [natDegree_Q_mul hk];
         simp
   · have hk : k ≠ 0 := by
       rintro rfl
@@ -121,7 +121,7 @@ lemma step (y : (ZMod 2)[X]) (hy : y ∉ exc) :
     refine ⟨?_, ?_⟩
     · rw [twinU_B]; unfold twinQ
       linear_combination (norm := (ring_nf; reduce_mod_char))
-    · rw [twinU_B, hd, natDegree_add_eq_left_of_natDegree_lt] <;> rw [natDegree_Q_mul hk] <;>
+    · rw [twinU_B, hd, natDegree_add_eq_left_of_natDegree_lt] <;> rw [natDegree_Q_mul hk];
         simp
   · have hk : k ≠ 0 := by
       rintro rfl
@@ -206,7 +206,8 @@ theorem cycleMin_natDegree_le (x : (ZMod 2)[X]) (hx : x ∈ periodicPts twinU)
   subst hN2
   have hD : ((X ^ 2 : (ZMod 2)[X]) ^ p - twinQ ^ p) * x = c := by
     rw [sub_mul, ← pow_mul, hid]; ring
-  have hvle : 2 ^ padicValNat 2 p ≤ p := Nat.le_of_dvd hp pow_padicValNat_dvd
+  have hvle : 2 ^ padicValNat 2 p ≤ p :=
+    Nat.le_of_dvd hp (by rw [Nat.padicValNat_def]; exact pow_multiplicity_dvd _ _)
   have hdeg := den_natDegree p hp
   have hDne : (X ^ 2 : (ZMod 2)[X]) ^ p - twinQ ^ p ≠ 0 := by
     intro h; rw [h, natDegree_zero] at hdeg; omega

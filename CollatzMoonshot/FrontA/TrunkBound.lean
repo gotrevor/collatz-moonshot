@@ -130,7 +130,7 @@ theorem prod_ratio_le (n m x : ℕ) (hx : ∀ i ∈ oddSteps n m, x ≤ tstep^[i
       (3 * x + 1) ^ (oddSteps n m).card * ∏ i ∈ oddSteps n m, (3 * tstep^[i] n) := by
   rw [← Finset.prod_const, ← Finset.prod_mul_distrib, ← Finset.prod_const,
     ← Finset.prod_mul_distrib]
-  apply Finset.prod_le_prod (fun i _ => by positivity)
+  apply Finset.prod_le_prod₀ (fun i _ => by positivity)
   intro i hi
   have := hx i hi
   nlinarith
@@ -219,13 +219,13 @@ def segMin (n m : ℕ) : ℕ :=
 
 theorem segMin_le {n m i : ℕ} (hi : i ∈ oddSteps n m) : segMin n m ≤ tstep^[i] n := by
   unfold segMin
-  rw [dif_pos ⟨i, hi⟩]
+  rw [dite_eq_left ⟨i, hi⟩]
   exact Finset.inf'_le _ hi
 
 theorem exists_segMin_eq {n m : ℕ} (h : (oddSteps n m).Nonempty) :
     ∃ i ∈ oddSteps n m, segMin n m = tstep^[i] n := by
   unfold segMin
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   exact Finset.exists_mem_eq_inf' h _
 
 theorem one_le_segMin {n m : ℕ} (h : (oddSteps n m).Nonempty) : 1 ≤ segMin n m := by
@@ -319,6 +319,9 @@ theorem log23_ge_log_two_of_off_window (k m : ℕ) (h : 2 * 3 ^ k ≤ 2 ^ m) :
   rw [Real.log_mul (by positivity) (by positivity), Real.log_pow, Real.log_pow] at this
   linarith
 
+-- v4.36.0 port: this non-module file sees `Real` bodies (cookbook D); proof unchanged.
+set_option maxRecDepth 100000 in
+set_option linter.constructorNameAsVariable false in
 /-- **Polynomial trunk bound.**  Every acyclic paradoxical segment has an odd-step value
 `x_min < a^437 / (3·rhinLiteSepC) + a`, where `a` is its odd-step count.
 Inherits the Rhin-lite native certificates (see the section docstring). -/
@@ -358,6 +361,9 @@ theorem segMin_lt_poly_of_acyclicParadoxical (n m : ℕ) (h : AcyclicParadoxical
     linarith
 
 set_option exponentiation.threshold 6001 in
+-- v4.36.0 port: this non-module file sees `Real` bodies (cookbook D); proof unchanged.
+set_option maxRecDepth 100000 in
+set_option linter.constructorNameAsVariable false in
 /-- The same bound in pure `ℕ` with the constant unfolded:
 `x_min < 396^6000 · 6^436 · a^437`. -/
 theorem segMin_lt_nat_poly_of_acyclicParadoxical (n m : ℕ) (h : AcyclicParadoxical n m) :

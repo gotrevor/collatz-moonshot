@@ -13,7 +13,7 @@ theorem stepSym_eq_branch {x y : ℤ}
       if y % 2 = 0 then 0 else if y % 4 = 1 then 1 else 2) :
     (x % 2 = 0 ∧ y % 2 = 0) ∨
       (x % 4 = 1 ∧ y % 4 = 1) ∨ (x % 4 = 3 ∧ y % 4 = 3) := by
-  split_ifs at h with hx2 hx4 hy2 hy4 <;> simp_all <;> omega
+  split_ifs at h with hx2 hx4 hy2 hy4 <;> simp_all; omega
 
 /-- A common forward step-symbol prefix of length `L` fixes the residue modulo `2^L`. -/
 theorem pow_two_dvd_sub_of_stepSym_iterate_eq (L : ℕ) (x y : ℤ)

@@ -286,7 +286,7 @@ theorem countingGivesFinite_iff_frontB : CountingGivesFinite ↔ FrontB := by
   · intro h
     have hemp : {v : List Bool | IntegerCycle v ∧ ¬ IsTrivial v} = ∅ := by
       ext v
-      simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+      simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
       rintro ⟨hv, hnt⟩
       exact hnt (h v hv)
     show Set.Finite _

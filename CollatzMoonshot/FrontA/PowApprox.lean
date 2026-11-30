@@ -111,7 +111,7 @@ theorem exists_two_pow_three_pow_ratio_close (M N : ℕ) (hN : 0 < N) :
     have hsle : s A₁ ≤ s (A₁ + a) := by
       have : 2 ^ s A₁ < 2 ^ (s (A₁ + a) + 1) := by
         calc 2 ^ s A₁ ≤ 2 * 3 ^ A₁ := h2 A₁
-          _ ≤ 2 * 3 ^ (A₁ + a) := by gcongr <;> omega
+          _ ≤ 2 * 3 ^ (A₁ + a) := by gcongr; omega
           _ < 2 * 2 ^ s (A₁ + a) := by have := h1 (A₁ + a); omega
           _ = 2 ^ (s (A₁ + a) + 1) := by ring
       have := (Nat.pow_lt_pow_iff_right (by norm_num : 1 < 2)).1 this

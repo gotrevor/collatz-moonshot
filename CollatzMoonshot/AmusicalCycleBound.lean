@@ -109,7 +109,7 @@ theorem amusical_cycle_min_bound (x m : ℤ) (p : ℕ) (hp : 0 < p) (hcyc : amus
           rw [Finset.prod_mul_distrib, Finset.prod_mul_distrib, Finset.prod_const,
             Finset.prod_const]
       _ ≤ ∏ j ∈ S, (3 * m * (3 * a j + stepDefect (a j))) := by
-          refine Finset.prod_le_prod (fun j hj => ?_) (fun j hj => ?_)
+          refine Finset.prod_le_prod₀ (fun j hj => ?_) (fun j hj => ?_)
           · obtain ⟨h1, -, -⟩ := hSmem j hj; nlinarith
           · obtain ⟨h1, h2, -⟩ := hSmem j hj; nlinarith
       _ = (3 * m) ^ S.card * B := by rw [Finset.prod_mul_distrib, Finset.prod_const]
@@ -117,7 +117,7 @@ theorem amusical_cycle_min_bound (x m : ℤ) (p : ℕ) (hp : 0 < p) (hcyc : amus
     calc (3 * m) ^ S.card * B = ∏ j ∈ S, (3 * m * (3 * a j + stepDefect (a j))) := by
           rw [Finset.prod_mul_distrib, Finset.prod_const]
       _ ≤ ∏ j ∈ S, ((3 * m + 1) * (3 * a j)) := by
-          refine Finset.prod_le_prod (fun j hj => ?_) (fun j hj => ?_)
+          refine Finset.prod_le_prod₀ (fun j hj => ?_) (fun j hj => ?_)
           · obtain ⟨h1, h2, -⟩ := hSmem j hj; nlinarith
           · obtain ⟨h1, -, h3⟩ := hSmem j hj; nlinarith
       _ = (3 * m + 1) ^ S.card * (3 ^ S.card * A) := by

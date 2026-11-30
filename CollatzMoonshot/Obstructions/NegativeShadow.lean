@@ -80,7 +80,7 @@ theorem score_le_square (n a b : ℕ) (hn : 0 < n) (hab : Admissible a b) :
   have ha : 0 < a := lt_of_lt_of_le hb hba
   have hq0 : 0 < b * n + a := by omega
   have hpow : 2 ^ padicValNat 2 (b * n + a) ≤ b * n + a :=
-    Nat.le_of_dvd hq0 pow_padicValNat_dvd
+    Nat.le_of_dvd hq0 (by rw [Nat.padicValNat_def]; exact pow_multiplicity_dvd _ _)
   have hqle : b * n + a ≤ a * (n + 1) := by
     have : b * n ≤ a * n := Nat.mul_le_mul_right n hba
     have : a * (n + 1) = a * n + a := by ring
@@ -109,7 +109,7 @@ theorem score_le_square (n a b : ℕ) (hn : 0 < n) (hab : Admissible a b) :
 theorem score_of_pow (n a b k : ℕ) (h : b * n + a = 2 ^ k) :
     score n a b = ((2 : ℚ) ^ k) ^ 2 / (a : ℚ) ^ 2 := by
   unfold score
-  rw [h, padicValNat.prime_pow]
+  rw [h, Nat.padicValNat_def, Nat.multiplicity_prime_pow]
   push_cast
   ring
 
@@ -362,7 +362,7 @@ theorem witness_step_odd (p : ℕ) :
     rw [witnessRef_num]
     omega
   unfold rationalStep
-  rw [if_neg hnum]
+  rw [ite_eq_right hnum]
   unfold witnessRef
   rw [witnessA_cast, witnessB_cast, witnessA_cast, witnessB_cast]
   have h3 : (3 : ℚ) ^ p ≠ 0 := by positivity
@@ -376,7 +376,7 @@ theorem witness_step_even (p : ℕ) :
     rw [witnessRef_double_num]
     omega
   unfold rationalStep
-  rw [if_pos hnum]
+  rw [ite_eq_left hnum]
   ring
 
 /-- Bridge to the actual inverse basin, including the rational parity test. -/
@@ -400,7 +400,7 @@ theorem witness_weighted_closed (p : ℕ) :
   have hsum : witnessB p * 1 + witnessA p = 2 ^ (2 * p + 1) := by
     rw [Nat.mul_one]; exact witness_sum p
   unfold weightedScore score
-  rw [hsum, padicValNat.prime_pow]
+  rw [hsum, Nat.padicValNat_def, Nat.multiplicity_prime_pow]
   have hB : ((witnessB p : ℕ) : ℚ) = (3 : ℚ) ^ p := by
     unfold witnessB; push_cast; ring
   rw [hB]

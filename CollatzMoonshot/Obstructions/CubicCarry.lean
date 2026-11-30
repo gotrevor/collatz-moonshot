@@ -24,7 +24,7 @@ re-established here from the affine forms. -/
 /-- One accelerated step halves an even number. -/
 private theorem tstep_double (u : ℕ) : tstep (2 * u) = u := by
   have h : (2 * u) % 2 = 0 := by omega
-  simp only [tstep, h, if_true]
+  simp only [tstep, h, ite_true]
   omega
 
 /-- One accelerated step from an odd number, in the form used for the orbit

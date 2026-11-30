@@ -7491,7 +7491,7 @@ theorem harmonicQImage_eq_imageOf (i : Fin 5) (r : ℕ) :
       harmonicImageOfAt (fun i r => (harmonicPotential i r : ℚ)) i r := by
   unfold harmonicQImage harmonicImageOfAt harmonicQEdge harmonicNatImage harmonicNatEdge
   by_cases hs : threeQuartersHasShrink i r = true <;>
-    simp only [hs, if_true] <;> push_cast <;> ring
+    simp only [hs, ite_true] <;> push_cast <;> ring
 
 /-- Every growing child residue is again a unit modulo `3` (so it stays in the
 state space).  Checked over all `59049` source residues by `native_decide`. -/
@@ -7579,7 +7579,7 @@ theorem harmonicImageOfAt_mono {f g : Fin 5 → ℕ → ℚ} (i : Fin 5) (r : �
     exact hfg _ _ (Nat.mod_lt _ (by norm_num)) hcost
   unfold harmonicImageOfAt harmonicQEdge
   by_cases hs : threeQuartersHasShrink i r = true
-  · simp only [hs, if_true]
+  · simp only [hs, ite_true]
     have hshrink3 : harmonicChildResidue r 1 % 3 ≠ 0 := by
       apply harmonicChildResidue_unit_shrink ⟨r, hrlt⟩
       unfold threeQuartersHasShrink at hs
@@ -7593,7 +7593,7 @@ theorem harmonicImageOfAt_mono {f g : Fin 5 → ℕ → ℚ} (i : Fin 5) (r : �
       ?_
     apply mul_le_mul_of_nonneg_left _ (by positivity)
     exact hfg _ _ (Nat.mod_lt _ (by norm_num)) hshrink3
-  · simp only [hs, if_false]
+  · simp only [hs, ite_false]
     refine add_le_add
       (add_le_add (add_le_add (add_le_add (add_le_add (add_le_add
         (add_le_add (growE _ (hg 0)) (growE _ (hg 1))) (growE _ (hg 2)))

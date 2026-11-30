@@ -35,12 +35,12 @@ theorem eq_zero_or_one_of_twinU_twinU (x : (ZMod 2)[X]) (h : twinU (twinU x) = x
     · left; rfl
     · right; rfl
     · exfalso; rw [twinU_X, twinU_Q] at h
-      simpa using congrArg (coeff · 0) h
+      simpa using congrArg (·.coeff 0) h
     · exfalso; rw [twinU_X_add_one, twinU_X] at h
-      have := congrArg (coeff · 2) h
+      have := congrArg (·.coeff 2) h
       simp [twinQ, coeff_X, coeff_one] at this
     · exfalso; rw [twinU_Q, twinU_X_add_one] at h
-      have := congrArg (coeff · 0) h
+      have := congrArg (·.coeff 0) h
       simp [twinQ, coeff_X, coeff_one] at this
   have hy : twinU x ∉ exc := by rwa [twinU_mem_exc_iff]
   rcases step x hx with ⟨h1, d1⟩ | ⟨h1, d1⟩ | ⟨h1, d1⟩ | ⟨h1, d1⟩ <;>

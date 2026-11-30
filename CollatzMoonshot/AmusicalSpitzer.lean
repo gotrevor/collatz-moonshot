@@ -66,13 +66,13 @@ theorem spitzerTerm_eq_fwdNonposTerm_add_bwdNonposTerm (k : ℕ) (hk : 0 < k) :
   have hthree : (0 : ℝ) < 3 ^ k := by positivity
   have hneNat : (2 : ℕ) ^ (k + o) ≠ 3 ^ k := walk_endpoint_ne k o hk
   rcases lt_or_gt_of_ne hneNat with hlt | hgt
-  · rw [if_neg (by exact_mod_cast (not_lt_of_ge hlt.le)), if_pos (by exact_mod_cast hlt)]
+  · rw [ite_eq_right (by exact_mod_cast (not_lt_of_ge hlt.le)), ite_eq_left (by exact_mod_cast hlt)]
     rw [min_eq_right (by
       apply (div_le_one hthree).2
       exact_mod_cast hlt.le)]
     field_simp
     ring
-  · rw [if_pos (by exact_mod_cast hgt), if_neg (by exact_mod_cast (not_lt_of_ge hgt.le))]
+  · rw [ite_eq_left (by exact_mod_cast hgt), ite_eq_right (by exact_mod_cast (not_lt_of_ge hgt.le))]
     rw [min_eq_left (by
       apply (one_le_div hthree).2
       exact_mod_cast hgt.le)]
@@ -280,9 +280,11 @@ theorem fwdNonposTerm_add_fwdPosTerm (k : ℕ) (hk : 0 < k) :
       intro o ho
       have hne : (2 : ℕ) ^ (k + o) ≠ 3 ^ k := walk_endpoint_ne k o hk
       rcases lt_or_gt_of_ne hne with hlt | hgt
-      · rw [if_neg (by exact_mod_cast (not_lt_of_ge hlt.le)), if_pos (by exact_mod_cast hlt)]
+      · rw [ite_eq_right (by exact_mod_cast (not_lt_of_ge hlt.le)),
+          ite_eq_left (by exact_mod_cast hlt)]
         ring
-      · rw [if_pos (by exact_mod_cast hgt), if_neg (by exact_mod_cast (not_lt_of_ge hgt.le))]
+      · rw [ite_eq_left (by exact_mod_cast hgt),
+          ite_eq_right (by exact_mod_cast (not_lt_of_ge hgt.le))]
         ring
     _ = (∑ o ∈ Finset.range (k + 1), (Nat.choose k o : ℝ)) / 2 ^ k := by
       rw [Finset.sum_div]
@@ -301,9 +303,11 @@ theorem bwdNonposTerm_add_bwdPosTerm (k : ℕ) (hk : 0 < k) :
       intro o ho
       have hne : (2 : ℕ) ^ (k + o) ≠ 3 ^ k := walk_endpoint_ne k o hk
       rcases lt_or_gt_of_ne hne with hlt | hgt
-      · rw [if_pos (by exact_mod_cast hlt), if_neg (by exact_mod_cast (not_lt_of_ge hlt.le))]
+      · rw [ite_eq_left (by exact_mod_cast hlt),
+          ite_eq_right (by exact_mod_cast (not_lt_of_ge hlt.le))]
         ring
-      · rw [if_neg (by exact_mod_cast (not_lt_of_ge hgt.le)), if_pos (by exact_mod_cast hgt)]
+      · rw [ite_eq_right (by exact_mod_cast (not_lt_of_ge hgt.le)),
+          ite_eq_left (by exact_mod_cast hgt)]
         ring
     _ = (∑ o ∈ Finset.range (k + 1), (Nat.choose k o : ℝ) * 2 ^ o) / 3 ^ k := by
       rw [Finset.sum_div]
@@ -2530,14 +2534,14 @@ theorem coeff_log_subst_eq_composition_sum
       apply Finset.sum_congr rfl
       intro c _hc
       have hclen : c.length ≠ 0 := (c.length_pos_of_pos hn).ne'
-      rw [PowerSeries.coeff_log, if_neg hclen]
+      rw [PowerSeries.coeff_log, ite_eq_right hclen]
       norm_num [map_div₀, map_pow]
 
 /-- The formal logarithm has derivative `(1 + X)⁻¹`, in multiplicative form. -/
 theorem one_add_X_mul_derivative_log :
     (1 + PowerSeries.X : PowerSeries ℝ) *
-        (PowerSeries.derivative ℝ) (PowerSeries.log ℝ) = 1 := by
-  rw [PowerSeries.deriv_log]
+        (PowerSeries.derivative (R := ℝ)) (PowerSeries.log ℝ) = 1 := by
+  rw [PowerSeries.derivative_log]
   ext (_ | n)
   · norm_num
   · simp [add_mul]
@@ -2548,8 +2552,8 @@ theorem one_add_X_mul_derivative_log :
 coefficient one. -/
 theorem mul_derivative_logOf (Q : PowerSeries ℝ)
     (hQ : PowerSeries.constantCoeff Q = 1) :
-    Q * (PowerSeries.derivative ℝ) (PowerSeries.logOf Q) =
-      (PowerSeries.derivative ℝ) Q := by
+    Q * (PowerSeries.derivative (R := ℝ)) (PowerSeries.logOf Q) =
+      (PowerSeries.derivative (R := ℝ)) Q := by
   let φ := Q - 1
   have hφ : PowerSeries.constantCoeff φ = 0 := by
     dsimp [φ]
@@ -2557,7 +2561,7 @@ theorem mul_derivative_logOf (Q : PowerSeries ℝ)
   have hsubst : PowerSeries.HasSubst φ :=
     PowerSeries.HasSubst.of_constantCoeff_zero' hφ
   have hinv : Q *
-      ((PowerSeries.derivative ℝ) (PowerSeries.log ℝ)).subst φ = 1 := by
+      ((PowerSeries.derivative (R := ℝ)) (PowerSeries.log ℝ)).subst φ = 1 := by
     have hsub := congrArg (fun f : PowerSeries ℝ => f.subst φ)
       one_add_X_mul_derivative_log
     rw [PowerSeries.subst_mul hsubst,
@@ -2567,14 +2571,14 @@ theorem mul_derivative_logOf (Q : PowerSeries ℝ)
       rw [← PowerSeries.coe_substAlgHom hsubst]
       exact map_one (PowerSeries.substAlgHom hsubst)
     rw [hone] at hsub
-    convert hsub using 1 <;> dsimp [φ] <;> ring
+    convert hsub using 1; dsimp [φ]; ring
   rw [PowerSeries.logOf_eq, PowerSeries.derivative_subst hsubst]
   calc
-    Q * (((PowerSeries.derivative ℝ) (PowerSeries.log ℝ)).subst φ *
-        (PowerSeries.derivative ℝ) φ) =
-      (Q * ((PowerSeries.derivative ℝ) (PowerSeries.log ℝ)).subst φ) *
-        (PowerSeries.derivative ℝ) φ := by ring
-    _ = (PowerSeries.derivative ℝ) Q := by
+    Q * (((PowerSeries.derivative (R := ℝ)) (PowerSeries.log ℝ)).subst φ *
+        (PowerSeries.derivative (R := ℝ)) φ) =
+      (Q * ((PowerSeries.derivative (R := ℝ)) (PowerSeries.log ℝ)).subst φ) *
+        (PowerSeries.derivative (R := ℝ)) φ := by ring
+    _ = (PowerSeries.derivative (R := ℝ)) Q := by
       rw [hinv, one_mul]
       dsimp [φ]
       simp
@@ -2600,7 +2604,7 @@ theorem fwdSurv_zero : (fwdSurv 0 : ℝ) = 1 := by
             (1 / 2 : ℚ) ^ 0 else 0) = ∑ _w : Fin 0 → Bool, (1 : ℚ) := by
         apply Finset.sum_congr rfl
         intro w _hw
-        rw [if_pos]
+        rw [ite_eq_left]
         · norm_num
         · intro t ht ht0
           omega
@@ -2619,7 +2623,7 @@ private theorem constantCoeff_fwdSurvivalSeries_sub_one :
 
 private theorem coeff_fwdSurvivalSeries_sub_one (n : ℕ) (hn : 0 < n) :
     PowerSeries.coeff n (fwdSurvivalSeries - 1) = (fwdSurv n : ℝ) := by
-  rw [map_sub, coeff_fwdSurvivalSeries, PowerSeries.coeff_one, if_neg hn.ne']
+  rw [map_sub, coeff_fwdSurvivalSeries, PowerSeries.coeff_one, ite_eq_right hn.ne']
   simp
 
 open Classical in
@@ -2712,7 +2716,7 @@ theorem bwdSurv_zero : (bwdSurv 0 : ℝ) = 1 := by
           else 0) = ∑ _w : Fin 0 → Bool, (1 : ℚ) := by
         apply Finset.sum_congr rfl
         intro w _hw
-        rw [if_pos]
+        rw [ite_eq_left]
         · norm_num
         · intro t ht ht0
           omega
@@ -2731,7 +2735,7 @@ private theorem constantCoeff_bwdSurvivalSeries_sub_one :
 
 private theorem coeff_bwdSurvivalSeries_sub_one (n : ℕ) (hn : 0 < n) :
     PowerSeries.coeff n (bwdSurvivalSeries - 1) = (bwdSurv n : ℝ) := by
-  rw [map_sub, coeff_bwdSurvivalSeries, PowerSeries.coeff_one, if_neg hn.ne']
+  rw [map_sub, coeff_bwdSurvivalSeries, PowerSeries.coeff_one, ite_eq_right hn.ne']
   simp
 
 open Classical in
