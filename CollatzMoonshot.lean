@@ -41,6 +41,8 @@ import CollatzMoonshot.FrontA.RhinLiteEven
 import CollatzMoonshot.FrontA.RhinLiteLogForm
 import CollatzMoonshot.FrontA.RhinLiteApprox
 import CollatzMoonshot.FrontA.RhinLiteSep
+import CollatzMoonshot.FrontA.TwoLogEightHalf
+import CollatzMoonshot.FrontA.TwoLogEightSevenFive
 import CollatzMoonshot.FrontA.PowApprox
 import CollatzMoonshot.FrontA.ThreeBlock
 import CollatzMoonshot.FrontA.BlockComposition
