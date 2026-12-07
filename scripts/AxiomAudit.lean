@@ -394,3 +394,10 @@ example (K M : ℕ) :
           tstep^[i] n ≠ tstep^[j] b :=
   arbitrarily_large_no_bounded_smaller_merge K M
 end BoundedMergerConsumers
+
+/-! Explicit all-height measures for `1, log 2, log 3` (`docs/notes/effective-log2-log3.md`).
+The first two use only the trust base plus `native_decide` certificates; the third takes two
+named literature hypotheses (Büthe 2018, BKLNW 2021) as arguments. -/
+#print axioms CollatzMoonshot.FrontA.TwoLog.allHeight_measure_eightHalf
+#print axioms CollatzMoonshot.FrontA.TwoLog.rhinHeight_measure_eightHalf
+#print axioms CollatzMoonshot.FrontA.TwoLog.allHeight_measure_seven_five_of_buthe_bklnw
